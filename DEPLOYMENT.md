@@ -2,7 +2,7 @@
 
 ## Current state
 
-The source is at `beyondbug-web/` in the provided workspace, initialized as a separate local Git checkout on `feat/digital-cyber-forest`, with origin `https://github.com/BeyondBug/BeyondBug.git`. The parent workspace's `.git` mount is empty/read-only. No existing repositories were modified. **Nothing has been pushed or deployed.** No GitHub/Vercel connection or credentials are available; network DNS also blocks npm and GitHub from the shell.
+The source is at `beyondbug-web/` in the provided workspace, with origin `https://github.com/BeyondBug/BeyondBug.git` and branch `feat/digital-cyber-forest`. The initial source and article-handler fix have been pushed by the owner. Follow-up fixes now pass lint, strict TypeScript, 10 Vitest tests and the complete Webpack production build. The build script selects Webpack and the documented TypeScript compiler API; no Vercel dashboard command overrides are needed. Later commits still need to be pushed from a network-enabled terminal because the agent shell cannot resolve GitHub. No successful Vercel deployment is claimed.
 
 ## Required accounts and plan decisions
 

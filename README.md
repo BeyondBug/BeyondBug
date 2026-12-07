@@ -4,7 +4,7 @@ A Next.js App Router website for the BeyondBug collective. Intended repository: 
 
 ## Implementation status
 
-Source implementation and a resolved dependency lockfile are present. The latest local checks pass strict TypeScript, lint and 10 Vitest tests. A full production build is still being verified; no successful Vercel release is claimed. See [TEST_REPORT.md](TEST_REPORT.md) for executed checks and [DEPLOYMENT.md](DEPLOYMENT.md) for setup actions.
+Source implementation and a resolved dependency lockfile are present. The latest local checks pass strict TypeScript, lint, 10 Vitest tests and a complete Webpack production build, including generation of all 19 static pages. Configured service/browser verification and a successful Vercel release are still pending. See [TEST_REPORT.md](TEST_REPORT.md) for executed checks and [DEPLOYMENT.md](DEPLOYMENT.md) for setup actions.
 
 The shell cannot access external services. GitHub and Vercel integrations were discovered but are not connected. No credentials are included.
 

@@ -75,3 +75,10 @@ Vercel successfully installed dependencies and reported an ECMAScript parser err
 Dependencies are now installed and a real npm lockfile exists. `npm test` passed 10 Vitest tests. An initial strict type check found nullable DOM capture in Forest and an inferred overly narrow project-array type; both were corrected. `npm run typecheck` then exited 0. `npm run lint` exited 0 with no warnings after naming the PostCSS configuration export. These results supersede the earlier dependency-blocked attempts for these checks.
 
 Default Turbopack builds were interrupted after extended compilation with no result. A diagnostic Webpack build exposed a failure parsing output from the new TypeScript CLI integration. The application uses TypeScript 5.9, so `experimental.useTypeScriptCli: false` selects the documented compiler API while keeping strict production type checking enabled. A fresh Webpack production build is in progress; no successful complete build, browser QA or deployment is claimed yet.
+
+
+## Complete production build result — 2026-12-07
+
+`npm run build -- --webpack` completed with exit code 0, using Next.js 16.5.1 and the TypeScript compiler API. Compilation, production type checking, static generation (19/19), page optimization and build tracing completed successfully. The standard build script now invokes the same verified command, `next build --webpack`, so Vercel can use its default `npm run build` behavior. This supersedes the preceding in-progress build status. Configured external integrations, browser screenshots and a successful Vercel deployment are still unverified.
+
+The post-build HTTP smoke check could not run in the agent sandbox: `next start --hostname 127.0.0.1 --port 3001` exited with `listen EPERM`. The sandbox disallows binding that local port. This does not change the successful build result, but no successful local HTTP response or browser session is claimed for this run. No server was left running by this check.
