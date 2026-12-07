@@ -1,0 +1,5 @@
+import {draftMode} from 'next/headers';
+import {timingSafeEqual} from 'node:crypto';
+import {limited,trustedOrigin,bodyText} from '@/lib/security';
+import {siteUrl} from '@/lib/urls';
+export async function POST(request:Request){if(!trustedOrigin(request))return new Response(null,{status:403});if(!await limited(request))return new Response(null,{status:429});let data:URLSearchParams;try{data=new URLSearchParams(await bodyText(request,4096))}catch{return new Response(null,{status:413})}if(data.get('exit')==='1'){(await draftMode()).disable();return Response.redirect(`${siteUrl()}/blog`,303)}const secret=process.env.SANITY_PREVIEW_SECRET;const input=String(data.get('secret')||'');if(!secret||input.length>256)return new Response(null,{status:401});const a=Buffer.from(secret),b=Buffer.from(input);if(a.length!==b.length||!timingSafeEqual(a,b))return new Response('Invalid access secret',{status:401});(await draftMode()).enable();return new Response(null,{status:303,headers:{Location:`${siteUrl()}/preview`,'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow'}})}

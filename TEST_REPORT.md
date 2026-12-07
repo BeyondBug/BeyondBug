@@ -1,0 +1,66 @@
+# Validation report — 2026-12-07
+
+## Executed successfully
+
+`node --test --test-isolation=none tests/core.test.mjs` ran under Node 26.14.0: **7 tests passed, 0 failed**.
+
+The checks exercise:
+
+1. Authentic raw webhook HMAC and rejection of altered/malformed input.
+2. Stable source-scoped candidate IDs for duplicate prevention.
+3. Protocol/credential URL filtering.
+4. RSS/XML escaping.
+5. Fixed-vocabulary terminal command behavior and rejection of code input.
+6. Insect population bounds and six anatomy families.
+7. Resting behavior and a 15,000-step bounded simulation.
+
+These are component-level checks of the actual helpers/engine, not proof of CMS or email integration.
+
+## Attempted but blocked
+
+| Check | Actual result |
+| --- | --- |
+| npm dependency installation | Failed: EAI_AGAIN / DNS cannot resolve registry.npmjs.org |
+| Offline dependency installation | Failed: ENOTCACHED; no Next.js cache |
+| npm run lint | Failed to start: eslint not found |
+| npm run typecheck | Failed to start: tsc not found |
+| npm test | Failed to start: vitest not found |
+| npm run build | Failed to start: next not found |
+| npm run test:e2e | Failed to start: playwright not found |
+| npm audit --offline | Could not run without a resolved lockfile (ENOLOCK) |
+| Actual Firefox reference navigation, forest-parallax | Attempted headless with isolated temporary profile; crashed exit 139, no screenshot |
+| Actual Firefox reference navigation, Emergent Mind bugs | Attempted headless with isolated temporary profile; crashed exit 139, no screenshot |
+| Shell GitHub REST retrieval | DNS failure for api.github.com |
+
+No production build, accessibility score, Lighthouse score, LCP/CLS/INP result, desktop/mobile screenshot, successful external webhook, CMS authentication, email receipt, GitHub push or Vercel deployment is claimed.
+
+## Prepared tests, not yet executed
+
+Vitest covers strict contact payloads, header injection, honeypot, category/unknown-key rejection, GitHub rate limiting and empty API results.
+
+Playwright covers desktop/mobile homepage/routes, separate forest layers, Canvas presence, overflow, project filtering/search, simulated terminal, reduced motion, keyboard skip link, ecosystem controls, invalid API input, cross-origin rejection, unsigned webhook rejection, unknown article route and machine-readable feeds. It writes homepage/ecosystem screenshots for inspection. CMS configuration should be absent for this deterministic development-mode run.
+
+The configured production integration cases below need real credentials and controlled fixture content. They are not falsely marked as passing by test skips.
+
+## Required network-enabled launch checks
+
+- Resolve dependencies, review peer constraints, commit lockfile, run lint, strict TypeScript, Vitest, Playwright and production build.
+- Inspect both references in a real browser, desktop and mobile. Review the original implementation's composition, forest depth, cursor and scroll motion. Adjust after visual evidence.
+- Inspect screenshots at 390, 768 and 1440 CSS pixels; confirm no overflow, missing labels or canvas obstruction. Test 200% text zoom, keyboard menu, controls and readable contrast.
+- Exercise pointer attraction/avoidance, obstacle behavior, all anatomy families, pause/disable, hidden tab and offscreen rendering pauses; use a CPU throttle to inspect frame cost.
+- Under reduced motion verify no GSAP scroll/cursor animation, no CSS fog/firefly loop and static insects. Verify behavior when the preference changes during a session.
+- Publish and unpublish a controlled Sanity achievement: confirm signed revalidation, archive/home/count/member changes, then deletion. Check exact participant attribution and source evidence.
+- Seed a private test post with Markdown, code, table, math, Mermaid, images, multiple authors and future publication date. Import/export it, preview it, publish it and verify RSS/SEO/TOC/progress. Test raw HTML, javascript links and malicious Mermaid links in the sandbox; assert no parent script or network execution.
+- Confirm unauthenticated Sanity mutations fail; direct unauthenticated queries to private dataset fail; drafts, candidate notes, logs and scheduled posts are absent from public routes, feeds and sitemap. Verify native Studio login with all four actual roles.
+- Run release ingestion twice with the same source ID and test a rejected record: no duplicate candidate. Test GitHub pagination, 403/429, timeout, source toggle and source failure isolation. Confirm no editorial project fields change.
+- Configure Resend verified sender, test actual receipt in a controlled mailbox, test Turnstile expiry/replay/hostname failure, rate limiting across separate function instances, form validation and provider errors. Do not send real external test mail without an authorized recipient.
+- Test HMAC tampering, repeated delivery ID, wrong organization and Sanity signed delete delivery. Check fail-closed behavior without Redis or secrets.
+- Simulate slow mobile network, CMS and GitHub outages, missing content and font delays. Record production-preview Lighthouse and Web Vitals with environment details; target scores remain goals.
+- Execute dependency audit and secret scan, review CSP violations/Studio compatibility, apply security updates and rerun relevant checks.
+- Verify Vercel preview/main deployment behavior and rollback. Review privacy/provider terms and current plan eligibility before public launch.
+
+This report is an honest handoff of executed evidence and remaining release gates. It must be updated after each successful environment-level validation.
+
+## Additional source checks
+
+The dependency-free TypeScript syntax stripper parsed 27 non-TSX modules without failures. All local relative/alias import paths were checked for filesystem resolution; project JSON and five original SVG documents parsed successfully. These checks do not compile JSX, resolve third-party types or substitute for a production build. Original forest source was reduced from roughly 2.5 MB to roughly 400 KB before HTTP compression; browser transfer/render cost remains unmeasured.

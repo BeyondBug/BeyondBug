@@ -1,0 +1,62 @@
+{
+  "name": "beyondbug-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0 <27"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:core": "node --test --test-isolation=none tests/core.test.mjs",
+    "test:e2e": "playwright test",
+    "sync:projects": "tsx scripts/sync-projects.ts",
+    "sync:achievements": "tsx scripts/sync-achievements.ts",
+    "seed": "tsx scripts/seed-content.ts"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "next-sanity": "^13.5.1",
+    "sanity": "^5.29.0",
+    "@portabletext/react": "^7.0.1",
+    "gsap": "^3.14.2",
+    "zod": "^4.1.13",
+    "resend": "^6.5.2",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "rehype-katex": "^7.0.1",
+    "rehype-highlight": "^7.0.2",
+    "katex": "^0.16.27",
+    "mermaid": "^11.12.2",
+    "@upstash/redis": "^1.35.7",
+    "@upstash/ratelimit": "^2.0.7",
+    "server-only": "^0.0.1",
+    "@fontsource/space-grotesk": "^5.2.0",
+    "@fontsource/inter": "^5.2.0",
+    "@fontsource/jetbrains-mono": "^5.2.0",
+    "@sanity/client": "^7.28.0",
+    "styled-components": "^6.1.19",
+    "@portabletext/types": "^3.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "tailwindcss": "^4.1.17",
+    "@tailwindcss/postcss": "^4.1.17",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "^16.5.1",
+    "vitest": "^4.0.14",
+    "@playwright/test": "^1.57.0",
+    "tsx": "^4.21.0"
+  }
+}

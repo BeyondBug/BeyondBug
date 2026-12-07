@@ -1,0 +1,2 @@
+import {getPosts} from '@/lib/content';
+export async function GET(_:Request,{params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=(await getPosts()).find(p=>p.slug===slug);if(!p)return new Response('Not found',{status:404});if(!p.markdown)return new Response('This article uses rich text. Export through Studio.',{status:422});return new Response(p.markdown,{headers:{'Content-Type':'text/markdown; charset=utf-8','Content-Disposition':`attachment; filename="${slug.replace(/[^a-z0-9-]/g,'')}.md"`}})}
