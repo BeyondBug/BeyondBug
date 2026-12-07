@@ -73,3 +73,7 @@ These scripts do not automatically load `.env.local`. To run locally after confi
 CTFtime team identity and organizer APIs have not been verified, so no CTFtime scraper or arbitrary-URL fetcher exists. GitHub releases are the implemented discovery adapter; all discoveries require editor approval. Manual candidates support other evidence. There is no AI extraction or automatic award publication. No legal registration, AWS sponsorship or AWS partnership is implied.
 
 The original source and article syntax fix have been committed on the feature branch. Subsequent deployment fixes are tracked separately. GitHub pushes from the restricted agent shell still fail DNS resolution.
+
+## Publish this local version directly
+
+To publish the current checkout to the existing `netclub/beyond-bug` Vercel project, run `npm run deploy` in a network-enabled terminal and complete the official CLI's browser sign-in if requested. It targets the existing project, performs a fresh production deployment and promotion, then verifies the live forest files match the local assets. This avoids choosing a source branch or a duplicate project in the dashboard. See DEPLOYMENT.md for its exact behavior and remaining verification limits. `npm run verify:deployment` checks the public assets without publishing.

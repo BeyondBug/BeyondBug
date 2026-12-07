@@ -23,6 +23,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:core
+      - run: npm run test:deployment
       - run: npm test
       - run: npm audit --omit=dev --audit-level=high
       - run: npx playwright install --with-deps chromium webkit

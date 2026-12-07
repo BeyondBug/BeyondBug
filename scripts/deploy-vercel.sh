@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Deploy this checkout to the existing project identified by the user's dashboard.
+# Authentication stays in the official CLI; no token is written into this script.
+beyondbug_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$beyondbug_root"
+beyondbug_scope='netclub'
+beyondbug_project='beyond-bug'
+beyondbug_domain='https://beyond-bug.vercel.app'
+beyondbug_cli=(npx --yes vercel@68.6.0)
+
+if [[ -n "${VERCEL_ORG_ID:-}" || -n "${VERCEL_PROJECT_ID:-}" ]]; then
+  printf 'Clear VERCEL_ORG_ID and VERCEL_PROJECT_ID overrides before deploying to the named project.\n' >&2
+  exit 1
+fi
+
+for beyondbug_asset in public/forest/canopy-v2.webp public/forest/canopy-v2-mobile.webp public/forest/foreground-v2.webp public/forest/foreground-v2-mobile.webp; do
+  if [[ ! -s "$beyondbug_asset" ]]; then
+    printf 'Missing local artwork: %s. Run this from the updated BeyondBug checkout.\n' "$beyondbug_asset" >&2
+    exit 1
+  fi
+done
+
+"${beyondbug_cli[@]}" --version
+
+printf 'Publishing the current code to the existing %s/%s project.\n' "$beyondbug_scope" "$beyondbug_project"
+if ! "${beyondbug_cli[@]}" whoami >/dev/null 2>&1; then
+  printf 'Sign in to Vercel in the browser when the official CLI asks.\n'
+  "${beyondbug_cli[@]}" login
+fi
+
+# Inspect first: stop if the named project is absent or inaccessible.
+# Never create another personal copy or a duplicate project automatically.
+"${beyondbug_cli[@]}" project inspect "$beyondbug_project" --scope "$beyondbug_scope"
+"${beyondbug_cli[@]}" link --yes --project "$beyondbug_project" --scope "$beyondbug_scope"
+
+# Build this exact local source as a staged production deployment, then promote it.
+# --force prevents reuse of the previous source build cache.
+beyondbug_output="$("${beyondbug_cli[@]}" deploy --prod --skip-domain --force --yes --scope "$beyondbug_scope")"
+beyondbug_url="$(node --input-type=module - "$beyondbug_output" <<'NODE'
+import {vercelOrigin} from './scripts/verify-deployment.mjs';
+console.log(vercelOrigin(process.argv[2]));
+NODE
+)"
+"${beyondbug_cli[@]}" promote "$beyondbug_url" --yes --scope "$beyondbug_scope"
+
+printf '\nProduction deployment: %s\nChecking the public forest files...\n' "$beyondbug_url"
+node scripts/verify-deployment.mjs "$beyondbug_domain"
+printf '\nLive artwork verified: %s\n' "$beyondbug_domain"

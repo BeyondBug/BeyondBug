@@ -17,7 +17,10 @@
     "test:e2e": "playwright test",
     "sync:projects": "tsx scripts/sync-projects.ts",
     "sync:achievements": "tsx scripts/sync-achievements.ts",
-    "seed": "tsx scripts/seed-content.ts"
+    "seed": "tsx scripts/seed-content.ts",
+    "deploy": "bash scripts/deploy-vercel.sh",
+    "verify:deployment": "node scripts/verify-deployment.mjs",
+    "test:deployment": "node --test --test-isolation=none tests/deployment.test.mjs"
   },
   "dependencies": {
     "next": "^16.5.1",

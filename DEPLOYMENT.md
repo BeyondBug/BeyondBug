@@ -88,3 +88,19 @@ Verify production build, all route status codes, desktop/mobile screenshots, key
 Keep the previous Vercel deployment for rollback. Rolling back code does not roll back Sanity content; use Sanity document history/unpublish for editorial issues and retain backups under the selected plan. Rotate secrets on compromise; do not log submission bodies. Monitor Actions failures and provider quotas. Reassess email retention and privacy text before opening the contact form.
 
 Local commit creation was attempted but Git has no author identity configured. Source remains staged on the feature branch; no identity was invented. Configure your own repository-local Git author identity before committing.
+
+## One command to publish the current checkout to the existing project
+
+The user's dashboard identifies team `netclub` and project `beyond-bug`. The repository now has a direct command for this existing project:
+
+```sh
+npm run deploy
+```
+
+Run it from the local application directory in a network-enabled terminal. The official, versioned Vercel CLI may ask for browser sign-in. It first inspects the existing project and stops if it is missing or inaccessible; it does not create a duplicate project. It links this checkout to that named project, uploads the current local code with a fresh production build, stages it, then promotes it using the supported production-promotion command. Existing project environment variables remain managed by Vercel. No access token is embedded in source or requested through chat.
+
+After promotion, the script fetches all four forest images from `https://beyond-bug.vercel.app` using unique verification URLs and checks their content types and SHA-256 hashes against the current local assets. A 404, an ecosystem HTML fallback page, or different artwork produces a failure rather than a false success message. If verification fails after deployment, the CLI's deployment URL is still printed for inspection; no automated rollback or domain reassignment is attempted.
+
+You can run only the public-file check with `npm run verify:deployment`. Source/version/deployment protection and domain assignment still need the actual provider account if verification fails. This command does not claim that an exact reference clone was made, and it does not replace the unresolved browser-comparison requirement in FOREST_ASSETS.md.
+
+Official references checked 2026-12-08: https://vercel.com/docs/cli/link , https://vercel.com/docs/cli/project , https://vercel.com/docs/cli/deploy , https://vercel.com/docs/cli/promote . The deployment helper itself was exercised with mocked network/project responses and an inaccessible-project guard; no authenticated cloud deployment is claimed from those tests.
