@@ -42,7 +42,7 @@
     "@fontsource/space-grotesk": "^5.2.0",
     "@fontsource/inter": "^5.2.0",
     "@fontsource/jetbrains-mono": "^5.2.0",
-    "@sanity/client": "^7.28.0",
+    "@sanity/client": "^8.18.0",
     "styled-components": "^6.1.19",
     "@portabletext/types": "^3.0.0"
   },
