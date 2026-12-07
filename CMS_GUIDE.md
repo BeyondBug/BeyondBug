@@ -84,3 +84,9 @@ Set event date/time, mode, location, description, registration URL, speakers, or
 External Sources lists enable switches, adapter type, repo, attribution notes, last sync and error. Initially all sources are disabled. Enable the GitHub-release adapter only for an approved organization repository. Manual candidates cover submitted links and inaccessible competition results. Arbitrary URLs, LinkedIn scraping, RSS and CTFtime are not implemented adapters. Add a reviewed adapter and identity checks before enabling a new source type.
 
 Review Ingestion Logs for failures and retries. Logs do not include secrets or raw contact submissions. No editor notifications are sent by default; inspect the Actions run summary and candidate list. An email notification integration can be added after selecting recipients and provider configuration.
+
+## Researched milestones and year-only dates
+
+The reviewed public snapshot now includes LUN4R qualification/final placement, the reported SecLeaf win and Harish's reported participation with X3n_F0rc3 at Cyber Apocalypse. These appear by default when Sanity is unconfigured. `npm run seed` additionally creates idempotent drafts for editor review in a configured project; it does not publish them or overwrite existing documents.
+
+An Achievement may have a verified exact `date`/`endDate`, or a confirmed `year` when the exact date is unavailable. Never invent January 1 as a substitute. `reported` identifies a result from a reviewed public team/member statement that has not been independently confirmed against an official ranking. Such records display an explicit report label. Use `evidenceLabel`, supporting HTTPS `sourceUrls` and `externalTeam` to make attribution clear. Publication validation requires verified/reported status and a date or year; pending/rejected candidates remain private. Keep an individual member's external-team participation associated only with named members, not the whole collective.

@@ -32,3 +32,7 @@ The final resolved dependency/license inventory must be generated after installa
 - GitHub Actions and gitleaks: retain the respective projects' license terms. Action source remains external; no Action code is copied.
 
 Service pricing/usage eligibility is separate from a code license. See DEPLOYMENT.md for Vercel, Sanity, Resend, Redis and bot-protection account requirements. No source-code license for the organization's new website has been chosen on its behalf; BeyondBug should select one before public source release.
+
+## Version 2 forest
+
+Four original generated WebP assets now provide the shared forest and transparent near canopy. They were created through the built-in image-generation tool, then optimized with Sharp. The foreground retains a true alpha channel. See [FOREST_ASSETS.md](FOREST_ASSETS.md) for saved paths, final prompts and reference inspection limits. No third-party source, forest asset, insect rendering code or protected LinkedIn material was cloned.

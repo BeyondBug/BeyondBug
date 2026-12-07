@@ -80,3 +80,19 @@ Implementation uses independently authored recursive-branch SVG forest layers an
 ## Required editorial follow-up
 
 Obtain all four portrait approvals and final biographies; verify Harish's GitHub; confirm Karan's canonical LinkedIn; obtain stable evidence and exact dates for three candidates; verify CTFtime identity; review repo READMEs for remaining projects; confirm event details and galleries; approve privacy text against actual providers. Keep unresolved details private in Sanity verification notes.
+
+## Published-content follow-up — 2026-12-07
+
+The user explicitly confirmed Harish's GitHub as https://github.com/Harishkumar-47 . The public profile displays Harish_Kumar; this account is now linked to St3v3 in the public member data. Other same-name profiles remain excluded.
+
+New reviewed source records:
+
+- **LUN4R qualifiers:** https://ctftime.org/event/3435 lists BeyondBug at 26th with 2,799 points. Its event calendar (https://ctftime.org/event/list/?year=2026) gives 20 September 2026. Named founder participation and finals qualification are corroborated by the indexed BeyondBug announcement on https://in.linkedin.com/in/harish-kumar-vs .
+- **LUN4R final:** https://ctftime.org/event/3465 lists BeyondBug at 11th with 1,150 points on 3–4 October 2026. Karan's public recap, indexed at https://in.linkedin.com/in/rj-karan and reposted at https://in.linkedin.com/in/kadhiravan-e-g , names the four founders. This is a final placement, not a win.
+- **SecLeaf Q4 CTF:** the indexed BeyondBug announcement at https://in.linkedin.com/in/kadhiravan-e-g names Harish, Karan, Kadhiravan and Jashwanth, reporting first with 7,507 points. Official event dates 31 October–1 November 2026 are supported by https://ctf.secleaf.tech/ and the organizer's request https://github.com/ctftime/ctftime.org/issues/614 . The result is clearly labelled `reported`; no official result board was retrieved. The official event date does not independently confirm the ranking. No prize amount is claimed.
+- **Cyber Apocalypse CTF 2026:** Harish's public indexed post at https://in.linkedin.com/in/harish-kumar-vs reports participation with X3n_F0rc3, team rank 310 of 6,744, 105/136 solves and 43,250 points. This is a member-reported external-team result associated only with Harish. The exact event date is left unspecified; display uses the stated year 2026 rather than a fabricated day.
+- **AWS SBG:** indexed SIET research-lab announcement on https://in.linkedin.com/in/rj-karan identifies Jashwanth as SBG lead and Karan, Kadhiravan and Harish as co-leads. The community's own launch post is https://www.linkedin.com/posts/awsatsiet_aws-awsstudentbuildergroup-awsbuildercenter-activity-7511306460891353088-EmFe . Kadhiravan's indexed post reports an AWS Community SBG core-team badge. Public prose now identifies the four founders' student core-team involvement and distinguishes these community roles from their equal BeyondBug founding-member designation. No AWS partnership or sponsorship is asserted.
+
+Public-source snapshots display without CMS configuration. When Sanity is configured, only its published approved records are queried; the seed script adds the researched records as editable drafts, preserving editorial publication control. `reported` is separate from `verified` and always labelled on the public timeline. Pending/rejected candidates never enter that timeline.
+
+The two visual references were rechecked. The forest reference still could not be reached; actual headless Firefox navigation crashed (exit 139). Its linked repository was found at https://github.com/dangerb3/forest-parallax but a reuse license was not established. New background/transparent-foreground artwork was generated independently; prompts and delivery paths are in FOREST_ASSETS.md. The public https://www.emergentmind.com/bugs description was reviewed; no proprietary code was copied. Browser-level visual matching remains unverified.

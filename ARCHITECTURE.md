@@ -15,7 +15,7 @@ Visitor ──validated POST──> rate limit + Turnstile ──> Resend ──
 
 ## Content and caching
 
-`src/lib/content.ts` centralizes public reads. Sanity uses the published perspective; verified achievements are filtered; future posts are excluded. The read token stays on the server. Production must use a private dataset because candidates and published future posts must not be discoverable through an unauthenticated Content Lake API.
+`src/lib/content.ts` centralizes public reads. Sanity uses the published perspective; approved verified/reported achievements are filtered and reported claims are labelled; future posts are excluded. The read token stays on the server. Production must use a private dataset because candidates and published future posts must not be discoverable through an unauthenticated Content Lake API.
 
 The fetch cache and homepage content cache use the `content` tag with a five-minute fallback TTL. The signed Sanity webhook expires that tag using `revalidateTag('content', {expire: 0})`; subsequent public reads rebuild affected pages without a Vercel code deployment. Team pages derive associated projects/articles/events/results from document references. A failed CMS read yields safe empty content or the documented research snapshot; a cold failure may omit CMS-only records. Persistent last-good caching should be verified in the deployed runtime. No private draft is used as fallback.
 
@@ -47,3 +47,12 @@ Canvas anatomy is procedural: six species families, body ellipses/segments, knee
 ## Operational limitations
 
 Dependencies are not yet resolved or compiled in this restricted environment. Full CMS, mail, revalidation, browser and accessibility verification are launch gates. The local source branch is prepared for review; provider configuration and final integration tests remain external setup. See TEST_REPORT.md and DEPLOYMENT.md.
+
+
+## Forest and content update
+
+The shared root layout now mounts ForestBackdrop on public routes. Generated woodland and transparent foreground assets replace the hero-only branch silhouettes; independent layers retain GSAP depth and cursor response. Article pages retain the scene in a quieter static treatment. An ambient Canvas ecosystem spans normal public routes, while /ecosystem has its own larger field and article/administrative routes omit crawling inhabitants.
+
+Legs now have persistent world-space planted feet, swing phases and two-bone inverse-kinematic knees. Body appearance differs by species: beetle shell grooves, ant waist/mandibles, ladybug markings, spider leg hairs, firefly light and centipede segmentation. Text/control bounds are avoided and occlude decorative bugs. Existing reduced-motion, pause/disable, frame cleanup, visibility and adaptive-density controls remain.
+
+Researched milestone snapshots are used only in unconfigured/offline fallback mode. Configured public reads still use the published Sanity perspective and exclude pending/rejected records. Reported public statements are distinct from independently corroborated rankings; year-only records do not invent a date. Harish’s X3n_F0rc3 participation is associated only with his member record.

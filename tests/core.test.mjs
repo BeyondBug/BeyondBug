@@ -11,3 +11,29 @@ test('RSS escaping prevents markup injection',()=>assert.equal(escapeXml('<scrip
 test('terminal interprets a fixed command vocabulary and treats code as text',()=>{assert.match(terminalResponse('sudo beyondbug'),/Access granted/);assert.match(terminalResponse('PROJECTS'),/Explore \/projects/);assert.match(terminalResponse('process.exit(1)'),/Command not found/);assert.equal(slugify('Breach Point ’26!'),'breach-point-26')});
 test('insect population is bounded and has six anatomy families',()=>{const bugs=createBugs(12,600,400);assert.equal(bugs.length,12);assert.equal(new Set(bugs.map(b=>b.kind)).size,6);assert.ok(bugs.every(b=>b.x>=0&&b.x<=600&&b.y>=0&&b.y<=400))});
 test('resting insects remain still; long simulation stays in bounds',()=>{const b=createBugs(1,600,400)[0];b.rest=2;const start={x:b.x,y:b.y};stepBug(b,.1,600,400,{x:-1000,y:-1000},[]);assert.equal(b.x,start.x);assert.equal(b.y,start.y);b.rest=0;for(let i=0;i<15000;i++)stepBug(b,.04,600,400,{x:300,y:200},[]);assert.ok(Number.isFinite(b.angle));assert.ok(b.x>=5&&b.x<=595&&b.y>=5&&b.y<=395)});
+
+test('arthropod rigs use species-specific leg counts',()=>{
+  const bugs=createBugs(6,600,400);
+  assert.deepEqual(bugs.map(b=>b.legs.length),[6,6,6,8,6,22]);
+});
+test('feet remain planted in world coordinates between steps',()=>{
+  const random=Math.random;
+  Math.random=()=>0.5;
+  try{
+    const bug=createBugs(1,600,400)[0];
+    bug.target=bug.angle;
+    const start={x:bug.x,y:bug.y};
+    const feet=bug.legs.map(leg=>({...leg.foot}));
+    stepBug(bug,0.01,600,400,{x:-1000,y:-1000},[]);
+    assert.ok(Math.hypot(bug.x-start.x,bug.y-start.y)>0);
+    assert.deepEqual(bug.legs.map(leg=>leg.foot),feet);
+  }finally{Math.random=random}
+});
+test('articulated feet stay finite through turns and stepping cycles',()=>{
+  const bugs=createBugs(6,800,600);
+  for(let i=0;i<2000;i++)for(const bug of bugs)stepBug(bug,0.04,800,600,{x:400,y:300},[]);
+  for(const bug of bugs)for(const leg of bug.legs){
+    assert.ok(Number.isFinite(leg.foot.x)&&Number.isFinite(leg.foot.y));
+    assert.ok(leg.swing>=0&&leg.swing<=1);
+  }
+});
