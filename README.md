@@ -4,7 +4,7 @@ A Next.js App Router website for the BeyondBug collective. Intended repository: 
 
 ## Implementation status
 
-Source implementation is present. **This is not yet a verified production release.** Dependency installation was blocked by sandbox DNS restrictions (`EAI_AGAIN registry.npmjs.org`); there is no resolved lockfile. The production build, type check, lint, browser inspection, CMS authentication, configured email delivery and external publishing must still be verified. See [TEST_REPORT.md](TEST_REPORT.md) for executed checks and [DEPLOYMENT.md](DEPLOYMENT.md) for exact setup actions. No deployment or GitHub push is claimed.
+Source implementation and a resolved dependency lockfile are present. The latest local checks pass strict TypeScript, lint and 10 Vitest tests. A full production build is still being verified; no successful Vercel release is claimed. See [TEST_REPORT.md](TEST_REPORT.md) for executed checks and [DEPLOYMENT.md](DEPLOYMENT.md) for setup actions.
 
 The shell cannot access external services. GitHub and Vercel integrations were discovered but are not connected. No credentials are included.
 
@@ -18,7 +18,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-On the first network-enabled installation, inspect dependency compatibility and advisories, then commit the generated `package-lock.json`. Use `npm ci` thereafter. Dependency ranges select stable compatible majors; registry resolution and the final lockfile are still required. Next 16 and next-sanity 13 are paired with React 19.2, Sanity 5 and styled-components 6 according to the integration's documented peer ranges.
+Use `npm ci` to install the committed lockfile reproducibly. Review dependency advisories and compatibility when updating it. Next 16 and next-sanity 13 are paired with React 19.2, Sanity 5 and styled-components 6 according to the integration's documented peer ranges.
 
 Without a Sanity project ID, the site serves a clearly documented research snapshot of members and seven repositories. Unverified achievements, events and articles are **not** populated with fictional data. Abstract member illustrations are deliberate placeholders pending photograph permission. The contact endpoint returns an explicit configuration error instead of pretending delivery succeeded.
 
@@ -72,4 +72,4 @@ These scripts do not automatically load `.env.local`. To run locally after confi
 
 CTFtime team identity and organizer APIs have not been verified, so no CTFtime scraper or arbitrary-URL fetcher exists. GitHub releases are the implemented discovery adapter; all discoveries require editor approval. Manual candidates support other evidence. There is no AI extraction or automatic award publication. No legal registration, AWS sponsorship or AWS partnership is implied.
 
-Local commit creation was attempted but Git has no author identity configured. Source remains staged on the feature branch; no identity was invented. Configure your own repository-local Git author identity before committing.
+The original source and article syntax fix have been committed on the feature branch. Subsequent deployment fixes are tracked separately. GitHub pushes from the restricted agent shell still fail DNS resolution.

@@ -68,3 +68,10 @@ The dependency-free TypeScript syntax stripper parsed 27 non-TSX modules without
 ## Vercel parser failure follow-up — 2026-12-07
 
 Vercel successfully installed dependencies and reported an ECMAScript parser error in `src/components/blog/ArticleBody.tsx`, at the copy-code button. The inline async handler was missing its JSX expression's closing brace. The clipboard logic now lives in a named async function referenced by `onClick`, and the component is formatted for review. Adjacent event handlers were inspected for the same omission. `git diff --check` passed. Local dependency installation was retried but failed with EAI_AGAIN for registry.npmjs.org; `npm run build` still cannot start because Next.js is not installed. This fix has not yet passed a production build; a fresh Vercel build is required.
+
+
+## Local deployment verification follow-up — 2026-12-07
+
+Dependencies are now installed and a real npm lockfile exists. `npm test` passed 10 Vitest tests. An initial strict type check found nullable DOM capture in Forest and an inferred overly narrow project-array type; both were corrected. `npm run typecheck` then exited 0. `npm run lint` exited 0 with no warnings after naming the PostCSS configuration export. These results supersede the earlier dependency-blocked attempts for these checks.
+
+Default Turbopack builds were interrupted after extended compilation with no result. A diagnostic Webpack build exposed a failure parsing output from the new TypeScript CLI integration. The application uses TypeScript 5.9, so `experimental.useTypeScriptCli: false` selects the documented compiler API while keeping strict production type checking enabled. A fresh Webpack production build is in progress; no successful complete build, browser QA or deployment is claimed yet.
