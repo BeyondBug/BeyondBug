@@ -99,3 +99,20 @@ Final update checks completed: `npm run lint` and `npm run typecheck` exited 0; 
 Added a one-command deployment helper for the existing `netclub/beyond-bug` project after the user reported that the public forest URL returned the ecosystem 404 page. The helper checks project access before linking, creates a fresh staged production deployment from the local checkout, promotes it, then verifies all four public forest assets by content type and SHA-256 rather than trusting a build-success label. No duplicate project is created automatically.
 
 Four dependency-free deployment tests passed: strict CLI URL validation; all four correct live-asset responses; rejection of 404/HTML/wrong-version responses; and stopping before publication when the existing project cannot be inspected. A fifth subprocess CLI test is skipped in this agent sandbox because spawning a child Node executable returns EPERM; it runs normally where that operation is allowed. The same CLI was separately invoked directly in a shell with an invalid origin and correctly exited 1 with its validation message. Network/project responses in these tests are mocked, not cloud deployment evidence. Shell syntax and JavaScript syntax checks passed. The attempted real deployment was blocked by EAI_AGAIN resolving registry.npmjs.org, so no authenticated deployment or domain update was completed from this agent session. The existing forest artwork, insect renderer and previously passed production build are unchanged by this operational helper.
+
+
+## Forest floor and editorial redesign — 2026-12-08
+
+- Ambient insects moved beneath public content, inside a shallow forest-floor canvas and behind foreground vegetation. Their articulated rigs are retained at smaller sizes and lower density; accessible controls remain outside the decorative aria-hidden scene.
+- Added two original silhouette layers with independent scroll depth and changed the hero/section typography and homepage copy.
+- `npm run test:core`: 10 passed. `npm test`: 13 passed. `npm run test:deployment`: 5 passed, 1 sandbox-related subprocess skip. Live-asset verification now includes the two new SVG layers as well as the four WebP assets.
+- Shell syntax, verification-script syntax and `git diff --check` passed.
+- Updated Playwright journeys for the wordmark, six parallax layers, forest-floor containment and accessible controls. Browser execution remains blocked: direct Chromium launch failed because the Playwright executable is missing. No desktop/mobile screenshot or browser visual match is claimed.
+- An initial standalone TypeScript check overlapped Next’s cleanup of generated `.next/types` and reported missing generated files. A sequential check after the production build will determine the final status.
+
+
+The follow-up standalone `npm run typecheck` exited 0 after generated route types were available. `npm run lint` exited 0. The production build compiled successfully, completed its TypeScript pass and generated all 19 static pages; its final tracing step subsequently completed and `npm run build` exited 0. The full production build passed for this revision. The generated homepage HTML was parsed and confirmed to include six depth layers, the forest floor, the new accessible wordmark and the revised copy.
+
+A real `npm run deploy` attempt stopped before login/upload with `EAI_AGAIN` resolving `registry.npmjs.org`. No live deployment or domain change was completed from this environment for this redesign.
+
+The GitHub push was also attempted and failed because this environment could not resolve `github.com`. The committed redesign remains available in the local feature branch; it has not been pushed by this session.

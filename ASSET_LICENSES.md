@@ -36,3 +36,5 @@ Service pricing/usage eligibility is separate from a code license. See DEPLOYMEN
 ## Version 2 forest
 
 Four original generated WebP assets now provide the shared forest and transparent near canopy. They were created through the built-in image-generation tool, then optimized with Sharp. The foreground retains a true alpha channel. See [FOREST_ASSETS.md](FOREST_ASSETS.md) for saved paths, final prompts and reference inspection limits. No third-party source, forest asset, insect rendering code or protected LinkedIn material was cloned.
+
+- `public/forest/trunks-far.svg` and `trunks-near.svg`: original code-drawn silhouettes created for BeyondBug on 2026-12-08; no third-party reference code or artwork used. Georgia/Times New Roman are system font references, not redistributed font files.

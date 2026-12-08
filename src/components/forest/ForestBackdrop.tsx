@@ -12,8 +12,7 @@ export default function ForestBackdrop() {
     <>
       <link rel="preload" as="image" href="/forest/canopy-v2.webp" type="image/webp" media="(min-width: 761px)" fetchPriority="high" />
       <link rel="preload" as="image" href="/forest/canopy-v2-mobile.webp" type="image/webp" media="(max-width: 760px)" fetchPriority="high" />
-      <div className={`site-forest${quiet ? ' reading-forest' : ''}`}><Forest quiet={quiet} /></div>
-      {!quiet && pathname !== '/ecosystem' && <div className="site-bugs"><BugEngine ambient /></div>}
+      <div className={`site-forest${quiet ? ' reading-forest' : ''}`}><Forest quiet={quiet}>{!quiet && pathname !== '/ecosystem' && <BugEngine ambient />}</Forest></div>
     </>
   );
 }

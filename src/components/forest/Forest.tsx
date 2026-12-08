@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
-export default function Forest({ quiet = false }: { quiet?: boolean }) {
+export default function Forest({ quiet = false, children }: { quiet?: boolean; children?: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -22,12 +22,13 @@ export default function Forest({ quiet = false }: { quiet?: boolean }) {
       const context = gsap.context(() => {
         gsap.utils.toArray<HTMLElement>('[data-depth]', el).forEach(layer => {
           gsap.to(layer, {
-            yPercent: Number(layer.dataset.depth) * 16,
+            yPercent: Number(layer.dataset.depth) * 30,
+            scale: 1 + Number(layer.dataset.depth) * 0.06,
             ease: 'none',
             scrollTrigger: {
               start: 0,
-              end: () => Math.max(innerHeight, document.documentElement.scrollHeight - innerHeight),
-              scrub: 1.2,
+              end: () => innerHeight * 1.6,
+              scrub: 0.8,
               invalidateOnRefresh: true,
             },
           });
@@ -55,9 +56,12 @@ export default function Forest({ quiet = false }: { quiet?: boolean }) {
     <div className={`forest forest-v2${quiet ? ' forest-quiet' : ''}`} ref={root} aria-hidden="true">
       <div className="forest-sky" />
       <div className="forest-layer forest-landscape" data-depth="0.18" />
+      <div className="forest-layer forest-distant-trunks" data-depth="0.28" />
       <div className="forest-layer forest-depth-veil" data-depth="0.35" />
       <div className="forest-rays" />
       <div className="forest-fog" data-depth="0.55" />
+      <div className="forest-layer forest-middle-trunks" data-depth="0.65" />
+      <div className="forest-floor" data-depth="0.75">{children}</div>
       <div className="forest-layer forest-near-canopy" data-depth="0.85" />
       <div className="forest-layer forest-fern-edge" data-depth="1.1" />
       <div className="forest-vignette" />

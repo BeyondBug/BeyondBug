@@ -8,6 +8,8 @@ export const forestAssets = [
   'forest/canopy-v2-mobile.webp',
   'forest/foreground-v2.webp',
   'forest/foreground-v2-mobile.webp',
+  'forest/trunks-far.svg',
+  'forest/trunks-near.svg',
 ];
 const publicDirectory = new URL('../public/', import.meta.url);
 
@@ -32,8 +34,9 @@ export async function verifyForestAssets(base, fetcher = fetch) {
       cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(20000),
     });
     if (!response.ok) throw new Error(`${asset} returned HTTP ${response.status} at ${origin}. The new forest is not confirmed on this domain.`);
-    if (!response.headers.get('content-type')?.startsWith('image/webp')) {
-      throw new Error(`${asset} returned a page instead of a WebP image. Check the deployment's domain assignment.`);
+    const mime = asset.endsWith('.svg') ? 'image/svg+xml' : 'image/webp';
+    if (!response.headers.get('content-type')?.startsWith(mime)) {
+      throw new Error(`${asset} returned a page instead of the expected image. Check the deployment's domain assignment.`);
     }
     const actual = createHash('sha256').update(new Uint8Array(await response.arrayBuffer())).digest('hex');
     if (actual !== expected) throw new Error(`${asset} is different from the local artwork. This domain is serving another version.`);

@@ -15,7 +15,7 @@ if [[ -n "${VERCEL_ORG_ID:-}" || -n "${VERCEL_PROJECT_ID:-}" ]]; then
   exit 1
 fi
 
-for beyondbug_asset in public/forest/canopy-v2.webp public/forest/canopy-v2-mobile.webp public/forest/foreground-v2.webp public/forest/foreground-v2-mobile.webp; do
+for beyondbug_asset in public/forest/canopy-v2.webp public/forest/canopy-v2-mobile.webp public/forest/foreground-v2.webp public/forest/foreground-v2-mobile.webp public/forest/trunks-far.svg public/forest/trunks-near.svg; do
   if [[ ! -s "$beyondbug_asset" ]]; then
     printf 'Missing local artwork: %s. Run this from the updated BeyondBug checkout.\n' "$beyondbug_asset" >&2
     exit 1

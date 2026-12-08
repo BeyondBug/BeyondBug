@@ -1,8 +1,8 @@
 import {test,expect} from '@playwright/test';
-test('forest, navigation and complete public routes',async({page})=>{await page.goto('/');await expect(page.getByRole('heading',{name:'BEYONDBUG.'})).toBeVisible();await expect(page.locator('.forest-layer')).toHaveCount(4);await expect(page.locator('canvas')).toBeVisible();await page.screenshot({path:`artifacts/home-${test.info().project.name}.png`,fullPage:true});for(const route of ['/about','/team','/team/harish-kumar','/team/jashwanth-mahalingam','/team/karan-rj','/team/kadhiravan','/projects','/projects/concord','/achievements','/blog','/events','/ecosystem','/privacy','/studio']){const response=await page.goto(route);expect(response?.status(),route).toBe(200);await expect(page.locator('#main')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route).toBe(true)}});
+test('forest, navigation and complete public routes',async({page})=>{await page.goto('/');await expect(page.getByRole('heading',{name:'BeyondBug',exact:true})).toBeVisible();await expect(page.locator('.forest-layer')).toHaveCount(6);await expect(page.locator('canvas')).toBeVisible();await page.screenshot({path:`artifacts/home-${test.info().project.name}.png`,fullPage:true});for(const route of ['/about','/team','/team/harish-kumar','/team/jashwanth-mahalingam','/team/karan-rj','/team/kadhiravan','/projects','/projects/concord','/achievements','/blog','/events','/ecosystem','/privacy','/studio']){const response=await page.goto(route);expect(response?.status(),route).toBe(200);await expect(page.locator('#main')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route).toBe(true)}});
 test('project filtering and searching',async({page})=>{await page.goto('/projects');await page.getByRole('button',{name:'Cloud',exact:true}).click();await expect(page.getByRole('heading',{name:'TerraSecure'})).toBeVisible();await expect(page.getByRole('heading',{name:'Concord'})).toHaveCount(0);await page.getByRole('button',{name:'All',exact:true}).click();await page.getByRole('searchbox').fill('Concord');await expect(page.locator('.project-row')).toHaveCount(1)});
 test('safe optional terminal',async({page})=>{await page.goto('/');await page.getByLabel('Terminal command').fill('sudo beyondbug');await page.getByRole('button',{name:'Run simulated command'}).click();await expect(page.getByRole('log')).toContainText('Welcome to the swarm.');await page.getByLabel('Terminal command').fill('process.exit(1)');await page.getByRole('button',{name:'Run simulated command'}).click();await expect(page.getByRole('log')).toContainText('Command not found')});
-test('reduced motion, ecosystem controls and keyboard entry',async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'Skip to content'})).toBeFocused();await page.goto('/ecosystem');await page.getByLabel('Ecosystem').selectOption('Skeleton');await page.getByRole('button',{name:'Meet an inhabitant'}).click();await expect(page.getByRole('status')).toContainText('beginning of a discovery');await page.screenshot({path:`artifacts/ecosystem-${test.info().project.name}.png`})});
+test('reduced motion, ecosystem controls and keyboard entry',async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'Skip to content'})).toBeFocused();await page.goto('/ecosystem');await page.getByLabel('Forest life').selectOption('Skeleton');await page.getByRole('button',{name:'Meet an inhabitant'}).click();await expect(page.getByRole('status')).toContainText('Beetles protect');await page.screenshot({path:`artifacts/ecosystem-${test.info().project.name}.png`})});
 test('contact errors and unsigned webhooks',async({request})=>{const invalid=await request.post('/api/contact',{headers:{Origin:'http://127.0.0.1:3000'},data:{name:'x'}});expect(invalid.status()).toBe(400);const cross=await request.post('/api/contact',{headers:{Origin:'https://untrusted.example'},data:{}});expect(cross.status()).toBe(403);for(const route of ['/api/revalidate','/api/webhooks/github']){const response=await request.post(route,{data:{}});expect([401,503]).toContain(response.status())}});
 test('missing content and machine readable feeds',async({page,request})=>{const r=await page.goto('/blog/no-such-post');expect(r?.status()).toBe(404);for(const route of ['/rss.xml','/robots.txt','/sitemap.xml'])expect((await request.get(route)).status()).toBe(200)});
 test('researched milestones and Harish GitHub attribution are public',async({page})=>{
@@ -17,4 +17,19 @@ test('researched milestones and Harish GitHub attribution are public',async({pag
  await expect(apocalypse).toContainText('Reported in a public team / member announcement');
  await expect(page.locator('.site-forest')).toHaveCSS('position','fixed');
  await expect(page.locator('.forest-landscape')).toHaveCSS('background-image',/canopy-v2/);
+});
+
+test('ambient inhabitants stay inside the forest and controls remain accessible',async({page})=>{
+ await page.goto('/');
+ const floor=page.locator('.site-forest .forest-floor');
+ await expect(floor.locator('canvas')).toBeVisible();
+ const bounds=await floor.boundingBox();
+ expect(bounds).not.toBeNull();
+ expect(bounds!.height).toBeLessThanOrEqual(page.viewportSize()!.height*.3);
+ const control=page.getByLabel('Forest life');
+ await expect(control).toBeVisible();
+ expect(await control.evaluate(node=>node.closest('[aria-hidden="true"]'))).toBeNull();
+ await control.selectOption('Disabled');
+ await expect(control).toHaveValue('Disabled');
+ await control.selectOption('Normal');
 });

@@ -17,16 +17,16 @@ test('deployment URL parsing accepts official CLI output and rejects other origi
   }
 });
 
-test('verification confirms all four actual asset hashes without making real network calls', async () => {
+test('verification confirms all forest asset hashes without making real network calls', async () => {
   const requested = [];
   const matches = await verifyForestAssets('https://beyond-bug.vercel.app', async url => {
     const path = new URL(url).pathname;
     requested.push(path);
     const bytes = await readFile(new URL(`../public${path}`, import.meta.url));
-    return new Response(bytes, { headers: { 'content-type': 'image/webp' } });
+    return new Response(bytes, { headers: { 'content-type': path.endsWith('.svg') ? 'image/svg+xml' : 'image/webp' } });
   });
   assert.deepEqual(matches, forestAssets);
-  assert.equal(requested.length, 4);
+  assert.equal(requested.length, forestAssets.length);
 });
 
 test('404, HTML fallback and wrong image versions never report deployment success', async () => {

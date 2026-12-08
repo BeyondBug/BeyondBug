@@ -1,7 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
 import { createBugs, drawBug, stepBug, species, type Bug } from './engine';
+
+const subscribe = () => () => {};
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
 
 type Mode = 'Normal' | 'Skeleton' | 'Reduced' | 'Paused' | 'Disabled';
 const facts = [
@@ -14,6 +19,7 @@ const facts = [
 ];
 
 export default function BugEngine({ exhibit = false, ambient = false }: { exhibit?: boolean; ambient?: boolean }) {
+  const mounted = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
   const canvas = useRef<HTMLCanvasElement>(null);
   const bugs = useRef<Bug[]>([]);
   const dimensions = useRef({ width: 0, height: 0 });
@@ -35,7 +41,7 @@ export default function BugEngine({ exhibit = false, ambient = false }: { exhibi
     const pointer = { x: -1000, y: -1000 };
 
     const measureObstacles = () => {
-      if (exhibit) return;
+      if (exhibit || ambient) return;
       const origin = el.getBoundingClientRect();
       const container = ambient ? document : el.parentElement?.parentElement;
       obstacles = Array.from(container?.querySelectorAll('h1,h2,h3,p,a,button,input,textarea,select') || [])
@@ -54,7 +60,7 @@ export default function BugEngine({ exhibit = false, ambient = false }: { exhibi
       const dpr = Math.min(devicePixelRatio || 1, weak ? 1.25 : 1.5);
       el.width = Math.round(width * dpr); el.height = Math.round(height * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = mode === 'Reduced' ? (exhibit ? 8 : 4) : exhibit ? (width < 700 ? 20 : weak ? 30 : 48) : (width < 700 ? 7 : weak ? 12 : 18);
+      const count = mode === 'Reduced' ? (exhibit ? 8 : ambient ? 2 : 4) : exhibit ? (width < 700 ? 20 : weak ? 30 : 48) : (width < 700 ? 3 : weak ? 5 : 7);
       const old = dimensions.current;
       if (old.width && old.height && (old.width !== width || old.height !== height)) {
         for (const bug of bugs.current) {
@@ -67,12 +73,14 @@ export default function BugEngine({ exhibit = false, ambient = false }: { exhibi
       bugs.current = bugs.current.slice(0, count);
       if (bugs.current.length < count) {
         const extra = createBugs(count, width, height).slice(bugs.current.length);
-        if (exhibit) extra.forEach(bug => {
+        if (exhibit || ambient) extra.forEach(bug => {
+          const factor = ambient ? 0.4 + bug.variation * 0.2 : 1.35;
           for (const leg of bug.legs) for (const point of [leg.foot, leg.from, leg.to]) {
-            point.x = bug.x + (point.x - bug.x) * 1.35;
-            point.y = bug.y + (point.y - bug.y) * 1.35;
+            point.x = bug.x + (point.x - bug.x) * factor;
+            point.y = bug.y + (point.y - bug.y) * factor;
           }
-          bug.scale *= 1.35;
+          bug.scale *= factor;
+          if (ambient) bug.speed *= 0.65;
         });
         bugs.current.push(...extra);
       }
@@ -134,23 +142,25 @@ export default function BugEngine({ exhibit = false, ambient = false }: { exhibi
     };
   }, [mode, exhibit, ambient]);
 
+  const controls = (
+    <div className={`bug-controls${ambient ? ' forest-controls' : ''}`}>
+      <label htmlFor={exhibit ? 'exhibit-mode' : 'bug-mode'}>
+        Forest life
+        <select id={exhibit ? 'exhibit-mode' : 'bug-mode'} value={mode} onChange={event => setMode(event.target.value as Mode)}>
+          {['Normal', 'Skeleton', 'Reduced', 'Paused', 'Disabled'].map(value => <option key={value}>{value}</option>)}
+        </select>
+      </label>
+      {exhibit && <button type="button" onClick={() => {
+        const kind = nextCreature.current++ % species.length;
+        setFact(`${species[kind]}: ${facts[kind]}`);
+      }}>Meet an inhabitant</button>}
+    </div>
+  );
+
   return (
     <div className={exhibit ? 'bug-exhibit' : 'bug-overlay'}>
       <canvas ref={canvas} aria-hidden="true" style={{ pointerEvents: exhibit ? 'auto' : 'none' }} />
-      <div className="bug-controls">
-        <label htmlFor={exhibit ? 'exhibit-mode' : 'bug-mode'}>
-          Ecosystem
-          <select id={exhibit ? 'exhibit-mode' : 'bug-mode'} value={mode} onChange={event => setMode(event.target.value as Mode)}>
-            {['Normal', 'Skeleton', 'Reduced', 'Paused', 'Disabled'].map(value => <option key={value}>{value}</option>)}
-          </select>
-        </label>
-        {exhibit && (
-          <button type="button" onClick={() => {
-            const kind = nextCreature.current++ % species.length;
-            setFact(`${species[kind]}: ${facts[kind]} Every bug is the beginning of a discovery.`);
-          }}>Meet an inhabitant</button>
-        )}
-      </div>
+      {ambient ? (mounted ? createPortal(controls, document.body) : null) : controls}
       {exhibit && <p className="bug-fact" role="status">{fact || 'Tap an inhabitant, or use “Meet an inhabitant” to discover the forest.'}</p>}
     </div>
   );
