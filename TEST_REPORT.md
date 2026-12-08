@@ -116,3 +116,12 @@ The follow-up standalone `npm run typecheck` exited 0 after generated route type
 A real `npm run deploy` attempt stopped before login/upload with `EAI_AGAIN` resolving `registry.npmjs.org`. No live deployment or domain change was completed from this environment for this redesign.
 
 The GitHub push was also attempted and failed because this environment could not resolve `github.com`. The committed redesign remains available in the local feature branch; it has not been pushed by this session.
+
+
+## Build-memory mitigation following Vercel SIGKILL — 2026-12-08
+
+The user’s staged Vercel production deployment reached the build and exited with SIGKILL. The final CLI message does not prove OOM; full cloud phase logs/System Report were requested. Following the installed Next.js memory guide, enabled Webpack memory optimizations and its isolated build worker, limited static workers to one, and limited per-worker page concurrency to one. Production type checking remains enabled.
+
+`npm run lint` exited 0. The complete `npm run build` exited 0: compilation, TypeScript, all 19 static pages, optimization and build traces passed. The actual output confirms one worker for page-data collection and static generation. Bash reported 11m6.925s elapsed on this local run; this is not a Vercel timing measurement. `git diff --check` passed. No aggregate peak-memory measurement or successful cloud retry is claimed. The available `/usr/bin/time` measurement attempt failed because that executable is absent; the successful build used Bash’s timing builtin instead.
+
+No application behavior or dependency version changed in this configuration fix. Browser tests were not rerun for this build-configuration-only change. The Vercel cloud fix remains unverified until the user retries the staged deployment from the updated checkout.

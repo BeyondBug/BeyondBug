@@ -108,3 +108,12 @@ Official references checked 2026-12-08: https://vercel.com/docs/cli/link , https
 ### Sign-in reports `fetch failed`
 
 If this happens immediately after the device URL, authentication has not completed and the helper has not uploaded or promoted code. The message alone does not identify whether the cause is DNS, TLS, a proxy, or the remote service. Run `npx --yes vercel@68.6.0 login`, open the newly printed device URL in your browser, approve sign-in, and leave the terminal open until it confirms success. Then rerun `npm run deploy`. Do not reuse an expired device URL. If the request fails again, try another network such as a phone hotspot to check whether the failure depends on the network. Do not disable TLS certificate verification. Official login flow: https://vercel.com/docs/cli/login .
+
+
+### Build forcibly stopped with SIGKILL
+
+A SIGKILL reports forced termination; the final CLI message alone does not establish the cause. Inspect the deployment’s Build Logs and any System Report, especially the last completed phase and peak memory. Vercel documents build-container memory exhaustion as a common cause: https://vercel.com/kb/guide/troubleshooting-sigkill-out-of-memory-errors . This is build memory, separate from Function CPU/runtime memory settings.
+
+The Next.js build now enables `experimental.webpackMemoryOptimizations` and explicitly keeps the isolated Webpack build worker enabled. It caps the static worker count (`cpus: 1`) and per-worker page-generation concurrency at one. This reduces concurrent work; builds may take longer. Production TypeScript validation remains enabled. These options were checked against the installed Next.js 16.5.1 documentation/types and https://nextjs.org/docs/app/guides/memory-usage . No dependency version, paid Vercel build-machine setting, runtime memory setting or authentication configuration is changed.
+
+Retry with `npm run deploy` from the updated application directory. The helper stages production first and promotes only after the build succeeds, so a failed staged build does not replace the active domain. If it is still killed, retain the final build phase and Vercel System Report before making further changes; a successful local build does not prove a cloud-memory fix.
