@@ -9,6 +9,16 @@ beyondbug_scope='netclub'
 beyondbug_project='beyond-bug'
 beyondbug_domain='https://beyond-bug.vercel.app'
 beyondbug_cli=(npx --yes vercel@68.6.0)
+beyondbug_local_build=false
+case "${1:-}" in
+  '') ;;
+  --local-build) beyondbug_local_build=true ;;
+  *) printf 'Usage: npm run deploy or npm run deploy:local\n' >&2; exit 2 ;;
+esac
+if (( $# > 1 )); then
+  printf 'Unexpected deployment arguments.\n' >&2
+  exit 2
+fi
 
 if [[ -n "${VERCEL_ORG_ID:-}" || -n "${VERCEL_PROJECT_ID:-}" ]]; then
   printf 'Clear VERCEL_ORG_ID and VERCEL_PROJECT_ID overrides before deploying to the named project.\n' >&2
@@ -42,9 +52,29 @@ fi
 "${beyondbug_cli[@]}" project inspect "$beyondbug_project" --scope "$beyondbug_scope"
 "${beyondbug_cli[@]}" link --yes --project "$beyondbug_project" --scope "$beyondbug_scope"
 
-# Build this exact local source as a staged production deployment, then promote it.
-# --force prevents reuse of the previous source build cache.
-beyondbug_output="$("${beyondbug_cli[@]}" deploy --prod --skip-domain --force --yes --scope "$beyondbug_scope")"
+# Stage a production deployment before assigning the live domain.
+beyondbug_deploy_flags=(--prod --skip-domain --force --yes --scope "$beyondbug_scope")
+if [[ "$beyondbug_local_build" == true ]]; then
+  printf '\nBuilding the production package on this computer before uploading it.\n'
+  "${beyondbug_cli[@]}" pull --environment=production --yes --scope "$beyondbug_scope"
+  if ! "${beyondbug_cli[@]}" build --prod --scope "$beyondbug_scope"; then
+    printf 'Local Vercel build failed. Nothing was uploaded or promoted.\n' >&2
+    exit 1
+  fi
+  if [[ ! -s .vercel/output/config.json ]]; then
+    printf 'The local build produced no Vercel output config; stopping before upload.\n' >&2
+    exit 1
+  fi
+  beyondbug_deploy_flags+=(--prebuilt --archive=tgz)
+fi
+if ! beyondbug_output="$("${beyondbug_cli[@]}" deploy "${beyondbug_deploy_flags[@]}")"; then
+  printf '\nDeployment failed; the helper did not promote it.\n' >&2
+  printf 'Read the build logs with: npx --yes vercel@68.6.0 inspect <deployment-url> --logs --scope netclub\n' >&2
+  if [[ "$beyondbug_local_build" == false ]]; then
+    printf 'For a cloud build that is killed, use npm run deploy:local to build on this computer and upload the prebuilt package.\n' >&2
+  fi
+  exit 1
+fi
 beyondbug_url="$(node --input-type=module - "$beyondbug_output" <<'NODE'
 import {vercelOrigin} from './scripts/verify-deployment.mjs';
 console.log(vercelOrigin(process.argv[2]));

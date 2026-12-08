@@ -139,3 +139,12 @@ The supplied checkout has no license/permission file; this unresolved provenance
 
 
 Final reference-integration verification: `npm run lint` exited 0 and the complete `npm run build` exited 0. Webpack compilation, strict production TypeScript validation, all 19 static pages, final optimization and build traces passed. The generated homepage HTML was parsed: it contains exactly three reference layers, the accessible BeyondBug heading and divisors 1.6/2/2.5/2.5/5.7, with no generated-forest component. Compiled CSS includes all seven reference image/font URLs and the final cave-continuation rules. Every copied binary’s SHA-256 matches the committed source provenance manifest. These checks establish source/output integrity, not live-browser equivalence or a successful Vercel release.
+
+
+## Prebuilt local deployment workflow — 2026-12-08
+
+After the user reported another SIGKILL despite the memory-concurrency settings, the cloud cause remained unconfirmed: the authenticated deployment logs could not be read from this environment and no build phase/System Report was supplied. No further speculative application changes were made. Added `npm run deploy:local`, using official production pull → local Vercel build → prebuilt staged upload → promotion → canonical asset verification. This is a deployment workaround, not a confirmed fix for automatic cloud builds.
+
+The deployment tests passed: five Node tests, one known sandbox child-Node skip, and five shell integration checks. The shell checks exercise the actual helper with isolated fake CLI/verification commands: successful production argument ordering and upload flags, plus pull/build/missing-output/upload failures preventing promotion. They create temporary fixtures only, never changing real `.vercel` project state. Initial experimental Node-spawn workflow fixtures were blocked with EPERM; the final workflow checks run directly in Bash and were executed successfully. Mocked command success is not cloud evidence.
+
+Shell syntax and `git diff --check` passed. `npm run lint` exited 0 after the helper/script changes. A real `npm run deploy:local` attempt failed before authentication/build/upload with EAI_AGAIN resolving registry.npmjs.org. No actual Vercel prebuilt output or deployment was produced by this session. The application itself is unchanged from the prior reference-integration revision, whose complete Next.js production build passed; that app build was not needlessly repeated for this operational-only change.

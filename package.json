@@ -19,8 +19,9 @@
     "sync:achievements": "tsx scripts/sync-achievements.ts",
     "seed": "tsx scripts/seed-content.ts",
     "deploy": "bash scripts/deploy-vercel.sh",
+    "deploy:local": "bash scripts/deploy-vercel.sh --local-build",
     "verify:deployment": "node scripts/verify-deployment.mjs",
-    "test:deployment": "node --test --test-isolation=none tests/deployment.test.mjs"
+    "test:deployment": "node --test --test-isolation=none tests/deployment.test.mjs && bash tests/deployment-workflow.sh"
   },
   "dependencies": {
     "next": "^16.5.1",

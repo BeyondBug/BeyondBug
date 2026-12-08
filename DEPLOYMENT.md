@@ -117,3 +117,25 @@ A SIGKILL reports forced termination; the final CLI message alone does not estab
 The Next.js build now enables `experimental.webpackMemoryOptimizations` and explicitly keeps the isolated Webpack build worker enabled. It caps the static worker count (`cpus: 1`) and per-worker page-generation concurrency at one. This reduces concurrent work; builds may take longer. Production TypeScript validation remains enabled. These options were checked against the installed Next.js 16.5.1 documentation/types and https://nextjs.org/docs/app/guides/memory-usage . No dependency version, paid Vercel build-machine setting, runtime memory setting or authentication configuration is changed.
 
 Retry with `npm run deploy` from the updated application directory. The helper stages production first and promotes only after the build succeeds, so a failed staged build does not replace the active domain. If it is still killed, retain the final build phase and Vercel System Report before making further changes; a successful local build does not prove a cloud-memory fix.
+
+
+### Local Vercel build after repeated cloud SIGKILL
+
+Use `npm run deploy:local` from the updated application directory when the normal cloud compilation is being killed. This is an alternate deployment path, not evidence that the cloud resource failure is fixed. The helper still checks access to `netclub/beyond-bug` and links that existing project. It then runs the official sequence:
+
+1. `vercel pull --environment=production` to refresh production configuration in the ignored `.vercel` directory.
+2. `vercel build --prod` to create a fresh platform deployment package on the local computer, including functions and static files.
+3. `vercel deploy --prebuilt --archive=tgz --prod --skip-domain` to upload that package without rerunning the cloud compilation.
+4. Promote only after a successful upload, then verify all seven reference asset/font hashes on the canonical domain.
+
+A failed pull, failed local build, missing output config or failed upload stops before promotion. `npm run build` alone is not enough for this mode: Vercel’s own local build adapter must create `.vercel/output`. The process may take several minutes and needs sufficient local memory, network access to Vercel/npm, and a local Node version compatible with the project’s configured runtime. Never commit `.vercel` or any environment files.
+
+Local and runtime configuration must remain consistent. Use the production pull/build/deploy flags together; set `NEXT_PUBLIC_SITE_URL` explicitly in production. This application does not use deployment-generated `VERCEL_*` URLs in its source. Secret/Sensitive environment values may not be downloadable and may be represented as `[SENSITIVE]`; those placeholders are not usable credentials. If a build-time integration needs one, supply its actual value securely in the local build environment, never through chat or source control. Runtime secrets remain managed on the Vercel production project. If a future feature requires deployment-generated build-time system variables or Skew Protection, review the documented prebuilt limitations before relying on this path.
+
+Git-based automatic deployments still use cloud builds, so the unresolved cloud SIGKILL still needs its phase logs/System Report. To retrieve the latest reported failure from an authenticated terminal:
+
+```sh
+npx --yes vercel@68.6.0 inspect https://beyond-36bwflv20-netclub.vercel.app --logs --scope netclub
+```
+
+References checked 2026-12-08: https://vercel.com/docs/cli/build , https://vercel.com/docs/cli/pull , https://vercel.com/docs/cli/deploy#prebuilt , https://vercel.com/docs/cli/inspect . These commands are supported workflows; this documentation does not claim that the local Vercel adapter or upload was successfully executed in the agent’s network-restricted environment.

@@ -77,3 +77,12 @@ The original source and article syntax fix have been committed on the feature br
 ## Publish this local version directly
 
 To publish the current checkout to the existing `netclub/beyond-bug` Vercel project, run `npm run deploy` in a network-enabled terminal and complete the official CLI's browser sign-in if requested. It targets the existing project, performs a fresh production deployment and promotion, then verifies the live forest files match the local assets. This avoids choosing a source branch or a duplicate project in the dashboard. See DEPLOYMENT.md for its exact behavior and remaining verification limits. `npm run verify:deployment` checks the public assets without publishing.
+
+
+If the Vercel cloud build repeatedly exits with SIGKILL, use the alternate local package build:
+
+```sh
+npm run deploy:local
+```
+
+This pulls production settings, runs Vercel’s build adapter locally and uploads its prebuilt output to the existing project. It keeps staging/promotion and live asset verification. It does not resolve the underlying cloud-build failure; see DEPLOYMENT.md for logs, environment requirements and limitations.
