@@ -22,9 +22,9 @@ body{ font-family:'Outfit',sans-serif; background:#06100b; color:var(--cream); }
 /* ---------- BeyondBug hero (the first page) ---------- */
 .hero{ min-height:100vh; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:16px; padding:10vh 6vw; overflow:hidden; background:#06100b; }
 .hero-bg{ position:absolute; inset:-16% 0 -4% 0; height:130%; background-position:center 44%; background-size:cover; background-repeat:no-repeat; will-change:transform; }
-.l-base{ background-image:url('/forest/reference/layer-base.png'); z-index:0; }
-.l-mid{ background-image:url('/forest/reference/layer-middle.png'); z-index:3; }
-.l-front{ background-image:url('/forest/reference/layer-front.png'); background-position:center bottom; z-index:4; }
+.l-base{ background-image:url('bb/hero.png'); z-index:0; }
+.l-mid{ background-image:url('bb/middle.png'); z-index:3; }
+.l-front{ background-image:url('bb/front.png'); background-position:center bottom; z-index:4; }
 .hero::after{ content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
   background:
     linear-gradient(to bottom, rgba(6,16,11,.82) 0%, rgba(6,16,11,.12) 15%, rgba(6,16,11,0) 34%, rgba(6,16,11,0) 60%, rgba(6,16,11,.78) 100%),
@@ -259,7 +259,7 @@ img{ position:absolute; pointer-events:none; }
   <div class="hero-bg l-mid"></div>
   <div class="hero-bg l-front"></div>
   <header class="header">
-    <a class="brand" href="#top"><img src="/branding/mark.svg" alt="BeyondBug"><span class="bname">BEYOND<b>BUG</b><span class="btag">Curious by nature.</span></span></a>
+    <a class="brand" href="#top"><img src="bb/mark.svg" alt="BeyondBug"><span class="bname">BEYOND<b>BUG</b><span class="btag">Curious by nature.</span></span></a>
     <nav class="nav">
       <a href="#swarm">Collective</a>
       <a href="#arsenal">Projects</a>
