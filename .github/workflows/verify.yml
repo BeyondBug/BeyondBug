@@ -22,6 +22,7 @@ jobs:
           if test -f package-lock.json; then npm ci; else npm install; fi
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run test:rainforest
       - run: npm run test:core
       - run: npm run test:deployment
       - run: npm test

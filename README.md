@@ -77,3 +77,10 @@ The original source and article syntax fix have been committed on the feature br
 ## Publish this local version directly
 
 To publish the current checkout to the existing `netclub/beyond-bug` Vercel project, run `npm run deploy` in a network-enabled terminal and complete the official CLI's browser sign-in if requested. It targets the existing project, performs a fresh production deployment and promotion, then verifies the live forest files match the local assets. This avoids choosing a source branch or a duplicate project in the dashboard. See DEPLOYMENT.md for its exact behavior and remaining verification limits. `npm run verify:deployment` checks the public assets without publishing.
+
+
+## Illustrated forest tour
+
+PR #10 adds an auxiliary tour at `/rainforest`, redirected to `/rainforest/index.html`. The normal homepage and CMS remain authoritative. The tour links to live profile/project/article routes and contains curated introductory copy. Small or short viewports, reduced-motion preferences, disabled JavaScript, or content that cannot fit a pinned scene use ordinary document flow. Desktop scroll enhancements run only when all cards fit; scroll frames are coalesced and later scenes use lazy images.
+
+Run `npm run test:rainforest` for routing, asset/fragment references, reduced-motion, layout-capacity and frame-scheduling regressions. Playwright adds short-mobile, no-JavaScript, keyboard-menu and reduced-motion journeys. Asset provenance and outstanding contributor licensing records are in ASSET_LICENSES.md. This static experiment does not independently query drafts or expose administrative content.

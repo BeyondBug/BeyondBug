@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:core": "node --test --test-isolation=none tests/core.test.mjs",
+    "test:rainforest": "node --test --test-isolation=none tests/rainforest.test.mjs",
     "test:e2e": "playwright test",
     "sync:projects": "tsx scripts/sync-projects.ts",
     "sync:achievements": "tsx scripts/sync-achievements.ts",
