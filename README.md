@@ -86,3 +86,9 @@ npm run deploy:local
 ```
 
 This pulls production settings, runs Vercel’s build adapter locally and uploads its prebuilt output to the existing project. It keeps staging/promotion and live asset verification. It does not resolve the underlying cloud-build failure; see DEPLOYMENT.md for logs, environment requirements and limitations.
+
+## Illustrated forest tour
+
+PR #10 adds an auxiliary tour at `/rainforest`, redirected to `/rainforest/index.html`. The normal homepage and CMS remain authoritative. The tour links to live profile/project/article routes and contains curated introductory copy. Small or short viewports, reduced-motion preferences, disabled JavaScript, or content that cannot fit a pinned scene use ordinary document flow. Desktop scroll enhancements run only when all cards fit; scroll frames are coalesced and later scenes use lazy images.
+
+Run `npm run test:rainforest` for routing, asset/fragment references, reduced-motion, layout-capacity and frame-scheduling regressions. Playwright adds short-mobile, no-JavaScript, keyboard-menu and reduced-motion journeys. Asset provenance and outstanding contributor licensing records are in ASSET_LICENSES.md. This static experiment does not independently query drafts or expose administrative content.

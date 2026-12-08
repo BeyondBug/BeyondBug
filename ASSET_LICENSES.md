@@ -47,3 +47,10 @@ Source: https://github.com/dangerb3/forest-parallax , commit `0e715724247cce4eeb
 The supplied checkout has no LICENSE, COPYING, OFL or other permission statement. Copyright ownership and permission for third-party redistribution remain undocumented; no license has been invented or assigned to these assets. Raleway is identified by the supplied source CSS; no upstream license document was included with those particular font files. Preserve provenance and record any permission/license documentation when obtained. The reference art and fonts must not be described as generated or owned by BeyondBug.
 
 Animation behavior was adapted to React using the existing GSAP/ScrollTrigger dependency. The supplied repository’s bundled legacy GSAP, ScrollTrigger and ScrollSmoother files were not copied into the application. The existing dependency’s notices and terms continue to apply. No code from the procedural-bug reference is imported.
+
+
+## Rainforest tour assets from PR #10
+
+The new tour’s 42 raster images, one SVG and 18 WOFF2 fonts were supplied by the contributor in BeyondBug/BeyondBug PR #10 at commit `de214adfc2288870f73bbf01bfcfbd4a4391c0f5`. `public/rainforest/asset-provenance.json` records each binary’s hash and size. The three hero PNGs duplicate the already documented reference artwork; this does not grant new rights to that artwork.
+
+Upstream source/artist and license/permission documents for the new animal/plant assets and supplied font files were not included in the PR. This remains an external documentation requirement for the contributor; no ownership, generation method or redistribution license has been invented. The tour is labelled an illustrated tour, links to canonical team/project/article data, and is marked noindex while it remains an auxiliary experiment. The correction commit changes layout, routing, links and animation behavior; it does not claim to resolve third-party asset rights.

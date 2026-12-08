@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forest tour — BeyondBug</title>
+<meta name="description" content="An illustrated walk through BeyondBug’s collective, projects and student community.">
+<meta name="robots" content="noindex, follow">
+<link href="/rainforest/fonts/fonts.css" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════════════════
+   BEYONDBUG — the descent. BeyondBug's first page, then a three-layer descent
+   through the forest (Canopy / Understory / Floor). Original warm rainforest
+   palette (cream + gold, warm firefly dots); content is BeyondBug's portfolio.
+   ═══════════════════════════════════════════════════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{ --cream:#EFE4C8; --gold:#F2D175; }
+html{ color-scheme:dark; }
+body{ font-family:'Outfit',sans-serif; background:#06100b; color:var(--cream); }
+*{ scrollbar-width:thin; scrollbar-color:rgba(242,209,117,.3) #06100b; }
+::-webkit-scrollbar{ width:9px; height:9px; }
+::-webkit-scrollbar-track{ background:#06100b; }
+::-webkit-scrollbar-thumb{ background:rgba(242,209,117,.28); border-radius:8px; border:2px solid #06100b; }
+::-webkit-scrollbar-thumb:hover{ background:rgba(242,209,117,.45); }
+
+/* ---------- BeyondBug hero (the first page) ---------- */
+.hero{ min-height:100vh; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:16px; padding:10vh 6vw; overflow:hidden; background:#06100b; }
+.hero-bg{ position:absolute; inset:-16% 0 -4% 0; height:130%; background-position:center 44%; background-size:cover; background-repeat:no-repeat; will-change:transform; }
+.l-base{ background-image:url('/rainforest/bb/hero.png'); z-index:0; }
+.l-mid{ background-image:url('/rainforest/bb/middle.png'); z-index:3; }
+.l-front{ background-image:url('/rainforest/bb/front.png'); background-position:center bottom; z-index:4; }
+.hero::after{ content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:
+    linear-gradient(to bottom, rgba(6,16,11,.82) 0%, rgba(6,16,11,.12) 15%, rgba(6,16,11,0) 34%, rgba(6,16,11,0) 60%, rgba(6,16,11,.78) 100%),
+    radial-gradient(82% 62% at 50% 50%, rgba(6,16,11,.5) 0%, rgba(6,16,11,0) 72%); }
+/* header nav */
+.header{ position:absolute; top:0; left:0; right:0; z-index:12; height:92px; display:flex; align-items:center; justify-content:space-between; padding:0 clamp(20px,5.5%,96px); }
+.brand{ display:flex; align-items:center; gap:12px; }
+.brand img{ position:static; width:30px; height:30px; }
+.brand .bname{ font-family:'Archivo'; font-weight:900; letter-spacing:.02em; font-size:1.02rem; color:var(--cream); line-height:1; }
+.brand .bname b{ color:#b4e5b3; font-weight:900; }
+.brand .btag{ display:block; font-family:'JetBrains Mono',monospace; font-size:.52rem; letter-spacing:.22em; color:#9bb0a1; text-transform:uppercase; margin-top:5px; }
+.nav{ display:flex; gap:34px; }
+.nav a{ font-family:'Outfit',sans-serif; font-size:.92rem; color:var(--cream); opacity:.9; }
+.nav a:hover{ color:#b4e5b3; opacity:1; }
+.join{ font-family:'Outfit',sans-serif; font-size:.9rem; color:var(--cream); border:1px solid rgba(242,209,117,.4); padding:11px 20px; display:inline-flex; gap:8px; align-items:center; }
+.join:hover{ border-color:var(--gold); color:var(--gold); }
+@media (max-width:860px){ .nav{ display:none; } }
+.hero-coord{ position:absolute; top:104px; left:0; right:0; display:flex; justify-content:space-between; gap:12px; padding:0 clamp(20px,5.5%,96px); font-family:'JetBrains Mono',monospace; font-size:.6rem; letter-spacing:.22em; color:var(--gold); opacity:.74; z-index:6; }
+.hero-coord span:last-child{ color:#9bb0a1; }
+.herodots{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:6; }
+.hero-inner{ position:relative; z-index:6; display:flex; flex-direction:column; align-items:center; gap:14px; }
+.hero .k{ font-family:'JetBrains Mono',monospace; font-size:.74rem; letter-spacing:.3em; text-transform:uppercase; color:var(--cream); text-shadow:0 0 22px rgba(242,209,117,.55); }
+.wordmark{ position:absolute; top:47%; left:0; right:0; transform:translateY(-50%); text-align:center; padding:0 5vw; z-index:2; font-family:'Archivo'; font-weight:900; text-transform:uppercase; font-size:clamp(3rem,13vw,9rem); line-height:.88; letter-spacing:-.045em; color:var(--cream); text-shadow:0 0 44px rgba(242,209,117,.4), 0 0 90px rgba(242,209,117,.18); margin:0; }
+.wordmark-space{ height:clamp(3rem,11.5vw,8rem); }
+.wordmark em{ font-style:normal; color:var(--cream); }
+.tagline{ font-family:'Libre Caslon Display',serif; font-size:clamp(1.3rem,3vw,2.1rem); color:var(--cream); }
+.tagline em{ font-style:italic; color:var(--gold); }
+.hero-desc{ font-family:'Cormorant Garamond',serif; font-style:italic; color:#bcd0bf; font-size:1.22rem; max-width:560px; margin-top:6px; }
+.hero-cue{ position:absolute; bottom:6%; left:50%; transform:translateX(-50%); z-index:6; font-family:'JetBrains Mono',monospace; font-size:.68rem; letter-spacing:.24em; text-transform:uppercase; color:#cbb; opacity:.8; }
+
+/* warm firefly glow dot, reused in the hero and the understory */
+.gdot{ position:absolute; border-radius:50%; opacity:0; will-change:transform,opacity;
+  background:radial-gradient(circle, rgba(255,232,170,.95) 0%, rgba(255,232,170,0) 70%);
+  box-shadow:0 0 9px 2px rgba(255,220,140,.3); animation:drift linear infinite; }
+
+/* ---------- shared engine structure ---------- */
+.stage{ height:560vh; position:relative; }
+.stagestick{ position:sticky; top:0; height:100vh; overflow:hidden; }
+.band{ position:absolute; inset:0; overflow:hidden; background:var(--band); z-index:2; will-change:transform;
+  -webkit-mask-image:linear-gradient(to bottom,#000 92%,transparent 100%); mask-image:linear-gradient(to bottom,#000 92%,transparent 100%); }
+img{ position:absolute; pointer-events:none; }
+.plane{ position:absolute; inset:0; will-change:transform; pointer-events:none; }
+.p-far{ z-index:1; transform:scale(1.18); } .p-mid{ z-index:2; transform:scale(1.10); } .p-fg{ z-index:3; transform:scale(1); } .p-near{ z-index:4; transform:scale(1.15); } .p-beetle{ z-index:2; }
+.title{ position:absolute; top:38%; transform:translateY(-50%); z-index:7; max-width:min(42%, 460px); }
+.title .eyebrow{ font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:#ffe9a8; font-weight:700; }
+.title h2{ font-family:'Archivo'; font-weight:900; text-transform:uppercase; font-size:clamp(2rem,5vw,4rem); line-height:.9; letter-spacing:-0.03em; margin:10px 0 4px; }
+.title h2 em{ font-family:'Libre Caslon Display',serif; font-style:italic; text-transform:none; color:var(--gold); font-weight:400; }
+.title .sub{ font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold); font-size:1.4rem; }
+.title .copy{ font-size:clamp(.98rem,1.4vw,1.12rem); line-height:1.6; color:#fdf6e3; font-weight:500; text-shadow:0 1px 3px rgba(7,6,4,1), 0 2px 18px rgba(7,6,4,1); max-width:100%; margin-top:14px; text-wrap:pretty; }
+.title .copy .drop{ font-family:'Libre Caslon Display',serif; font-size:2.6em; float:left; line-height:.7; padding:6px 9px 0 0; color:var(--gold); }
+.cue{ position:absolute; left:50%; bottom:9%; transform:translateX(-50%); z-index:7; font-family:'JetBrains Mono',monospace; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:#cbb; opacity:.8; }
+
+/* ---------- descent (shared) ---------- */
+.dscene{ position:absolute; inset:0; overflow:hidden; opacity:1; z-index:1;
+  -webkit-mask-image:linear-gradient(to bottom,#000 74%,transparent 98%); mask-image:linear-gradient(to bottom,#000 74%,transparent 98%); }
+.spread{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:6vh 6vw; z-index:7; perspective:1100px; }
+.spread .dhead{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1.5rem,3.4vw,2.5rem); color:var(--gold); text-align:center; max-width:700px; margin-bottom:3vh; opacity:0; will-change:opacity,transform; text-wrap:balance; }
+.tab{ position:relative; display:flex; align-items:center; gap:38px; width:min(572px,90%); padding:18px 8px;
+  opacity:0; will-change:opacity,transform; transform-origin:center bottom; border-bottom:1px solid rgba(242,209,117,.14); }
+.tab:last-of-type{ border-bottom:none; }
+.tab .num{ position:absolute; top:12px; right:16px; font-family:'JetBrains Mono',monospace; font-size:.66rem; letter-spacing:.12em; color:rgba(242,209,117,.42); }
+.tab .portrait{ flex:0 0 122px; height:122px; border-radius:12px; overflow:hidden; position:relative; background:#0e0d0a; box-shadow:inset 0 0 0 1px rgba(242,209,117,.22), 0 0 22px rgba(242,209,117,.06); }
+.tab .portrait img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 42%; filter:brightness(1.22) contrast(1.05) saturate(1.05); }
+.tab .t{ font-family:'JetBrains Mono',monospace; font-size:.66rem; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); }
+.tab .lat{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:.98rem; color:rgba(238,228,200,.6); margin-top:3px; }
+.tab .d{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.2rem; line-height:1.34; color:#f4ecda; margin-top:9px; text-wrap:pretty; }
+.dfill,.dfill2{ position:absolute; height:auto; z-index:2; transform-origin:50% 100%; }
+.dintro{ position:absolute; inset:0; z-index:8; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center; pointer-events:none; }
+.dintro .dk{ font-family:'JetBrains Mono',monospace; font-size:.72rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); }
+.dintro p{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1.3rem,2.6vw,1.7rem); }
+.brush{ will-change:transform; } .door{ will-change:transform; }
+@keyframes dsway{ 0%,100%{transform:rotate(-0.7deg)} 50%{transform:rotate(0.7deg)} }
+.outro{ height:40vh; display:flex; align-items:center; justify-content:center; color:#6a7a6c; font-family:'JetBrains Mono',monospace; font-size:.8rem; letter-spacing:.14em; }
+.outro a{ color:var(--gold); }
+
+/* ══════════════════════ CANOPY (layer one) ══════════════════════ */
+.canopy{ --band: radial-gradient(120% 90% at 50% 0%, #3AA88F 0%, #1F6E5B 40%, #134438 80%, #0D2C22 100%); }
+.canopy .band::after{ content:''; position:absolute; inset:0; z-index:6; pointer-events:none;
+  box-shadow:inset 0 0 150px 44px rgba(6,16,11,.5);
+  background:
+    linear-gradient(to top, rgba(6,16,11,.97) 0%, rgba(6,16,11,.82) 8%, rgba(6,16,11,.42) 20%, rgba(6,16,11,.12) 33%, rgba(6,16,11,0) 50%),
+    linear-gradient(to right, rgba(6,16,11,.3) 0%, rgba(6,16,11,0) 6%, rgba(6,16,11,0) 94%, rgba(6,16,11,.3) 100%); }
+.canopy .title{ left:7%; }
+.canopy .sun{ position:absolute; top:-10%; left:34%; width:42%; height:46%; background:radial-gradient(closest-side at 50% 40%, rgba(255,246,205,.5) 0%, rgba(255,240,190,0) 72%); }
+.canopy .s-wideback{ top:-11%; left:-8%; width:124%; filter:brightness(.66) blur(3px); transform:scaleX(-1);
+  -webkit-mask-image:linear-gradient(to bottom,#000 26%,transparent 56%); mask-image:linear-gradient(to bottom,#000 26%,transparent 56%); }
+.canopy .s-widetop{ top:-6%; left:-3%; width:107%; filter:brightness(.98);
+  -webkit-mask-image:linear-gradient(to bottom,#000 52%,transparent 96%); mask-image:linear-gradient(to bottom,#000 52%,transparent 96%); }
+.canopy .s-bottomback{ bottom:4%; right:-8%; width:88%; filter:brightness(.6) blur(2px); -webkit-mask-image:linear-gradient(to bottom, #000 60%, transparent 100%); mask-image:linear-gradient(to bottom, #000 60%, transparent 100%); }
+.canopy .s-bottomcorner{ bottom:-8%; right:-12%; width:74%; filter:brightness(.72); -webkit-mask-image:linear-gradient(to bottom, #000 60%, transparent 100%); mask-image:linear-gradient(to bottom, #000 60%, transparent 100%); }
+.canopy .s-bottomfront{ bottom:3%; left:-2%; width:104%; filter:brightness(.9); -webkit-mask-image:linear-gradient(to bottom, #000 60%, transparent 100%); mask-image:linear-gradient(to bottom, #000 60%, transparent 100%); }
+.canopy .flower{ position:absolute; bottom:8%; left:42%; width:24%; filter:brightness(1.12) drop-shadow(8px 12px 10px rgba(0,0,0,.45));
+  -webkit-mask-image:radial-gradient(74% 84% at 55% 47%, #000 50%, transparent 86%); mask-image:radial-gradient(74% 84% at 55% 47%, #000 50%, transparent 86%); }
+.canopy .c-vine{ position:absolute; left:-10.9%; top:-1.6%; width:63.2%; z-index:2; filter:brightness(.82) saturate(.92); }
+.canopy .monkey{ position:absolute; bottom:-3.6%; right:4.9%; width:41%; transform:scaleX(-1);
+  filter:brightness(1.3) saturate(1.06) drop-shadow(0 0 34px rgba(255,236,175,.5)) drop-shadow(0 10px 10px rgba(0,0,0,.5)) drop-shadow(0 36px 32px rgba(0,0,0,.5)); }
+.canopy .harpy{ position:absolute; top:3.8%; left:74.2%; width:12.1%; filter:brightness(1.28) saturate(1.05) drop-shadow(0 8px 12px rgba(0,0,0,.6)); }
+.canopy .macaw{ position:absolute; top:5.2%; left:48.8%; width:10.2%; filter:brightness(.86) saturate(1.0) drop-shadow(0 6px 8px rgba(0,0,0,.45)); }
+.canopy .s-near{ bottom:-10%; left:-12%; width:46%; filter:brightness(.4) blur(2px); transform:scaleX(-1);
+  -webkit-mask-image:radial-gradient(closest-side at 40% 45%, #000 52%, transparent 88%); mask-image:radial-gradient(closest-side at 40% 45%, #000 52%, transparent 88%); }
+.canopy .halo{ position:absolute; z-index:5; right:4%; top:20%; width:34%; height:48%; pointer-events:none; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,236,175,.4) 0%, rgba(255,236,175,.15) 42%, rgba(255,236,175,0) 70%);
+  animation:halopulse 6s ease-in-out infinite; will-change:opacity; }
+@keyframes halopulse{ 0%,100%{ opacity:.42; } 50%{ opacity:.82; } }
+.canopy .text-shade{ position:absolute; z-index:5; left:-4%; top:50%; transform:translateY(-50%); width:54%; height:92%; pointer-events:none;
+  background:radial-gradient(70% 56% at 28% 50%, rgba(6,16,11,.92) 0%, rgba(6,16,11,.66) 42%, rgba(6,16,11,0) 80%); }
+.canopy .motes{ position:absolute; inset:0; z-index:5; pointer-events:none; overflow:hidden; }
+.canopy .mote{ position:absolute; border-radius:50%; opacity:0; will-change:transform,opacity;
+  background:radial-gradient(circle, rgba(255,246,214,.95) 0%, rgba(255,246,214,0) 70%); animation:drift linear infinite; }
+@keyframes drift{ 0%{ transform:translate(0,24px) scale(.7); opacity:0; } 18%{ opacity:.8; } 82%{ opacity:.4; } 100%{ transform:translate(16px,-104px) scale(1.1); opacity:0; } }
+.canopy .dscene{ background:
+    linear-gradient(to bottom, #07140c 0%, #07140c 10%, rgba(7,20,12,0) 32%),
+    linear-gradient(to top, #060d09 0%, rgba(6,13,9,0) 20%),
+    radial-gradient(120% 135% at 50% 70%, #123a2c 0%, #0c2a20 48%, #06100b 100%); }
+.canopy .dintro{ justify-content:flex-start; padding-top:17vh; } .canopy .dintro p{ color:#bcd0bf; }
+.canopy .brush{ position:absolute; top:-12%; width:58%; height:auto; z-index:3; filter:brightness(.9); }
+.canopy .brush-l{ left:-20%; transform-origin:0% 20%; } .canopy .brush-r{ right:-20%; transform-origin:100% 20%; }
+.canopy .door{ position:absolute; height:auto; z-index:6; }
+.canopy .door-l{ left:-16%; bottom:-10%; width:96%; transform-origin:16% 92%; }
+.canopy .door-r{ right:-14%; bottom:-19%; width:78%; transform-origin:84% 92%; }
+.canopy .dfill{ bottom:-10%; left:-5%; width:112%; filter:brightness(.55);
+  -webkit-mask-image:linear-gradient(to top,#000 14%,transparent 58%); mask-image:linear-gradient(to top,#000 14%,transparent 58%); }
+.canopy .dfill2{ bottom:-8%; right:-8%; width:66%; filter:brightness(.42) blur(1px); transform:scaleX(-1);
+  -webkit-mask-image:linear-gradient(to top,#000 12%,transparent 50%); mask-image:linear-gradient(to top,#000 12%,transparent 50%); }
+
+/* ══════════════════════ UNDERSTORY (layer two) ══════════════════════ */
+.understory{ --band: radial-gradient(120% 92% at 50% 0%, #3AA88F 0%, #1F6E5B 40%, #134438 80%, #0D2C22 100%); }
+.understory .band::after{ content:''; position:absolute; inset:0; z-index:6; pointer-events:none;
+  box-shadow:inset 0 0 160px 56px rgba(6,16,11,.62);
+  background:
+    linear-gradient(to bottom, rgba(6,16,11,.97) 0%, rgba(6,16,11,.42) 18%, rgba(6,16,11,0) 44%, rgba(6,16,11,.55) 74%, rgba(6,16,11,1) 100%),
+    linear-gradient(to right, rgba(6,16,11,.85) 0%, rgba(6,16,11,0) 8%, rgba(6,16,11,0) 92%, rgba(6,16,11,.85) 100%); }
+.understory .title{ right:7%; }
+.understory .vines{ top:-2%; left:0; width:100%; filter:brightness(.8); -webkit-mask-image:linear-gradient(to bottom,#000 54%,transparent 94%); mask-image:linear-gradient(to bottom,#000 54%,transparent 94%); }
+.understory .vines2{ top:-3%; left:-20%; width:82%; transform:scaleX(-1); filter:brightness(.58);
+  -webkit-mask-image:linear-gradient(to bottom,#000 46%,transparent 86%), linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%); -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,#000 46%,transparent 86%), linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%); mask-composite:intersect; }
+.understory .wide-back{ bottom:-2%; left:-4%; width:108%; filter:brightness(.78); transform:scaleX(-1); }
+.understory .wide-fill{ bottom:-2%; left:22%; width:74%; transform:scaleX(-1); filter:brightness(.74); -webkit-mask-image:radial-gradient(125% 115% at 58% 100%, #000 50%, transparent 90%); mask-image:radial-gradient(125% 115% at 58% 100%, #000 50%, transparent 90%); }
+.understory .wide-mid{ bottom:0; left:0; width:100%; filter:brightness(1.04); -webkit-mask-image:linear-gradient(to top,#000 66%,transparent 100%); mask-image:linear-gradient(to top,#000 66%,transparent 100%); }
+.understory .wide-mid2{ bottom:-3%; left:-14%; width:82%; transform:scaleX(-1); filter:brightness(.9); -webkit-mask-image:radial-gradient(120% 115% at 40% 100%, #000 52%, transparent 90%); mask-image:radial-gradient(120% 115% at 40% 100%, #000 52%, transparent 90%); }
+.understory .wide-right{ top:-8%; right:-10%; width:80%; transform:scaleX(-1); filter:brightness(.82); -webkit-mask-image:radial-gradient(120% 120% at 70% 42%, #000 46%, transparent 84%); mask-image:radial-gradient(120% 120% at 70% 42%, #000 46%, transparent 84%); }
+.understory .bottom-back{ bottom:3%; left:-8%; width:90%; filter:brightness(.7); }
+.understory .boa-light{ position:absolute; top:0%; right:1%; width:26%; height:30%; background:radial-gradient(closest-side at 50% 48%, rgba(255,240,200,.5) 0%, rgba(255,238,190,0) 62%); }
+.understory .boa{ position:absolute; top:2%; right:1%; width:25%; transform:scaleX(-1); -webkit-mask-image:linear-gradient(to bottom,#000 64%,transparent 86%); mask-image:linear-gradient(to bottom,#000 64%,transparent 86%); filter:brightness(2.0) contrast(1.14) saturate(1.18) drop-shadow(0 2px 10px rgba(0,0,0,.5)); }
+.understory .orchid{ position:absolute; bottom:3%; left:5%; width:14%; filter:brightness(1.1) drop-shadow(8px 12px 10px rgba(0,0,0,.45)); }
+.understory .bottom-front{ bottom:0; left:-2%; width:104%; filter:brightness(1.06); }
+.understory .jaguar{ position:absolute; bottom:12%; left:-11%; width:54%; transform:scaleX(-1); filter:brightness(1.28) saturate(1.12) drop-shadow(0 0 26px rgba(255,238,190,.45)) drop-shadow(0 18px 18px rgba(0,0,0,.5)); }
+.understory .frog{ position:absolute; bottom:11%; left:3%; width:7%; filter:brightness(1.22) contrast(1.04) saturate(1.05) drop-shadow(0 0 9px rgba(255,238,190,.32)) drop-shadow(0 5px 5px rgba(0,0,0,.5)); }
+.understory .near-frond{ top:-12%; left:-16%; width:52%; filter:brightness(.38) blur(2px); transform:scaleX(-1); -webkit-mask-image:radial-gradient(closest-side at 35% 45%, #000 50%, transparent 86%); mask-image:radial-gradient(closest-side at 35% 45%, #000 50%, transparent 86%); }
+.understory .motes{ position:absolute; inset:0; z-index:5; pointer-events:none; overflow:hidden; }
+.understory .dscene{ background:
+    linear-gradient(to bottom, #07140c 0%, #07140c 10%, rgba(7,20,12,0) 32%),
+    linear-gradient(to top, #060d09 0%, rgba(6,13,9,0) 20%),
+    radial-gradient(120% 135% at 50% 70%, #123a2c 0%, #0c2a20 48%, #06100b 100%); }
+.understory .dintro{ justify-content:flex-start; padding-top:17vh; } .understory .dintro p{ color:#bcd0bf; }
+.understory .brush{ position:absolute; top:-9%; height:120%; width:auto; z-index:3;
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 16%, #000 80%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0%, #000 16%, #000 80%, transparent 100%); }
+.understory .brush-l{ left:-3%; transform-origin:0% 46%; } .understory .brush-r{ right:-3%; transform-origin:100% 46%; }
+.understory .door{ position:absolute; bottom:-14%; width:84%; height:auto; z-index:6; }
+.understory .door-l{ left:-12%; transform-origin:16% 92%; } .understory .door-r{ right:-12%; transform-origin:84% 92%; }
+.understory .dfill{ bottom:-10%; left:-5%; width:112%; filter:brightness(.62);
+  -webkit-mask-image:linear-gradient(to top,#000 32%,transparent 84%); mask-image:linear-gradient(to top,#000 32%,transparent 84%); }
+.understory .dfill2{ bottom:-8%; right:-8%; width:70%; filter:brightness(.46) blur(1px); transform:scaleX(-1);
+  -webkit-mask-image:linear-gradient(to top,#000 28%,transparent 78%); mask-image:linear-gradient(to top,#000 28%,transparent 78%); }
+
+/* ══════════════════════ FLOOR (layer three) ══════════════════════ */
+.floor{ --band: radial-gradient(120% 92% at 50% 0%, #3AA88F 0%, #1F6E5B 40%, #134438 80%, #0D2C22 100%); }
+.floor .band::after{ content:''; position:absolute; inset:0; z-index:6; pointer-events:none;
+  box-shadow:inset 0 0 170px 60px rgba(6,16,11,.7);
+  background:
+    linear-gradient(to bottom, rgba(6,16,11,.97) 0%, rgba(6,16,11,.42) 16%, rgba(6,16,11,0) 40%, rgba(6,16,11,.6) 74%, rgba(6,16,11,1) 100%),
+    linear-gradient(to right, rgba(6,16,11,.85) 0%, rgba(6,16,11,0) 8%, rgba(6,16,11,0) 92%, rgba(6,16,11,.85) 100%); }
+.floor .title{ left:7%; }
+.floor .f-canopy{ top:-5%; left:-3%; width:106%; filter:brightness(.46); transform:scaleX(-1);
+  -webkit-mask-image:linear-gradient(to bottom,#000 28%,transparent 58%); mask-image:linear-gradient(to bottom,#000 28%,transparent 58%); }
+.floor .f-wideback{ bottom:-2%; left:-6%; width:112%; filter:brightness(.4); transform:scaleX(-1);
+  -webkit-mask-image:linear-gradient(to top,#000 64%,transparent 100%); mask-image:linear-gradient(to top,#000 64%,transparent 100%); }
+.floor .f-foliage{ bottom:-2%; left:-3%; width:106%; filter:brightness(.82) saturate(1.04);
+  -webkit-mask-image:linear-gradient(to top,#000 70%,transparent 100%); mask-image:linear-gradient(to top,#000 70%,transparent 100%); }
+.floor .f-foliage2{ bottom:-3%; right:-12%; left:auto; width:84%; transform:scaleX(-1); filter:brightness(.5);
+  -webkit-mask-image:radial-gradient(120% 115% at 60% 100%, #000 52%, transparent 92%); mask-image:radial-gradient(120% 115% at 60% 100%, #000 52%, transparent 92%); }
+.floor .f-bottomback{ bottom:2%; right:-8%; left:auto; width:92%; filter:brightness(.46); }
+.floor .f-mushrooms{ position:absolute; bottom:-9.1%; left:36.6%; width:38.8%; filter:brightness(1.34) saturate(1.08) drop-shadow(0 10px 9px rgba(0,0,0,.7)); }
+.floor .f-bottom{ bottom:0; left:-2%; width:104%; filter:brightness(.88) saturate(1.04); }
+.floor .f-beetle{ position:absolute; bottom:65.0%; right:29.3%; width:7.8%; filter:brightness(1.72) contrast(1.1) saturate(1.16) drop-shadow(0 0 30px rgba(255,226,150,.6)) drop-shadow(0 6px 5px rgba(0,0,0,.72)) drop-shadow(0 14px 12px rgba(0,0,0,.5)); }
+.floor .f-near{ bottom:-8%; left:-14%; width:48%; filter:brightness(.3); transform:scaleX(-1);
+  -webkit-mask-image:radial-gradient(closest-side at 40% 55%, #000 50%, transparent 86%); mask-image:radial-gradient(closest-side at 40% 55%, #000 50%, transparent 86%); }
+.floor .f-agouti{ position:absolute; bottom:31.5%; left:41.1%; width:30%; transform:scaleX(-1); filter:brightness(1.4) contrast(1.06) saturate(1.08) drop-shadow(0 0 18px rgba(255,224,150,.28)) drop-shadow(0 10px 12px rgba(0,0,0,.6)); }
+.floor .shaft{ position:absolute; z-index:5; top:-10%; left:44%; width:36%; height:108%; pointer-events:none;
+  transform:rotate(9deg); transform-origin:top center; mix-blend-mode:screen;
+  background:linear-gradient(to bottom, rgba(255,232,168,.30) 0%, rgba(255,226,156,.12) 46%, rgba(255,226,156,0) 80%); }
+.floor .shaft-pool{ position:absolute; z-index:5; bottom:8%; right:6%; width:46%; height:38%; pointer-events:none;
+  mix-blend-mode:screen; background:radial-gradient(closest-side at 50% 60%, rgba(255,228,160,.22) 0%, rgba(255,224,150,.08) 50%, rgba(255,224,150,0) 80%); }
+.floor .beetle-light{ position:absolute; z-index:5; bottom:2%; right:18%; width:30%; height:26%; pointer-events:none;
+  mix-blend-mode:screen; background:radial-gradient(closest-side at 52% 46%, rgba(255,228,150,.5) 0%, rgba(255,222,140,.16) 52%, rgba(255,222,140,0) 80%); }
+.floor .scrim{ position:absolute; z-index:5; left:0; top:0; width:50%; height:100%; pointer-events:none;
+  background:linear-gradient(to right, rgba(8,5,3,.74) 0%, rgba(8,5,3,.4) 52%, rgba(8,5,3,0) 100%); }
+.floor .text-shade{ position:absolute; z-index:5; left:-4%; top:42%; transform:translateY(-50%); width:52%; height:72%; pointer-events:none;
+  background:radial-gradient(68% 54% at 28% 50%, rgba(8,5,3,.9) 0%, rgba(8,5,3,.52) 42%, rgba(8,5,3,0) 80%); }
+.floor .corner-shade{ position:absolute; z-index:4; right:0; bottom:0; width:48%; height:44%; pointer-events:none;
+  background:radial-gradient(120% 120% at 100% 100%, rgba(7,4,3,.55) 0%, rgba(7,4,3,.3) 38%, rgba(7,4,3,0) 74%); }
+.floor .motes{ position:absolute; inset:0; z-index:5; pointer-events:none; overflow:hidden; }
+.floor .mote{ position:absolute; border-radius:50%; opacity:0; will-change:transform,opacity; mix-blend-mode:screen;
+  background:radial-gradient(circle, rgba(255,238,196,.95) 0%, rgba(255,238,196,0) 70%); animation:drift linear infinite; }
+.floor .dscene{ background:
+    linear-gradient(to bottom, #07140c 0%, #07140c 10%, rgba(7,20,12,0) 32%),
+    linear-gradient(to top, #060d09 0%, rgba(6,13,9,0) 20%),
+    radial-gradient(120% 135% at 50% 62%, #123a2c 0%, #0c2a20 46%, #06100b 100%); }
+.floor .dintro{ justify-content:flex-start; padding-top:17vh; } .floor .dintro p{ color:#bcd0bf; }
+.floor .brush{ display:none; }
+.floor .door{ position:absolute; bottom:-8%; width:56%; height:auto; z-index:6;
+  filter:brightness(.92) sepia(.9) saturate(1.7) hue-rotate(-8deg); }
+.floor .door-l{ left:-14%; transform-origin:12% 94%; } .floor .door-r{ right:-14%; transform-origin:88% 94%; }
+.floor .dfill{ bottom:-10%; left:-5%; width:112%; filter:brightness(.55);
+  -webkit-mask-image:linear-gradient(to top,#000 32%,transparent 84%); mask-image:linear-gradient(to top,#000 32%,transparent 84%); }
+.floor .dfill2{ bottom:-8%; right:-8%; width:70%; filter:brightness(.40) blur(1px); transform:scaleX(-1);
+  -webkit-mask-image:linear-gradient(to top,#000 28%,transparent 78%); mask-image:linear-gradient(to top,#000 28%,transparent 78%); }
+
+@media (prefers-reduced-motion: reduce){
+  .dfill,.dfill2{ animation:none; }
+  .gdot{ animation:none; opacity:0; }
+  .canopy .mote{ animation:none; opacity:0; } .canopy .halo{ animation:none; opacity:.5; }
+  .floor .mote{ animation:none; opacity:0; }
+}
+
+/* Readable default: mobile, short screens, reduced motion and no JavaScript. */
+a{color:inherit}a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+.skip-link{position:fixed;left:16px;top:10px;transform:translateY(-180%);z-index:100;background:#06100b;padding:12px;color:var(--cream)}.skip-link:focus{transform:none}
+.tour-menu{display:none}.tour-menu summary{cursor:pointer;padding:10px}.tour-menu nav{position:absolute;right:20px;top:76px;min-width:200px;display:grid;gap:16px;padding:20px;background:#06100bf5;border:1px solid #f2d17555}
+.outro{height:auto;min-height:40vh;flex-direction:column;gap:20px;padding:40px 6vw;text-align:center;line-height:1.8}
+.tab .body{min-width:0}.tab a.t{display:inline-block;text-decoration:underline;text-underline-offset:4px}
+html:not(.motion-tour) .stage{height:auto}
+html:not(.motion-tour) .stagestick{position:relative;height:auto;overflow:visible}
+html:not(.motion-tour) .band{position:relative;min-height:85svh;mask-image:none;-webkit-mask-image:none;transform:none!important}
+html:not(.motion-tour) .title{position:relative;left:auto;right:auto;top:auto;transform:none;max-width:650px;padding:20svh 7vw 14svh;box-sizing:content-box}
+html:not(.motion-tour) .dscene{position:relative;mask-image:none;-webkit-mask-image:none;overflow:visible}
+html:not(.motion-tour) .spread{position:relative;inset:auto;padding:48px 6vw;gap:20px;perspective:none}
+html:not(.motion-tour) .spread .dhead,html:not(.motion-tour) .tab{opacity:1!important;transform:none!important}
+html:not(.motion-tour) .tab{width:min(780px,100%);gap:24px;flex-shrink:0}
+html:not(.motion-tour) .dintro,html:not(.motion-tour) .brush,html:not(.motion-tour) .door,html:not(.motion-tour) .dfill,html:not(.motion-tour) .dfill2,html:not(.motion-tour) .cue{display:none}
+html:not(.motion-tour) .plane,html:not(.motion-tour) .tab,html:not(.motion-tour) .band{will-change:auto}
+@media(max-width:860px){.tour-menu{display:block}.header{gap:12px}.join{display:none}.hero-coord{font-size:.5rem;letter-spacing:.1em}.hero-desc{font-size:1.05rem}.tab .portrait{flex-basis:80px;height:80px}.tab .d{font-size:1.05rem}.tab .lat{font-size:.9rem}html:not(.motion-tour) .tab{gap:18px}.title .copy{font-size:1rem}.title h2{font-size:2.4rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero-bg,.plane{transform:none!important;will-change:auto}.gdot,.mote{display:none}}
+</style></head>
+<body id="top">
+<a class="skip-link" href="#tour-main">Skip to the tour</a>
+<main id="tour-main">
+
+<!-- ═══════════ THE FIRST PAGE — BEYONDBUG ═══════════ -->
+<div class="hero">
+  <div class="hero-bg l-base"></div>
+  <div class="hero-bg l-mid"></div>
+  <div class="hero-bg l-front"></div>
+  <header class="header">
+    <a class="brand" href="#top"><img loading="eager" decoding="async" src="/rainforest/bb/mark.svg" alt="BeyondBug"><span class="bname">BEYOND<b>BUG</b><span class="btag">Curious by nature.</span></span></a>
+    <nav class="nav" aria-label="Tour navigation">
+      <a href="#swarm">Collective</a>
+      <a href="#arsenal">Projects</a>
+      <a href="/achievements">Achievements</a>
+      <a href="/blog">Field Notes</a>
+    </nav>
+    <details class="tour-menu"><summary>Menu</summary><nav aria-label="Mobile tour navigation"><a href="#swarm">Collective</a><a href="#arsenal">Projects</a><a href="/achievements">Achievements</a><a href="/blog">Field Notes</a><a href="/events">Events</a><a href="/">Home</a></nav></details>
+    <a class="join" href="mailto:gobeyondbug@gmail.com">Join the swarm <span aria-hidden="true">&#8599;</span></a>
+  </header>
+  <div class="hero-coord"><span>11.0168&deg; N &middot; 76.9558&deg; E</span><span>COIMBATORE, INDIA</span></div>
+  <div class="herodots">
+    <span class="gdot" style="left:16%;top:30%;width:6px;height:6px;animation-duration:11s;animation-delay:0s"></span>
+    <span class="gdot" style="left:28%;top:62%;width:5px;height:5px;animation-duration:13s;animation-delay:2s"></span>
+    <span class="gdot" style="left:40%;top:22%;width:4px;height:4px;animation-duration:12s;animation-delay:4s"></span>
+    <span class="gdot" style="left:62%;top:70%;width:6px;height:6px;animation-duration:14s;animation-delay:1s"></span>
+    <span class="gdot" style="left:72%;top:34%;width:5px;height:5px;animation-duration:10s;animation-delay:3s"></span>
+    <span class="gdot" style="left:84%;top:58%;width:4px;height:4px;animation-duration:13s;animation-delay:5s"></span>
+    <span class="gdot" style="left:50%;top:48%;width:4px;height:4px;animation-duration:15s;animation-delay:2.5s"></span>
+    <span class="gdot" style="left:90%;top:24%;width:5px;height:5px;animation-duration:12s;animation-delay:6s"></span>
+    <span class="gdot" style="left:10%;top:52%;width:5px;height:5px;animation-duration:14s;animation-delay:3.5s"></span>
+    <span class="gdot" style="left:36%;top:78%;width:4px;height:4px;animation-duration:12s;animation-delay:1.5s"></span>
+  </div>
+  <h1 class="wordmark">Beyond<em>Bug</em></h1>
+  <div class="hero-inner">
+    <div class="k">We Love Bugs&hellip;</div>
+    <div class="wordmark-space" aria-hidden="true"></div>
+    <p class="tagline">Beyond the Bugs. <em>Beyond the Limits.</em></p>
+    <p class="hero-desc">Four friends from Coimbatore. We play CTFs, build open-source tools, and share what we learn when things break.</p>
+  </div>
+  <div class="hero-cue">take a walk with us &darr;</div>
+</div>
+
+<!-- ═══════════ LAYER ONE — THE SWARM ═══════════ -->
+<div id="swarm" class="stage canopy" data-windows="[[0.40,0.56],[0.50,0.66],[0.60,0.76],[0.70,0.86]]">
+  <div class="stagestick">
+    <div class="band">
+      <div class="plane p-far" data-depth="-60" data-scale="1.18">
+        <div class="sun"></div>
+        <img loading="lazy" decoding="async" class="s-wideback" src="/rainforest/Canopy/scene/wide-back.webp" alt="">
+      </div>
+      <div class="plane p-mid" data-depth="-22" data-scale="1.10">
+        <img loading="lazy" decoding="async" class="s-widetop" src="/rainforest/Canopy/scene/wide-top.webp" alt="">
+        <img loading="lazy" decoding="async" class="macaw" src="/rainforest/Canopy/scene/macaw.webp" alt="">
+        <img loading="lazy" decoding="async" class="harpy" src="/rainforest/Canopy/scene/harpy.webp" alt="">
+        <img loading="lazy" decoding="async" class="s-bottomback" src="/rainforest/Canopy/scene/bottom-back.webp" alt="">
+      </div>
+      <div class="plane p-fg" data-depth="38" data-scale="1">
+        <img loading="lazy" decoding="async" class="s-bottomcorner" src="/rainforest/Canopy/scene/bottom-corner.webp" alt="">
+        <img loading="lazy" decoding="async" class="s-bottomfront" src="/rainforest/Canopy/scene/bottom-front.webp" alt="">
+        <img loading="lazy" decoding="async" class="flower" src="/rainforest/Canopy/scene/flower.webp" alt="">
+        <img loading="lazy" decoding="async" class="c-vine" src="/rainforest/Canopy/door/76.webp" alt="">
+        <img loading="lazy" decoding="async" class="monkey" src="/rainforest/Canopy/scene/monkey.webp" alt="">
+      </div>
+      <div class="plane p-near" data-depth="56" data-scale="1.15"><img loading="lazy" decoding="async" class="s-near" src="/rainforest/Canopy/scene/wide-top.webp" alt=""></div>
+      <div class="text-shade"></div>
+      <div class="halo"></div>
+      <div class="motes">
+        <span class="mote" style="left:42%;top:14%;width:6px;height:6px;animation-duration:10s;animation-delay:0s"></span>
+        <span class="mote" style="left:56%;top:9%;width:5px;height:5px;animation-duration:12s;animation-delay:3s"></span>
+        <span class="mote" style="left:64%;top:28%;width:7px;height:7px;animation-duration:9s;animation-delay:1.5s"></span>
+        <span class="mote" style="left:74%;top:18%;width:5px;height:5px;animation-duration:11s;animation-delay:2.5s"></span>
+        <span class="mote" style="left:83%;top:36%;width:6px;height:6px;animation-duration:10s;animation-delay:6s"></span>
+        <span class="mote" style="left:50%;top:44%;width:4px;height:4px;animation-duration:13s;animation-delay:5s"></span>
+        <span class="mote" style="left:88%;top:12%;width:4px;height:4px;animation-duration:14s;animation-delay:1s"></span>
+      </div>
+      <div class="title">
+        <div class="eyebrow">Layer One &middot; The Collective</div>
+        <h2>The <em>Swarm</em></h2>
+        <div class="sub">four minds, one swarm</div>
+        <p class="copy"><span class="drop">B</span>eyondBug is four friends from Coimbatore &mdash; Harish, Jashwanth, Karan and Kadhiravan. We play CTFs, build open-source tools, and share what we learn when things break. It usually starts with: &ldquo;what happens if we try this?&rdquo;</p>
+      </div>
+      <div class="cue">keep scrolling &darr;</div>
+    </div>
+    <div class="dscene">
+    <img loading="lazy" decoding="async" class="dfill2" src="/rainforest/Canopy/scene/bottom-back.webp" alt="">
+    <img loading="lazy" decoding="async" class="dfill" src="/rainforest/Canopy/scene/bottom-front.webp" alt="">
+    <div class="dintro"><p>meet the four</p></div>
+    <div class="spread">
+      <div class="dhead">Four tabs open. One team.</div>
+      <div class="tab" data-tab="harish"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Canopy/scene/monkey-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.4) contrast(1.05) saturate(1.06)"></div><div class="body"><a class="t" href="/team/harish-kumar">Harish Kumar VS</a><div class="lat">Cybersecurity &middot; networking &middot; CTFs</div><div class="d">A curious builder exploring security, networking and hands-on CTF challenges.</div></div><div class="num">01</div></div>
+      <div class="tab" data-tab="jashwanth"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Canopy/scene/macaw-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.18) contrast(1.05) saturate(1.05)"></div><div class="body"><a class="t" href="/team/jashwanth-mahalingam">Jashwanth Mahalingam</a><div class="lat">Cloud security &middot; DevSecOps &middot; ML</div><div class="d">Works the seam of cloud security, DevSecOps and machine learning. Builds TerraSecure and CRISPR.</div></div><div class="num">02</div></div>
+      <div class="tab" data-tab="karan"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Canopy/door/HarpyEagle.webp" alt="" style="object-position:50% 22%; filter:brightness(1.3) contrast(1.05) saturate(1.05)"></div><div class="body"><a class="t" href="/team/karan-rj">Karan RJ</a><div class="lat">Security &middot; CTFs &middot; development</div><div class="d">Explores systems by building and breaking them &mdash; security through code, CTFs and practical experimentation.</div></div><div class="num">03</div></div>
+      <div class="tab" data-tab="kadhir"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Floor/agouti-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.34) contrast(1.06) saturate(1.05)"></div><div class="body"><a class="t" href="/team/kadhiravan">Kadhiravan E G</a><div class="lat">Linux &middot; container security &middot; cloud</div><div class="d">Learning in public through Linux, container security and open-source projects.</div></div><div class="num">04</div></div>
+    </div>
+    <img loading="lazy" decoding="async" class="brush brush-l" src="/rainforest/Canopy/door/69.webp" alt="">
+    <img loading="lazy" decoding="async" class="brush brush-r" src="/rainforest/Canopy/door/72.webp" alt="">
+    <img loading="lazy" decoding="async" class="door door-l" src="/rainforest/Canopy/door/76.webp" alt="">
+    <img loading="lazy" decoding="async" class="door door-r" src="/rainforest/Canopy/door/77.webp" alt="">
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ LAYER TWO — THE ARSENAL ═══════════ -->
+<div id="arsenal" class="stage understory" data-windows="[[0.46,0.64],[0.58,0.76],[0.70,0.88]]">
+  <div class="stagestick">
+    <div class="band">
+      <div class="plane p-far" data-depth="-60" data-scale="1.18">
+        <img loading="lazy" decoding="async" class="vines" src="/rainforest/Understory/understory-vines.webp" alt=""><img loading="lazy" decoding="async" class="vines2" src="/rainforest/Understory/understory-vines.webp" alt="">
+        <img loading="lazy" decoding="async" class="wide-back" src="/rainforest/Understory/understory-foliage.webp" alt=""><img loading="lazy" decoding="async" class="wide-fill" src="/rainforest/Understory/understory-foliage.webp" alt="">
+      </div>
+      <div class="plane p-mid" data-depth="-22" data-scale="1.10">
+        <img loading="lazy" decoding="async" class="wide-mid" src="/rainforest/Understory/understory-foliage.webp" alt=""><img loading="lazy" decoding="async" class="wide-mid2" src="/rainforest/Understory/understory-foliage.webp" alt="">
+        <img loading="lazy" decoding="async" class="bottom-back" src="/rainforest/Understory/understory-bottom.webp" alt=""><div class="boa-light"></div><img loading="lazy" decoding="async" class="boa" src="/rainforest/Understory/big-boa.webp" alt="">
+      </div>
+      <div class="plane p-fg" data-depth="38" data-scale="1">
+        <img loading="lazy" decoding="async" class="orchid" src="/rainforest/Understory/orchid.webp" alt=""><img loading="lazy" decoding="async" class="bottom-front" src="/rainforest/Understory/understory-bottom.webp" alt="">
+        <img loading="lazy" decoding="async" class="jaguar" src="/rainforest/Understory/jaguar.webp" alt=""><img loading="lazy" decoding="async" class="frog" src="/rainforest/Understory/tree-frog.webp" alt="">
+      </div>
+      <div class="plane p-near" data-depth="56" data-scale="1.15"><img loading="lazy" decoding="async" class="near-frond" src="/rainforest/Understory/understory-foliage.webp" alt=""></div>
+      <div class="motes">
+        <span class="gdot" style="left:20%;top:22%;width:6px;height:6px;animation-duration:11s;animation-delay:0s"></span>
+        <span class="gdot" style="left:34%;top:40%;width:5px;height:5px;animation-duration:13s;animation-delay:2.5s"></span>
+        <span class="gdot" style="left:46%;top:16%;width:4px;height:4px;animation-duration:12s;animation-delay:1.5s"></span>
+        <span class="gdot" style="left:60%;top:48%;width:6px;height:6px;animation-duration:14s;animation-delay:4s"></span>
+        <span class="gdot" style="left:76%;top:28%;width:5px;height:5px;animation-duration:10s;animation-delay:3s"></span>
+        <span class="gdot" style="left:86%;top:52%;width:4px;height:4px;animation-duration:13s;animation-delay:5.5s"></span>
+      </div>
+      <div class="title">
+        <div class="eyebrow">Layer Two &middot; The Arsenal</div>
+        <h2>The <em>Arsenal</em></h2>
+        <div class="sub">less talk, more commits</div>
+        <p class="copy"><span class="drop">B</span>elow the talk, the work. Security labs, DevSecOps agents and cloud tooling &mdash; most of it open source, all of it built to break things on purpose and then understand why they broke.</p>
+      </div>
+      <div class="cue">keep scrolling &darr;</div>
+    </div>
+    <div class="dscene">
+    <img loading="lazy" decoding="async" class="dfill2" src="/rainforest/Understory/understory-foliage.webp" alt="">
+    <img loading="lazy" decoding="async" class="dfill" src="/rainforest/Understory/understory-bottom.webp" alt="">
+    <div class="dintro"><p>what we build in the dark</p></div>
+    <div class="spread">
+      <div class="dhead">Less talk. More commits.</div>
+      <div class="tab" data-tab="concord"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Understory/jaguar.webp" alt="" style="object-position:28% 42%; filter:brightness(1.36) contrast(1.06) saturate(1.06)"></div><div class="body"><a class="t" href="/projects/concord">Concord</a><div class="lat">AI-native DevSecOps</div><div class="d">Connects DevSecOps tools through MCP agents for incident investigation and remediation workflows.</div></div><div class="num">01</div></div>
+      <div class="tab" data-tab="vigilentops"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Understory/big-boa.webp" alt="" style="object-position:62% 42%; filter:brightness(1.7) contrast(1.14) saturate(1.12)"></div><div class="body"><a class="t" href="/projects/vigilentops">VigilentOps</a><div class="lat">Self-hosted security lab</div><div class="d">Vulnerability findings, CVE enrichment and human-reviewed remediation proposals, all in one scanning lab.</div></div><div class="num">02</div></div>
+      <div class="tab" data-tab="terrasecure"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Understory/tree-frog.webp" alt="" style="object-position:50% 40%; filter:brightness(1.06) contrast(1.03)"></div><div class="body"><a class="t" href="/projects/terrasecure">TerraSecure</a><div class="lat">IaC + machine learning</div><div class="d">Infrastructure-as-code scanning with ML to catch cloud misconfigurations during development.</div></div><div class="num">03</div></div>
+    </div>
+    <img loading="lazy" decoding="async" class="brush brush-l" src="/rainforest/Understory/brush-edge-l.webp" alt="">
+    <img loading="lazy" decoding="async" class="brush brush-r" src="/rainforest/Understory/brush-edge-r.webp" alt="">
+    <img loading="lazy" decoding="async" class="door door-l" src="/rainforest/Understory/banana-door-l.webp" alt="">
+    <img loading="lazy" decoding="async" class="door door-r" src="/rainforest/Understory/banana-door-r.webp" alt="">
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ LAYER THREE — THE FOUNDATIONS ═══════════ -->
+<div id="foundations" class="stage floor" data-windows="[[0.42,0.60],[0.56,0.74],[0.70,0.88]]">
+  <div class="stagestick">
+    <div class="band">
+      <div class="plane p-far" data-depth="-60" data-scale="1.18">
+        <img loading="lazy" decoding="async" class="f-canopy" src="/rainforest/Floor/floor-foliage.webp" alt=""><img loading="lazy" decoding="async" class="f-wideback" src="/rainforest/Floor/floor-foliage.webp" alt="">
+      </div>
+      <div class="plane p-mid" data-depth="-22" data-scale="1.10">
+        <img loading="lazy" decoding="async" class="f-foliage" src="/rainforest/Floor/floor-foliage.webp" alt=""><img loading="lazy" decoding="async" class="f-foliage2" src="/rainforest/Floor/floor-bottom.webp" alt="">
+        <img loading="lazy" decoding="async" class="f-bottomback" src="/rainforest/Floor/floor-bottom.webp" alt="">
+      </div>
+      <div class="plane p-beetle" data-depth="-30" data-scale="1">
+        <img loading="lazy" decoding="async" class="f-beetle" src="/rainforest/Floor/beetle.webp" alt="">
+      </div>
+      <div class="plane p-fg" data-depth="38" data-scale="1">
+        <img loading="lazy" decoding="async" class="f-bottom" src="/rainforest/Floor/floor-bottom.webp" alt="">
+        <img loading="lazy" decoding="async" class="f-agouti" src="/rainforest/Floor/Agouti.webp" alt="">
+        <img loading="lazy" decoding="async" class="f-mushrooms" src="/rainforest/Floor/mushrooms.webp" alt="">
+      </div>
+      <div class="plane p-near" data-depth="56" data-scale="1.15"><img loading="lazy" decoding="async" class="f-near" src="/rainforest/Floor/floor-foliage.webp" alt=""></div>
+      <div class="shaft"></div><div class="shaft-pool"></div><div class="beetle-light"></div>
+      <div class="motes">
+        <span class="mote" style="left:50%;top:20%;width:5px;height:5px;animation-duration:12s;animation-delay:0s"></span>
+        <span class="mote" style="left:58%;top:32%;width:6px;height:6px;animation-duration:14s;animation-delay:2s"></span>
+        <span class="mote" style="left:64%;top:16%;width:4px;height:4px;animation-duration:11s;animation-delay:4s"></span>
+        <span class="mote" style="left:55%;top:48%;width:5px;height:5px;animation-duration:13s;animation-delay:1.5s"></span>
+        <span class="mote" style="left:69%;top:40%;width:6px;height:6px;animation-duration:15s;animation-delay:3s"></span>
+        <span class="mote" style="left:61%;top:60%;width:4px;height:4px;animation-duration:12s;animation-delay:5s"></span>
+        <span class="mote" style="left:52%;top:70%;width:5px;height:5px;animation-duration:14s;animation-delay:2.5s"></span>
+        <span class="mote" style="left:72%;top:26%;width:4px;height:4px;animation-duration:13s;animation-delay:6s"></span>
+      </div>
+      <div class="scrim"></div><div class="text-shade"></div><div class="corner-shade"></div>
+      <div class="title">
+        <div class="eyebrow">Layer Three &middot; The Foundations</div>
+        <h2>The <em>Foundations</em></h2>
+        <div class="sub">build, break, repeat</div>
+        <p class="copy"><span class="drop">A</span>ll the way down is where it starts: flags chased at 3am, tools shared the moment they work, and a student community we help grow back home in Coimbatore. Down here, nothing is wasted.</p>
+      </div>
+      <div class="cue">keep scrolling &darr;</div>
+    </div>
+    <div class="dscene">
+    <img loading="lazy" decoding="async" class="dfill2" src="/rainforest/Floor/floor-foliage.webp" alt="">
+    <img loading="lazy" decoding="async" class="dfill" src="/rainforest/Floor/floor-bottom.webp" alt="">
+    <div class="dintro"><p>what holds it up</p></div>
+    <div class="spread">
+      <div class="dhead">Build. Break. Research. Go beyond.</div>
+      <div class="tab" data-tab="ctf"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Floor/beetle-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.5) contrast(1.08) saturate(1.06)"></div><div class="body"><div class="t">CTF Competitions</div><div class="lat">especially the hard-to-find ones</div><div class="d">We chase flags together. Some nights it&rsquo;s a single bug; some nights it&rsquo;s the whole scoreboard.</div></div><div class="num">01</div></div>
+      <div class="tab" data-tab="oss"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Floor/mushrooms-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.2) contrast(1.05) saturate(1.05)"></div><div class="body"><div class="t">Open Source</div><div class="lat">Concord &middot; DogFood &middot; CRISPR &middot; FORT-SIM</div><div class="d">We ship, then we share. Most of what we build lands on github.com/BeyondBug.</div></div><div class="num">02</div></div>
+      <div class="tab" data-tab="sbg"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Floor/agouti-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.34) contrast(1.06) saturate(1.05)"></div><div class="body"><div class="t">AWS Student Builders</div><div class="lat">SIET, Coimbatore</div><div class="d">The four of us help run the AWS Student Builder Group &mdash; cloud, AI and hands-on experimentation with the next crowd.</div></div><div class="num">03</div></div>
+    </div>
+    <img loading="lazy" decoding="async" class="brush brush-l" src="/rainforest/Floor/brush-l.webp" alt="">
+    <img loading="lazy" decoding="async" class="brush brush-r" src="/rainforest/Floor/brush-r.webp" alt="">
+    <img loading="lazy" decoding="async" class="door door-l" src="/rainforest/Floor/door-l.webp" alt="">
+    <img loading="lazy" decoding="async" class="door door-r" src="/rainforest/Floor/door-r.webp" alt="">
+    </div>
+  </div>
+</div>
+<div class="outro"><p>An illustrated tour. <a href="/team">Meet the collective</a> · <a href="/projects">Current projects</a> · <a href="/blog">Latest field notes</a></p><p>[ <a href="mailto:gobeyondbug@gmail.com">gobeyondbug@gmail.com</a> &middot; <a href="https://github.com/BeyondBug">github.com/BeyondBug</a> ]</p></div>
+
+<script src="/rainforest/experience.js" defer></script>
+</main>
+</body></html>
