@@ -1,0 +1,73 @@
+/* Blend only the hero/Swarm arrival. Fixed masks sit outside moving parallax layers. */
+body > .hero{background:transparent;z-index:2;isolation:isolate;}
+.hero .hero-forest{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 32vh),transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 32vh),transparent 100%);}
+.hero .forest-base{z-index:0;}.hero .forest-mid{z-index:3;}.hero .forest-front{z-index:4;}
+.hero::after{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 32vh),transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 32vh),transparent 100%);}
+#swarm{margin-top:-32vh;z-index:1;isolation:isolate;}
+#swarm .band::before{content:'';position:absolute;top:var(--arrival-scene-top,-16%);left:0;right:0;height:var(--arrival-scene-height,130%);z-index:0;pointer-events:none;background:url('hero.png') center 44%/cover no-repeat;opacity:var(--forest-arrival,1);transform:translateY(var(--arrival-shift,0px));-webkit-mask-image:linear-gradient(to bottom,#000 68%,transparent 100%);mask-image:linear-gradient(to bottom,#000 68%,transparent 100%);}
+/* Projects share Phase 1's flip faces, controls, timing and easing. */
+#arsenal .spread{justify-content:safe center;overflow-y:auto;}
+#arsenal .project-card.is-enhanced .project-back{display:grid;grid-template-columns:minmax(0,1fr) 100px;grid-auto-rows:min-content;align-content:center;gap:5px 12px;padding:12px 38px 12px 20px;}
+#arsenal .project-back>:not(.project-links){grid-column:1;}
+#arsenal .project-summary{font-family:'Cormorant Garamond',serif;font-size:1.04rem;line-height:1.18;color:var(--cream);}
+#arsenal .project-stack{font-family:'JetBrains Mono',monospace;font-size:.59rem;line-height:1.5;color:#bcd0bf;overflow-wrap:anywhere;}
+#arsenal .project-stack span{color:var(--gold);}
+#arsenal .project-attribution{font-size:.68rem;color:#bcd0bf;}
+#arsenal .project-links{display:flex;flex-direction:column;gap:8px;grid-column:2;grid-row:1 / span 5;align-self:center;justify-self:center;min-width:0;}
+#arsenal .project-links a{flex-direction:column;gap:6px;min-height:44px;max-width:100px;font-size:.62rem;text-align:center;}
+#arsenal .project-links svg{width:18px;height:18px;}
+/* No empty space is reserved for unselected details; the panel doesn't reflow the rows. */
+#foundations .spread{justify-content:safe center;overflow-y:auto;}
+#foundations .foundation-selectors{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;flex-shrink:0;transition:transform 420ms cubic-bezier(.22,.7,.2,1);}
+#foundations .achievement-open{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:4px;background:transparent;cursor:pointer;color:inherit;}
+#foundations .achievement-open:focus-visible{outline:2px solid var(--gold);outline-offset:4px;}
+#foundations .achievement-selector.is-selected{box-shadow:inset 2px 0 0 rgba(242,209,117,.7);background:rgba(188,208,191,.04);}
+#foundations .achievement-selector[data-available="false"]{pointer-events:none;}
+#foundations .achievement-detail{position:absolute;top:18%;bottom:8%;right:6%;width:40%;padding:clamp(18px,2vw,30px);overflow-y:auto;overflow-wrap:anywhere;border:1px solid rgba(188,208,191,.24);border-radius:4px;background:rgba(8,27,19,.96);box-shadow:0 14px 36px rgba(0,0,0,.16);color:var(--cream);}
+#foundations .achievement-detail[hidden]{display:none;}
+#foundations .has-selection .foundation-selectors{transform:translateX(-24%);}
+#foundations .dhead{transition:translate 420ms cubic-bezier(.22,.7,.2,1);}
+#foundations .has-selection .dhead{translate:-22vw 0;}
+#foundations .achievement-detail h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,2.6vw,2.1rem);font-weight:500;color:var(--gold);padding-right:28px;}
+#foundations .achievement-detail h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:500;line-height:1.1;margin:18px 0 10px;}
+#foundations .detail-close{position:absolute;top:8px;right:8px;min-width:44px;min-height:44px;border:0;background:transparent;color:var(--gold);cursor:pointer;font-size:1.6rem;}
+#foundations .detail-choice-label{display:block;margin:18px 0 6px;font-family:'JetBrains Mono',monospace;font-size:.63rem;letter-spacing:.08em;}
+#foundations .detail-choice{width:100%;max-width:100%;padding:10px 8px;color:var(--cream);background:#10291c;border:1px solid rgba(188,208,191,.35);font:inherit;border-radius:3px;}
+#foundations .detail-content{font-size:1rem;line-height:1.6;}
+#foundations .detail-verification{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#bcd0bf;margin-top:14px;}
+#foundations .detail-result{font-family:'Cormorant Garamond',serif;font-size:1.9rem;line-height:1.2;color:var(--gold);margin:12px 0;}
+#foundations .detail-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;margin:18px 0;font-size:.85rem;}
+#foundations .detail-facts dt{color:#bcd0bf;}#foundations .detail-facts dd{margin:0;}
+#foundations .detail-sources{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:18px;}
+#foundations .detail-sources a{display:inline-block;color:var(--gold);text-underline-offset:4px;font-size:.8rem;padding:5px 0;}
+#foundations .detail-gallery{display:grid;gap:14px;margin:18px 0;}
+#foundations .detail-gallery img{position:static;width:100%;height:auto;display:block;border-radius:3px;}
+#foundations .detail-gallery figcaption{font-size:.8rem;color:#bcd0bf;margin-top:6px;}
+#foundations :is(.detail-choice,.detail-close,.detail-sources a):focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+#foundations .detail-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+#foundations .dscene:has(.has-selection){-webkit-mask-image:none;mask-image:none;}
+@media (max-width:1199px){
+  #foundations .has-selection .foundation-selectors{transform:none;}
+  #foundations .has-selection .dhead{translate:none;}
+  #foundations .achievement-detail{top:var(--detail-top,100%);bottom:auto;left:50%;right:auto;translate:-50% 0;width:min(572px,88%);max-height:none;margin-bottom:40px;}
+}
+@media (max-width:700px){
+  #arsenal .spread{padding:4vh 4vw;gap:6px;}
+  #arsenal .project-card{width:100%;padding:10px 6px;}
+  #arsenal .spread .dhead{margin-bottom:1vh;}
+  #arsenal .project-card.is-enhanced .project-back{display:flex;flex-direction:column;align-items:flex-start;gap:6px;justify-content:flex-start;padding:12px 32px 12px 12px;overflow-y:auto;}
+  #arsenal .project-back>*{flex-shrink:0;}
+  #arsenal .project-links{flex-direction:row;align-self:flex-start;}
+  #arsenal .project-summary{font-size:.95rem;}
+  #arsenal .project-links a{min-height:44px;}
+  #foundations .spread{padding:4vh 4vw;}
+  #foundations .foundation-selectors{gap:10px;}
+  #foundations .achievement-selector{width:100%;gap:16px;}
+  #foundations .achievement-selector .body{min-width:0;}
+  #foundations .achievement-selector .portrait{flex-basis:72px;height:72px;}
+  #foundations .achievement-selector .d{font-size:1.02rem;}
+  #foundations .achievement-selector .num{right:4px;}
+}
+@media (prefers-reduced-motion:reduce){
+  #foundations .foundation-selectors,#foundations .dhead{transition:none;}
+}

@@ -2,24 +2,24 @@
 .header .brand img[src="bb/logo-mark.png"]{object-fit:contain;filter:drop-shadow(0 1px 2px rgba(239,228,200,.35));}
 #swarm .swarm-story .copy + .copy{margin-top:10px;}
 #swarm .swarm-story .swarm-signoff{color:var(--gold);font-family:'Cormorant Garamond',serif;font-style:italic;}
-#swarm .team-card{display:block;perspective:1100px;}
+#swarm .team-card,#arsenal .project-card{display:block;perspective:1100px;}
 #swarm .spread{justify-content:safe center;overflow-y:auto;}
-#swarm .member-flip{position:relative;width:100%;transform-style:preserve-3d;transition:transform 720ms cubic-bezier(.22,.7,.2,1);}
-#swarm .member-front{position:relative;display:flex;align-items:center;gap:38px;min-height:122px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(0deg);}
-#swarm .member-front .body{min-width:0;}
-#swarm .member-front .num{top:-6px;right:8px;}
-#swarm .member-back{display:none;position:absolute;inset:0;align-items:center;justify-content:center;gap:20px;padding:18px 36px 18px 22px;background:rgba(8,27,19,.95);border:1px solid rgba(188,208,191,.24);border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.16);transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;}
-#swarm .team-card.is-enhanced .member-back{display:flex;}
-#swarm .team-card.is-flipped .member-flip{transform:rotateY(180deg);}
-#swarm .member-open{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;border-radius:4px;cursor:pointer;color:inherit;}
-#swarm .member-open:focus-visible{outline:2px solid var(--gold);outline-offset:5px;}
-#swarm .member-socials{display:flex;align-items:center;gap:18px;flex-shrink:0;}
-#swarm .member-socials a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:48px;min-height:48px;color:var(--cream);font-family:'JetBrains Mono',monospace;font-size:.58rem;text-decoration:none;}
-#swarm .member-socials svg{width:24px;height:24px;transition:color 180ms ease;}
-#swarm .member-socials a:hover{color:#b4e5b3;}
-#swarm .member-socials a:focus-visible,#swarm .member-close:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px;}
-#swarm .member-close{position:absolute;right:0;top:0;display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:0;background:transparent;color:var(--gold);font-size:1.2rem;cursor:pointer;}
-#swarm .team-card[data-available="false"]{pointer-events:none;}
+:is(#swarm,#arsenal) .member-flip{position:relative;width:100%;transform-style:preserve-3d;transition:transform 720ms cubic-bezier(.22,.7,.2,1);}
+:is(#swarm,#arsenal) .member-front{position:relative;display:flex;align-items:center;gap:38px;min-height:122px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(0deg);}
+:is(#swarm,#arsenal) .member-front .body{min-width:0;}
+:is(#swarm,#arsenal) .member-front .num{top:-6px;right:8px;}
+:is(#swarm,#arsenal) .member-back{display:none;position:absolute;inset:0;align-items:center;justify-content:center;gap:20px;padding:18px 36px 18px 22px;background:rgba(8,27,19,.95);border:1px solid rgba(188,208,191,.24);border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.16);transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+:is(#swarm .team-card,#arsenal .project-card).is-enhanced .member-back{display:flex;}
+:is(#swarm .team-card,#arsenal .project-card).is-flipped .member-flip{transform:rotateY(180deg);}
+:is(#swarm,#arsenal) .member-open{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;border-radius:4px;cursor:pointer;color:inherit;}
+:is(#swarm,#arsenal) .member-open:focus-visible{outline:2px solid var(--gold);outline-offset:5px;}
+:is(#swarm,#arsenal) .member-socials{display:flex;align-items:center;gap:18px;flex-shrink:0;}
+:is(#swarm,#arsenal) .member-socials a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:48px;min-height:48px;color:var(--cream);font-family:'JetBrains Mono',monospace;font-size:.58rem;text-decoration:none;}
+:is(#swarm,#arsenal) .member-socials svg{width:24px;height:24px;transition:color 180ms ease;}
+:is(#swarm,#arsenal) .member-socials a:hover{color:#b4e5b3;}
+:is(#swarm,#arsenal) .member-socials a:focus-visible,:is(#swarm,#arsenal) .member-close:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px;}
+:is(#swarm,#arsenal) .member-close{position:absolute;right:0;top:0;display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:0;background:transparent;color:var(--gold);font-size:1.2rem;cursor:pointer;}
+#swarm .team-card[data-available="false"],#arsenal .project-card[data-available="false"]{pointer-events:none;}
 /* Keep the existing desktop composition; fit only this chapter on narrower screens. */
 @media (max-width:700px){
   #swarm .title{max-width:86%;}
@@ -28,15 +28,15 @@
   #swarm .spread{padding:4vh 4vw;gap:6px;}
   #swarm .spread .dhead{margin-bottom:1vh;}
   #swarm .team-card{width:100%;padding:10px 6px;}
-  #swarm .member-front{gap:14px;min-height:92px;}
-  #swarm .member-front .portrait{flex-basis:72px;height:72px;}
-  #swarm .member-front .t{font-size:.62rem;letter-spacing:.12em;padding-right:18px;}
-  #swarm .member-front .lat{font-size:.86rem;}
-  #swarm .member-front .d{font-size:.98rem;line-height:1.25;margin-top:6px;}
-  #swarm .member-front .num{top:0;right:0;}
-  #swarm .member-back{padding:12px 32px 12px 12px;gap:14px;}
-  #swarm .member-back .t{font-size:.6rem;letter-spacing:.12em;}
-  #swarm .member-socials{gap:8px;}
+  :is(#swarm,#arsenal) .member-front{gap:14px;min-height:92px;}
+  :is(#swarm,#arsenal) .member-front .portrait{flex-basis:72px;height:72px;}
+  :is(#swarm,#arsenal) .member-front .t{font-size:.62rem;letter-spacing:.12em;padding-right:18px;}
+  :is(#swarm,#arsenal) .member-front .lat{font-size:.86rem;}
+  :is(#swarm,#arsenal) .member-front .d{font-size:.98rem;line-height:1.25;margin-top:6px;}
+  :is(#swarm,#arsenal) .member-front .num{top:0;right:0;}
+  :is(#swarm,#arsenal) .member-back{padding:12px 32px 12px 12px;gap:14px;}
+  :is(#swarm,#arsenal) .member-back .t{font-size:.6rem;letter-spacing:.12em;}
+  :is(#swarm,#arsenal) .member-socials{gap:8px;}
 }
 @media (max-height:700px) and (min-width:701px){
   #swarm .swarm-story .copy{font-size:.95rem;line-height:1.4;}
@@ -44,10 +44,10 @@
   #swarm .spread{padding-top:3vh;padding-bottom:3vh;gap:6px;}
   #swarm .spread .dhead{margin-bottom:1vh;}
   #swarm .team-card{padding-top:10px;padding-bottom:10px;}
-  #swarm .member-front{min-height:96px;}
-  #swarm .member-front .portrait{flex-basis:96px;height:96px;}
-  #swarm .member-front .d{font-size:1.04rem;}
+  :is(#swarm,#arsenal) .member-front{min-height:96px;}
+  :is(#swarm,#arsenal) .member-front .portrait{flex-basis:96px;height:96px;}
+  :is(#swarm,#arsenal) .member-front .d{font-size:1.04rem;}
 }
 @media (prefers-reduced-motion:reduce){
-  #swarm .member-flip,#swarm .member-socials svg{transition:none;}
+  :is(#swarm,#arsenal) .member-flip,:is(#swarm,#arsenal) .member-socials svg{transition:none;}
 }

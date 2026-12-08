@@ -1,6 +1,6 @@
 /* Native controls inside the existing scroll-driven profiles. No global transforms. */
 (() => {
-  const cards = [...document.querySelectorAll('#swarm .team-card')];
+  const cards = [...document.querySelectorAll('#swarm .team-card, #arsenal .project-card')];
   const hover = matchMedia('(hover: hover) and (pointer: fine)');
   const controllers = [];
   cards.forEach(card => {
@@ -8,6 +8,7 @@
     const back = card.querySelector('.member-back');
     const open = card.querySelector('.member-open');
     const close = card.querySelector('.member-close');
+    if (!front || !back || !open || !close) return;
     let isOpen = false;
     const flip = (value, moveFocus = false) => {
       if (isOpen === value) return;
@@ -54,15 +55,27 @@
     });
   });
   // The original engine reveals each row with opacity. Don't focus or click a
-  // profile while it is still hidden behind the forest or outside the viewport.
+  // profile while it is hidden behind the forest or its chapter is offscreen.
+  const selectionRows = [...document.querySelectorAll('#foundations .achievement-selector')];
+  const interactiveRows = [...cards, ...selectionRows];
   const syncAvailability = () => {
-    controllers.forEach(({ card, flip }) => {
-      const rect = card.getBoundingClientRect();
+    const bounds = new Map();
+    interactiveRows.forEach(card => {
+      const stage = card.closest('.stage');
+      if (!bounds.has(stage)) bounds.set(stage, stage.getBoundingClientRect());
+      const rect = bounds.get(stage);
+      // Revealed rows in a scrollable spread remain keyboard reachable.
       const available = Number(getComputedStyle(card).opacity) >= .98 && rect.bottom > 0 && rect.top < innerHeight;
-      if (!available) flip(false);
+      if (!available) controllers.find(controller => controller.card === card)?.flip(false);
       card.inert = !available;
       card.dataset.available = String(available);
     });
+    const panel = document.querySelector('#achievement-detail');
+    if (panel && !panel.hidden) {
+      const bounds = document.querySelector('#foundations').getBoundingClientRect();
+      panel.inert = !(bounds.bottom > 0 && bounds.top < innerHeight &&
+        selectionRows.some(row => Number(getComputedStyle(row).opacity) >= .98));
+    }
   };
   let pending = false;
   const queueAvailability = () => {
@@ -70,7 +83,7 @@
     pending = true;
     requestAnimationFrame(() => { pending = false; syncAvailability(); });
   };
-  addEventListener('scroll', queueAvailability, { passive: true });
+  addEventListener('scroll', queueAvailability, { passive: true, capture: true });
   addEventListener('resize', queueAvailability);
   addEventListener('load', queueAvailability);
   syncAvailability();
