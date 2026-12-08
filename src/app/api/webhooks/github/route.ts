@@ -1,5 +1,0 @@
-import {revalidateTag} from 'next/cache';
-import {signatureValid} from '@/lib/safe.mjs';
-import {bodyText,claimDelivery,getRedis} from '@/lib/security';
-export const runtime='nodejs';
-export async function POST(request:Request){if(!process.env.GITHUB_WEBHOOK_SECRET||!getRedis())return new Response(null,{status:503});try{const raw=await bodyText(request,262144);if(!signatureValid(raw,request.headers.get('x-hub-signature-256'),process.env.GITHUB_WEBHOOK_SECRET))return new Response(null,{status:401});const payload=JSON.parse(raw);if(payload.organization?.login?.toLowerCase()!==(process.env.GITHUB_ORG||'BeyondBug').toLowerCase())return new Response(null,{status:403});const delivery=request.headers.get('x-github-delivery');if(!delivery||delivery.length>128)return new Response(null,{status:400});if(!await claimDelivery(`github:${delivery}`))return Response.json({duplicate:true});revalidateTag('github',{expire:0});return Response.json({accepted:true,note:'Repository snapshots are updated by scheduled synchronization.'})}catch{return new Response(null,{status:400})}}

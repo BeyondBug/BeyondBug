@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Forest tour — BeyondBug</title>
-<meta name="description" content="An illustrated walk through BeyondBug’s collective, projects and student community.">
-<meta name="robots" content="noindex, follow">
-<link href="/rainforest/fonts/fonts.css" rel="stylesheet">
+<title>BeyondBug — Beyond the Bugs. Beyond the Limits.</title>
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
    BEYONDBUG — the descent. BeyondBug's first page, then a three-layer descent
@@ -24,9 +22,9 @@ body{ font-family:'Outfit',sans-serif; background:#06100b; color:var(--cream); }
 /* ---------- BeyondBug hero (the first page) ---------- */
 .hero{ min-height:100vh; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:16px; padding:10vh 6vw; overflow:hidden; background:#06100b; }
 .hero-bg{ position:absolute; inset:-16% 0 -4% 0; height:130%; background-position:center 44%; background-size:cover; background-repeat:no-repeat; will-change:transform; }
-.l-base{ background-image:url('/rainforest/bb/hero.png'); z-index:0; }
-.l-mid{ background-image:url('/rainforest/bb/middle.png'); z-index:3; }
-.l-front{ background-image:url('/rainforest/bb/front.png'); background-position:center bottom; z-index:4; }
+.l-base{ background-image:url('bb/hero.png'); z-index:0; }
+.l-mid{ background-image:url('bb/middle.png'); z-index:3; }
+.l-front{ background-image:url('bb/front.png'); background-position:center bottom; z-index:4; }
 .hero::after{ content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
   background:
     linear-gradient(to bottom, rgba(6,16,11,.82) 0%, rgba(6,16,11,.12) 15%, rgba(6,16,11,0) 34%, rgba(6,16,11,0) 60%, rgba(6,16,11,.78) 100%),
@@ -72,8 +70,8 @@ img{ position:absolute; pointer-events:none; }
 .p-far{ z-index:1; transform:scale(1.18); } .p-mid{ z-index:2; transform:scale(1.10); } .p-fg{ z-index:3; transform:scale(1); } .p-near{ z-index:4; transform:scale(1.15); } .p-beetle{ z-index:2; }
 .title{ position:absolute; top:38%; transform:translateY(-50%); z-index:7; max-width:min(42%, 460px); }
 .title .eyebrow{ font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:#ffe9a8; font-weight:700; }
-.title h2{ font-family:'Archivo'; font-weight:900; text-transform:uppercase; font-size:clamp(2rem,5vw,4rem); line-height:.9; letter-spacing:-0.03em; margin:10px 0 4px; }
-.title h2 em{ font-family:'Libre Caslon Display',serif; font-style:italic; text-transform:none; color:var(--gold); font-weight:400; }
+.title h1{ font-family:'Archivo'; font-weight:900; text-transform:uppercase; font-size:clamp(2rem,5vw,4rem); line-height:.9; letter-spacing:-0.03em; margin:10px 0 4px; }
+.title h1 em{ font-family:'Libre Caslon Display',serif; font-style:italic; text-transform:none; color:var(--gold); font-weight:400; }
 .title .sub{ font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold); font-size:1.4rem; }
 .title .copy{ font-size:clamp(.98rem,1.4vw,1.12rem); line-height:1.6; color:#fdf6e3; font-weight:500; text-shadow:0 1px 3px rgba(7,6,4,1), 0 2px 18px rgba(7,6,4,1); max-width:100%; margin-top:14px; text-wrap:pretty; }
 .title .copy .drop{ font-family:'Libre Caslon Display',serif; font-size:2.6em; float:left; line-height:.7; padding:6px 9px 0 0; color:var(--gold); }
@@ -252,29 +250,8 @@ img{ position:absolute; pointer-events:none; }
   .canopy .mote{ animation:none; opacity:0; } .canopy .halo{ animation:none; opacity:.5; }
   .floor .mote{ animation:none; opacity:0; }
 }
-
-/* Readable default: mobile, short screens, reduced motion and no JavaScript. */
-a{color:inherit}a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
-.skip-link{position:fixed;left:16px;top:10px;transform:translateY(-180%);z-index:100;background:#06100b;padding:12px;color:var(--cream)}.skip-link:focus{transform:none}
-.tour-menu{display:none}.tour-menu summary{cursor:pointer;padding:10px}.tour-menu nav{position:absolute;right:20px;top:76px;min-width:200px;display:grid;gap:16px;padding:20px;background:#06100bf5;border:1px solid #f2d17555}
-.outro{height:auto;min-height:40vh;flex-direction:column;gap:20px;padding:40px 6vw;text-align:center;line-height:1.8}
-.tab .body{min-width:0}.tab a.t{display:inline-block;text-decoration:underline;text-underline-offset:4px}
-html:not(.motion-tour) .stage{height:auto}
-html:not(.motion-tour) .stagestick{position:relative;height:auto;overflow:visible}
-html:not(.motion-tour) .band{position:relative;min-height:85svh;mask-image:none;-webkit-mask-image:none;transform:none!important}
-html:not(.motion-tour) .title{position:relative;left:auto;right:auto;top:auto;transform:none;max-width:650px;padding:20svh 7vw 14svh;box-sizing:content-box}
-html:not(.motion-tour) .dscene{position:relative;mask-image:none;-webkit-mask-image:none;overflow:visible}
-html:not(.motion-tour) .spread{position:relative;inset:auto;padding:48px 6vw;gap:20px;perspective:none}
-html:not(.motion-tour) .spread .dhead,html:not(.motion-tour) .tab{opacity:1!important;transform:none!important}
-html:not(.motion-tour) .tab{width:min(780px,100%);gap:24px;flex-shrink:0}
-html:not(.motion-tour) .dintro,html:not(.motion-tour) .brush,html:not(.motion-tour) .door,html:not(.motion-tour) .dfill,html:not(.motion-tour) .dfill2,html:not(.motion-tour) .cue{display:none}
-html:not(.motion-tour) .plane,html:not(.motion-tour) .tab,html:not(.motion-tour) .band{will-change:auto}
-@media(max-width:860px){.tour-menu{display:block}.header{gap:12px}.join{display:none}.hero-coord{font-size:.5rem;letter-spacing:.1em}.hero-desc{font-size:1.05rem}.tab .portrait{flex-basis:80px;height:80px}.tab .d{font-size:1.05rem}.tab .lat{font-size:.9rem}html:not(.motion-tour) .tab{gap:18px}.title .copy{font-size:1rem}.title h2{font-size:2.4rem}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero-bg,.plane{transform:none!important;will-change:auto}.gdot,.mote{display:none}}
 </style></head>
-<body id="top">
-<a class="skip-link" href="#tour-main">Skip to the tour</a>
-<main id="tour-main">
+<body>
 
 <!-- ═══════════ THE FIRST PAGE — BEYONDBUG ═══════════ -->
 <div class="hero">
@@ -282,14 +259,13 @@ html:not(.motion-tour) .plane,html:not(.motion-tour) .tab,html:not(.motion-tour)
   <div class="hero-bg l-mid"></div>
   <div class="hero-bg l-front"></div>
   <header class="header">
-    <a class="brand" href="#top"><img loading="eager" decoding="async" src="/rainforest/bb/mark.svg" alt="BeyondBug"><span class="bname">BEYOND<b>BUG</b><span class="btag">Curious by nature.</span></span></a>
-    <nav class="nav" aria-label="Tour navigation">
+    <a class="brand" href="#top"><img src="bb/mark.svg" alt="BeyondBug"><span class="bname">BEYOND<b>BUG</b><span class="btag">Curious by nature.</span></span></a>
+    <nav class="nav">
       <a href="#swarm">Collective</a>
       <a href="#arsenal">Projects</a>
-      <a href="/achievements">Achievements</a>
-      <a href="/blog">Field Notes</a>
+      <a href="#foundations">Achievements</a>
+      <a href="#foundations">Field Notes</a>
     </nav>
-    <details class="tour-menu"><summary>Menu</summary><nav aria-label="Mobile tour navigation"><a href="#swarm">Collective</a><a href="#arsenal">Projects</a><a href="/achievements">Achievements</a><a href="/blog">Field Notes</a><a href="/events">Events</a><a href="/">Home</a></nav></details>
     <a class="join" href="mailto:gobeyondbug@gmail.com">Join the swarm <span aria-hidden="true">&#8599;</span></a>
   </header>
   <div class="hero-coord"><span>11.0168&deg; N &middot; 76.9558&deg; E</span><span>COIMBATORE, INDIA</span></div>
@@ -321,22 +297,22 @@ html:not(.motion-tour) .plane,html:not(.motion-tour) .tab,html:not(.motion-tour)
     <div class="band">
       <div class="plane p-far" data-depth="-60" data-scale="1.18">
         <div class="sun"></div>
-        <img loading="lazy" decoding="async" class="s-wideback" src="/rainforest/Canopy/scene/wide-back.webp" alt="">
+        <img class="s-wideback" src="Canopy/scene/wide-back.webp" alt="">
       </div>
       <div class="plane p-mid" data-depth="-22" data-scale="1.10">
-        <img loading="lazy" decoding="async" class="s-widetop" src="/rainforest/Canopy/scene/wide-top.webp" alt="">
-        <img loading="lazy" decoding="async" class="macaw" src="/rainforest/Canopy/scene/macaw.webp" alt="">
-        <img loading="lazy" decoding="async" class="harpy" src="/rainforest/Canopy/scene/harpy.webp" alt="">
-        <img loading="lazy" decoding="async" class="s-bottomback" src="/rainforest/Canopy/scene/bottom-back.webp" alt="">
+        <img class="s-widetop" src="Canopy/scene/wide-top.webp" alt="">
+        <img class="macaw" src="Canopy/scene/macaw.webp" alt="">
+        <img class="harpy" src="Canopy/scene/harpy.webp" alt="">
+        <img class="s-bottomback" src="Canopy/scene/bottom-back.webp" alt="">
       </div>
       <div class="plane p-fg" data-depth="38" data-scale="1">
-        <img loading="lazy" decoding="async" class="s-bottomcorner" src="/rainforest/Canopy/scene/bottom-corner.webp" alt="">
-        <img loading="lazy" decoding="async" class="s-bottomfront" src="/rainforest/Canopy/scene/bottom-front.webp" alt="">
-        <img loading="lazy" decoding="async" class="flower" src="/rainforest/Canopy/scene/flower.webp" alt="">
-        <img loading="lazy" decoding="async" class="c-vine" src="/rainforest/Canopy/door/76.webp" alt="">
-        <img loading="lazy" decoding="async" class="monkey" src="/rainforest/Canopy/scene/monkey.webp" alt="">
+        <img class="s-bottomcorner" src="Canopy/scene/bottom-corner.webp" alt="">
+        <img class="s-bottomfront" src="Canopy/scene/bottom-front.webp" alt="">
+        <img class="flower" src="Canopy/scene/flower.webp" alt="">
+        <img class="c-vine" src="Canopy/door/76.webp" alt="">
+        <img class="monkey" src="Canopy/scene/monkey.webp" alt="">
       </div>
-      <div class="plane p-near" data-depth="56" data-scale="1.15"><img loading="lazy" decoding="async" class="s-near" src="/rainforest/Canopy/scene/wide-top.webp" alt=""></div>
+      <div class="plane p-near" data-depth="56" data-scale="1.15"><img class="s-near" src="Canopy/scene/wide-top.webp" alt=""></div>
       <div class="text-shade"></div>
       <div class="halo"></div>
       <div class="motes">
@@ -350,27 +326,27 @@ html:not(.motion-tour) .plane,html:not(.motion-tour) .tab,html:not(.motion-tour)
       </div>
       <div class="title">
         <div class="eyebrow">Layer One &middot; The Collective</div>
-        <h2>The <em>Swarm</em></h2>
+        <h1>The <em>Swarm</em></h1>
         <div class="sub">four minds, one swarm</div>
         <p class="copy"><span class="drop">B</span>eyondBug is four friends from Coimbatore &mdash; Harish, Jashwanth, Karan and Kadhiravan. We play CTFs, build open-source tools, and share what we learn when things break. It usually starts with: &ldquo;what happens if we try this?&rdquo;</p>
       </div>
       <div class="cue">keep scrolling &darr;</div>
     </div>
     <div class="dscene">
-    <img loading="lazy" decoding="async" class="dfill2" src="/rainforest/Canopy/scene/bottom-back.webp" alt="">
-    <img loading="lazy" decoding="async" class="dfill" src="/rainforest/Canopy/scene/bottom-front.webp" alt="">
+    <img class="dfill2" src="Canopy/scene/bottom-back.webp" alt="">
+    <img class="dfill" src="Canopy/scene/bottom-front.webp" alt="">
     <div class="dintro"><p>meet the four</p></div>
     <div class="spread">
       <div class="dhead">Four tabs open. One team.</div>
-      <div class="tab" data-tab="harish"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Canopy/scene/monkey-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.4) contrast(1.05) saturate(1.06)"></div><div class="body"><a class="t" href="/team/harish-kumar">Harish Kumar VS</a><div class="lat">Cybersecurity &middot; networking &middot; CTFs</div><div class="d">A curious builder exploring security, networking and hands-on CTF challenges.</div></div><div class="num">01</div></div>
-      <div class="tab" data-tab="jashwanth"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Canopy/scene/macaw-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.18) contrast(1.05) saturate(1.05)"></div><div class="body"><a class="t" href="/team/jashwanth-mahalingam">Jashwanth Mahalingam</a><div class="lat">Cloud security &middot; DevSecOps &middot; ML</div><div class="d">Works the seam of cloud security, DevSecOps and machine learning. Builds TerraSecure and CRISPR.</div></div><div class="num">02</div></div>
-      <div class="tab" data-tab="karan"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Canopy/door/HarpyEagle.webp" alt="" style="object-position:50% 22%; filter:brightness(1.3) contrast(1.05) saturate(1.05)"></div><div class="body"><a class="t" href="/team/karan-rj">Karan RJ</a><div class="lat">Security &middot; CTFs &middot; development</div><div class="d">Explores systems by building and breaking them &mdash; security through code, CTFs and practical experimentation.</div></div><div class="num">03</div></div>
-      <div class="tab" data-tab="kadhir"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Floor/agouti-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.34) contrast(1.06) saturate(1.05)"></div><div class="body"><a class="t" href="/team/kadhiravan">Kadhiravan E G</a><div class="lat">Linux &middot; container security &middot; cloud</div><div class="d">Learning in public through Linux, container security and open-source projects.</div></div><div class="num">04</div></div>
+      <div class="tab" data-tab="harish"><div class="portrait"><img src="Canopy/scene/monkey-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.4) contrast(1.05) saturate(1.06)"></div><div class="body"><div class="t">Harish Kumar VS</div><div class="lat">Cybersecurity &middot; networking &middot; CTFs</div><div class="d">A curious builder exploring security, networking and hands-on CTF challenges.</div></div><div class="num">01</div></div>
+      <div class="tab" data-tab="jashwanth"><div class="portrait"><img src="Canopy/scene/macaw-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.18) contrast(1.05) saturate(1.05)"></div><div class="body"><div class="t">Jashwanth Mahalingam</div><div class="lat">Cloud security &middot; DevSecOps &middot; ML</div><div class="d">Works the seam of cloud security, DevSecOps and machine learning. Builds TerraSecure and CRISPR.</div></div><div class="num">02</div></div>
+      <div class="tab" data-tab="karan"><div class="portrait"><img src="Canopy/door/HarpyEagle.webp" alt="" style="object-position:50% 22%; filter:brightness(1.3) contrast(1.05) saturate(1.05)"></div><div class="body"><div class="t">Karan RJ</div><div class="lat">Security &middot; CTFs &middot; development</div><div class="d">Explores systems by building and breaking them &mdash; security through code, CTFs and practical experimentation.</div></div><div class="num">03</div></div>
+      <div class="tab" data-tab="kadhir"><div class="portrait"><img src="Floor/agouti-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.34) contrast(1.06) saturate(1.05)"></div><div class="body"><div class="t">Kadhiravan E G</div><div class="lat">Linux &middot; container security &middot; cloud</div><div class="d">Learning in public through Linux, container security and open-source projects.</div></div><div class="num">04</div></div>
     </div>
-    <img loading="lazy" decoding="async" class="brush brush-l" src="/rainforest/Canopy/door/69.webp" alt="">
-    <img loading="lazy" decoding="async" class="brush brush-r" src="/rainforest/Canopy/door/72.webp" alt="">
-    <img loading="lazy" decoding="async" class="door door-l" src="/rainforest/Canopy/door/76.webp" alt="">
-    <img loading="lazy" decoding="async" class="door door-r" src="/rainforest/Canopy/door/77.webp" alt="">
+    <img class="brush brush-l" src="Canopy/door/69.webp" alt="">
+    <img class="brush brush-r" src="Canopy/door/72.webp" alt="">
+    <img class="door door-l" src="Canopy/door/76.webp" alt="">
+    <img class="door door-r" src="Canopy/door/77.webp" alt="">
     </div>
   </div>
 </div>
@@ -380,18 +356,18 @@ html:not(.motion-tour) .plane,html:not(.motion-tour) .tab,html:not(.motion-tour)
   <div class="stagestick">
     <div class="band">
       <div class="plane p-far" data-depth="-60" data-scale="1.18">
-        <img loading="lazy" decoding="async" class="vines" src="/rainforest/Understory/understory-vines.webp" alt=""><img loading="lazy" decoding="async" class="vines2" src="/rainforest/Understory/understory-vines.webp" alt="">
-        <img loading="lazy" decoding="async" class="wide-back" src="/rainforest/Understory/understory-foliage.webp" alt=""><img loading="lazy" decoding="async" class="wide-fill" src="/rainforest/Understory/understory-foliage.webp" alt="">
+        <img class="vines" src="Understory/understory-vines.webp" alt=""><img class="vines2" src="Understory/understory-vines.webp" alt="">
+        <img class="wide-back" src="Understory/understory-foliage.webp" alt=""><img class="wide-fill" src="Understory/understory-foliage.webp" alt="">
       </div>
       <div class="plane p-mid" data-depth="-22" data-scale="1.10">
-        <img loading="lazy" decoding="async" class="wide-mid" src="/rainforest/Understory/understory-foliage.webp" alt=""><img loading="lazy" decoding="async" class="wide-mid2" src="/rainforest/Understory/understory-foliage.webp" alt="">
-        <img loading="lazy" decoding="async" class="bottom-back" src="/rainforest/Understory/understory-bottom.webp" alt=""><div class="boa-light"></div><img loading="lazy" decoding="async" class="boa" src="/rainforest/Understory/big-boa.webp" alt="">
+        <img class="wide-mid" src="Understory/understory-foliage.webp" alt=""><img class="wide-mid2" src="Understory/understory-foliage.webp" alt="">
+        <img class="bottom-back" src="Understory/understory-bottom.webp" alt=""><div class="boa-light"></div><img class="boa" src="Understory/big-boa.webp" alt="">
       </div>
       <div class="plane p-fg" data-depth="38" data-scale="1">
-        <img loading="lazy" decoding="async" class="orchid" src="/rainforest/Understory/orchid.webp" alt=""><img loading="lazy" decoding="async" class="bottom-front" src="/rainforest/Understory/understory-bottom.webp" alt="">
-        <img loading="lazy" decoding="async" class="jaguar" src="/rainforest/Understory/jaguar.webp" alt=""><img loading="lazy" decoding="async" class="frog" src="/rainforest/Understory/tree-frog.webp" alt="">
+        <img class="orchid" src="Understory/orchid.webp" alt=""><img class="bottom-front" src="Understory/understory-bottom.webp" alt="">
+        <img class="jaguar" src="Understory/jaguar.webp" alt=""><img class="frog" src="Understory/tree-frog.webp" alt="">
       </div>
-      <div class="plane p-near" data-depth="56" data-scale="1.15"><img loading="lazy" decoding="async" class="near-frond" src="/rainforest/Understory/understory-foliage.webp" alt=""></div>
+      <div class="plane p-near" data-depth="56" data-scale="1.15"><img class="near-frond" src="Understory/understory-foliage.webp" alt=""></div>
       <div class="motes">
         <span class="gdot" style="left:20%;top:22%;width:6px;height:6px;animation-duration:11s;animation-delay:0s"></span>
         <span class="gdot" style="left:34%;top:40%;width:5px;height:5px;animation-duration:13s;animation-delay:2.5s"></span>
@@ -402,26 +378,26 @@ html:not(.motion-tour) .plane,html:not(.motion-tour) .tab,html:not(.motion-tour)
       </div>
       <div class="title">
         <div class="eyebrow">Layer Two &middot; The Arsenal</div>
-        <h2>The <em>Arsenal</em></h2>
+        <h1>The <em>Arsenal</em></h1>
         <div class="sub">less talk, more commits</div>
         <p class="copy"><span class="drop">B</span>elow the talk, the work. Security labs, DevSecOps agents and cloud tooling &mdash; most of it open source, all of it built to break things on purpose and then understand why they broke.</p>
       </div>
       <div class="cue">keep scrolling &darr;</div>
     </div>
     <div class="dscene">
-    <img loading="lazy" decoding="async" class="dfill2" src="/rainforest/Understory/understory-foliage.webp" alt="">
-    <img loading="lazy" decoding="async" class="dfill" src="/rainforest/Understory/understory-bottom.webp" alt="">
+    <img class="dfill2" src="Understory/understory-foliage.webp" alt="">
+    <img class="dfill" src="Understory/understory-bottom.webp" alt="">
     <div class="dintro"><p>what we build in the dark</p></div>
     <div class="spread">
       <div class="dhead">Less talk. More commits.</div>
-      <div class="tab" data-tab="concord"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Understory/jaguar.webp" alt="" style="object-position:28% 42%; filter:brightness(1.36) contrast(1.06) saturate(1.06)"></div><div class="body"><a class="t" href="/projects/concord">Concord</a><div class="lat">AI-native DevSecOps</div><div class="d">Connects DevSecOps tools through MCP agents for incident investigation and remediation workflows.</div></div><div class="num">01</div></div>
-      <div class="tab" data-tab="vigilentops"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Understory/big-boa.webp" alt="" style="object-position:62% 42%; filter:brightness(1.7) contrast(1.14) saturate(1.12)"></div><div class="body"><a class="t" href="/projects/vigilentops">VigilentOps</a><div class="lat">Self-hosted security lab</div><div class="d">Vulnerability findings, CVE enrichment and human-reviewed remediation proposals, all in one scanning lab.</div></div><div class="num">02</div></div>
-      <div class="tab" data-tab="terrasecure"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Understory/tree-frog.webp" alt="" style="object-position:50% 40%; filter:brightness(1.06) contrast(1.03)"></div><div class="body"><a class="t" href="/projects/terrasecure">TerraSecure</a><div class="lat">IaC + machine learning</div><div class="d">Infrastructure-as-code scanning with ML to catch cloud misconfigurations during development.</div></div><div class="num">03</div></div>
+      <div class="tab" data-tab="concord"><div class="portrait"><img src="Understory/jaguar.webp" alt="" style="object-position:28% 42%; filter:brightness(1.36) contrast(1.06) saturate(1.06)"></div><div class="body"><div class="t">Concord</div><div class="lat">AI-native DevSecOps</div><div class="d">Connects DevSecOps tools through MCP agents for incident investigation and remediation workflows.</div></div><div class="num">01</div></div>
+      <div class="tab" data-tab="vigilentops"><div class="portrait"><img src="Understory/big-boa.webp" alt="" style="object-position:62% 42%; filter:brightness(1.7) contrast(1.14) saturate(1.12)"></div><div class="body"><div class="t">VigilentOps</div><div class="lat">Self-hosted security lab</div><div class="d">Vulnerability findings, CVE enrichment and human-reviewed remediation proposals, all in one scanning lab.</div></div><div class="num">02</div></div>
+      <div class="tab" data-tab="terrasecure"><div class="portrait"><img src="Understory/tree-frog.webp" alt="" style="object-position:50% 40%; filter:brightness(1.06) contrast(1.03)"></div><div class="body"><div class="t">TerraSecure</div><div class="lat">IaC + machine learning</div><div class="d">Infrastructure-as-code scanning with ML to catch cloud misconfigurations during development.</div></div><div class="num">03</div></div>
     </div>
-    <img loading="lazy" decoding="async" class="brush brush-l" src="/rainforest/Understory/brush-edge-l.webp" alt="">
-    <img loading="lazy" decoding="async" class="brush brush-r" src="/rainforest/Understory/brush-edge-r.webp" alt="">
-    <img loading="lazy" decoding="async" class="door door-l" src="/rainforest/Understory/banana-door-l.webp" alt="">
-    <img loading="lazy" decoding="async" class="door door-r" src="/rainforest/Understory/banana-door-r.webp" alt="">
+    <img class="brush brush-l" src="Understory/brush-edge-l.webp" alt="">
+    <img class="brush brush-r" src="Understory/brush-edge-r.webp" alt="">
+    <img class="door door-l" src="Understory/banana-door-l.webp" alt="">
+    <img class="door door-r" src="Understory/banana-door-r.webp" alt="">
     </div>
   </div>
 </div>
@@ -431,21 +407,21 @@ html:not(.motion-tour) .plane,html:not(.motion-tour) .tab,html:not(.motion-tour)
   <div class="stagestick">
     <div class="band">
       <div class="plane p-far" data-depth="-60" data-scale="1.18">
-        <img loading="lazy" decoding="async" class="f-canopy" src="/rainforest/Floor/floor-foliage.webp" alt=""><img loading="lazy" decoding="async" class="f-wideback" src="/rainforest/Floor/floor-foliage.webp" alt="">
+        <img class="f-canopy" src="Floor/floor-foliage.webp" alt=""><img class="f-wideback" src="Floor/floor-foliage.webp" alt="">
       </div>
       <div class="plane p-mid" data-depth="-22" data-scale="1.10">
-        <img loading="lazy" decoding="async" class="f-foliage" src="/rainforest/Floor/floor-foliage.webp" alt=""><img loading="lazy" decoding="async" class="f-foliage2" src="/rainforest/Floor/floor-bottom.webp" alt="">
-        <img loading="lazy" decoding="async" class="f-bottomback" src="/rainforest/Floor/floor-bottom.webp" alt="">
+        <img class="f-foliage" src="Floor/floor-foliage.webp" alt=""><img class="f-foliage2" src="Floor/floor-bottom.webp" alt="">
+        <img class="f-bottomback" src="Floor/floor-bottom.webp" alt="">
       </div>
       <div class="plane p-beetle" data-depth="-30" data-scale="1">
-        <img loading="lazy" decoding="async" class="f-beetle" src="/rainforest/Floor/beetle.webp" alt="">
+        <img class="f-beetle" src="Floor/beetle.webp" alt="">
       </div>
       <div class="plane p-fg" data-depth="38" data-scale="1">
-        <img loading="lazy" decoding="async" class="f-bottom" src="/rainforest/Floor/floor-bottom.webp" alt="">
-        <img loading="lazy" decoding="async" class="f-agouti" src="/rainforest/Floor/Agouti.webp" alt="">
-        <img loading="lazy" decoding="async" class="f-mushrooms" src="/rainforest/Floor/mushrooms.webp" alt="">
+        <img class="f-bottom" src="Floor/floor-bottom.webp" alt="">
+        <img class="f-agouti" src="Floor/Agouti.webp" alt="">
+        <img class="f-mushrooms" src="Floor/mushrooms.webp" alt="">
       </div>
-      <div class="plane p-near" data-depth="56" data-scale="1.15"><img loading="lazy" decoding="async" class="f-near" src="/rainforest/Floor/floor-foliage.webp" alt=""></div>
+      <div class="plane p-near" data-depth="56" data-scale="1.15"><img class="f-near" src="Floor/floor-foliage.webp" alt=""></div>
       <div class="shaft"></div><div class="shaft-pool"></div><div class="beetle-light"></div>
       <div class="motes">
         <span class="mote" style="left:50%;top:20%;width:5px;height:5px;animation-duration:12s;animation-delay:0s"></span>
@@ -460,31 +436,68 @@ html:not(.motion-tour) .plane,html:not(.motion-tour) .tab,html:not(.motion-tour)
       <div class="scrim"></div><div class="text-shade"></div><div class="corner-shade"></div>
       <div class="title">
         <div class="eyebrow">Layer Three &middot; The Foundations</div>
-        <h2>The <em>Foundations</em></h2>
+        <h1>The <em>Foundations</em></h1>
         <div class="sub">build, break, repeat</div>
         <p class="copy"><span class="drop">A</span>ll the way down is where it starts: flags chased at 3am, tools shared the moment they work, and a student community we help grow back home in Coimbatore. Down here, nothing is wasted.</p>
       </div>
       <div class="cue">keep scrolling &darr;</div>
     </div>
     <div class="dscene">
-    <img loading="lazy" decoding="async" class="dfill2" src="/rainforest/Floor/floor-foliage.webp" alt="">
-    <img loading="lazy" decoding="async" class="dfill" src="/rainforest/Floor/floor-bottom.webp" alt="">
+    <img class="dfill2" src="Floor/floor-foliage.webp" alt="">
+    <img class="dfill" src="Floor/floor-bottom.webp" alt="">
     <div class="dintro"><p>what holds it up</p></div>
     <div class="spread">
       <div class="dhead">Build. Break. Research. Go beyond.</div>
-      <div class="tab" data-tab="ctf"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Floor/beetle-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.5) contrast(1.08) saturate(1.06)"></div><div class="body"><div class="t">CTF Competitions</div><div class="lat">especially the hard-to-find ones</div><div class="d">We chase flags together. Some nights it&rsquo;s a single bug; some nights it&rsquo;s the whole scoreboard.</div></div><div class="num">01</div></div>
-      <div class="tab" data-tab="oss"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Floor/mushrooms-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.2) contrast(1.05) saturate(1.05)"></div><div class="body"><div class="t">Open Source</div><div class="lat">Concord &middot; DogFood &middot; CRISPR &middot; FORT-SIM</div><div class="d">We ship, then we share. Most of what we build lands on github.com/BeyondBug.</div></div><div class="num">02</div></div>
-      <div class="tab" data-tab="sbg"><div class="portrait"><img loading="lazy" decoding="async" src="/rainforest/Floor/agouti-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.34) contrast(1.06) saturate(1.05)"></div><div class="body"><div class="t">AWS Student Builders</div><div class="lat">SIET, Coimbatore</div><div class="d">The four of us help run the AWS Student Builder Group &mdash; cloud, AI and hands-on experimentation with the next crowd.</div></div><div class="num">03</div></div>
+      <div class="tab" data-tab="ctf"><div class="portrait"><img src="Floor/beetle-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.5) contrast(1.08) saturate(1.06)"></div><div class="body"><div class="t">CTF Competitions</div><div class="lat">especially the hard-to-find ones</div><div class="d">We chase flags together. Some nights it&rsquo;s a single bug; some nights it&rsquo;s the whole scoreboard.</div></div><div class="num">01</div></div>
+      <div class="tab" data-tab="oss"><div class="portrait"><img src="Floor/mushrooms-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.2) contrast(1.05) saturate(1.05)"></div><div class="body"><div class="t">Open Source</div><div class="lat">Concord &middot; DogFood &middot; CRISPR &middot; FORT-SIM</div><div class="d">We ship, then we share. Most of what we build lands on github.com/BeyondBug.</div></div><div class="num">02</div></div>
+      <div class="tab" data-tab="sbg"><div class="portrait"><img src="Floor/agouti-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.34) contrast(1.06) saturate(1.05)"></div><div class="body"><div class="t">AWS Student Builders</div><div class="lat">SIET, Coimbatore</div><div class="d">The four of us help run the AWS Student Builder Group &mdash; cloud, AI and hands-on experimentation with the next crowd.</div></div><div class="num">03</div></div>
     </div>
-    <img loading="lazy" decoding="async" class="brush brush-l" src="/rainforest/Floor/brush-l.webp" alt="">
-    <img loading="lazy" decoding="async" class="brush brush-r" src="/rainforest/Floor/brush-r.webp" alt="">
-    <img loading="lazy" decoding="async" class="door door-l" src="/rainforest/Floor/door-l.webp" alt="">
-    <img loading="lazy" decoding="async" class="door door-r" src="/rainforest/Floor/door-r.webp" alt="">
+    <img class="brush brush-l" src="Floor/brush-l.webp" alt="">
+    <img class="brush brush-r" src="Floor/brush-r.webp" alt="">
+    <img class="door door-l" src="Floor/door-l.webp" alt="">
+    <img class="door door-r" src="Floor/door-r.webp" alt="">
     </div>
   </div>
 </div>
-<div class="outro"><p>An illustrated tour. <a href="/team">Meet the collective</a> · <a href="/projects">Current projects</a> · <a href="/blog">Latest field notes</a></p><p>[ <a href="mailto:gobeyondbug@gmail.com">gobeyondbug@gmail.com</a> &middot; <a href="https://github.com/BeyondBug">github.com/BeyondBug</a> ]</p></div>
+<div class="outro">[ <a href="mailto:gobeyondbug@gmail.com">gobeyondbug@gmail.com</a> &middot; <a href="https://github.com/BeyondBug">github.com/BeyondBug</a> ]</div>
 
-<script src="/rainforest/experience.js" defer></script>
-</main>
+<script>
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), seg=(p,a,b)=>clamp((p-a)/(b-a),0,1), ease=t=>t*t*(3-2*t);
+
+/* one pinned stage per layer: painting parallax -> lift -> descent reveal, on that layer's own scroll progress */
+function initLayer(stage){
+  const planes=[...stage.querySelectorAll('.plane')];
+  const band=stage.querySelector('.band');
+  const bL=stage.querySelector('.brush-l'), bR=stage.querySelector('.brush-r');
+  const dL=stage.querySelector('.door-l'), dR=stage.querySelector('.door-r');
+  const dhead=stage.querySelector('.dhead'), tabs=[...stage.querySelectorAll('.tab')], dintro=stage.querySelector('.dintro');
+  const windows=JSON.parse(stage.dataset.windows);
+  return function tick(){
+    const r=stage.getBoundingClientRect(); const p=clamp((-r.top)/(stage.offsetHeight-innerHeight),0,1);
+    const pp=clamp(p/0.34,0,1);
+    planes.forEach(pl=>pl.style.transform='scale('+pl.dataset.scale+') translateY('+(pp*parseFloat(pl.dataset.depth))+'px)');
+    band.style.transform='translateY('+(-seg(p,0.34,0.56)*112)+'vh)';
+    const dp=seg(p,0.52,1.0);
+    dintro.style.opacity=Math.min(seg(dp,0.0,0.06), 1-seg(dp,0.20,0.32)).toFixed(3);
+    const dk=ease(seg(dp,0.22,0.54));
+    dL.style.transform='translateX('+(-dk*44)+'%) rotate('+(-dk*34)+'deg)';
+    dR.style.transform='translateX('+( dk*44)+'%) rotate('+( dk*34)+'deg)';
+    const k=ease(seg(dp,0.28,0.62));
+    bL.style.transform='translateX('+(-k*42)+'%) rotate('+(-k*13)+'deg)';
+    bR.style.transform='translateX('+( k*42)+'%) rotate('+( k*13)+'deg)';
+    const h=ease(seg(dp,0.36,0.52)); dhead.style.opacity=h; dhead.style.transform='translateY('+((1-h)*16)+'px)';
+    tabs.forEach((t,i)=>{ const [a,b]=windows[i]; const kk=ease(seg(dp,a,b));
+      t.style.opacity=kk; t.style.transform='translateY('+((1-kk)*34)+'px) rotateX('+(-(1-kk)*80)+'deg) scale('+(0.95+0.05*kk)+')'; });
+  };
+}
+const ticks=[...document.querySelectorAll('.stage')].map(initLayer);
+/* multi-layer forest parallax: each hero layer drifts at its own scroll ratio (base slowest-leaving, foreground fastest), matching the reference forest-parallax */
+const lBase=document.querySelector('.l-base'), lMid=document.querySelector('.l-mid'), lFront=document.querySelector('.l-front');
+function heroPar(){ const y=scrollY; if(y>innerHeight*1.1) return;
+  if(lBase) lBase.style.transform='translateY('+(y/1.6)+'px)';
+  if(lMid) lMid.style.transform='translateY('+(y/2.5)+'px)';
+  if(lFront) lFront.style.transform='translateY('+(y/5.7)+'px)'; }
+const run=()=>{ ticks.forEach(t=>t()); heroPar(); };
+addEventListener('scroll',()=>requestAnimationFrame(run),{passive:true}); addEventListener('resize',run); addEventListener('load',run); run();
+</script>
 </body></html>

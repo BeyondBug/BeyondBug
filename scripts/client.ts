@@ -1,3 +1,0 @@
-import {createClient} from 'next-sanity';
-export function writeClient(){if(!process.env.NEXT_PUBLIC_SANITY_PROJECT_ID||!process.env.SANITY_API_WRITE_TOKEN)throw new Error('Configure Sanity project ID and a server-only write token.');return createClient({projectId:process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,dataset:process.env.NEXT_PUBLIC_SANITY_DATASET||'production',apiVersion:process.env.NEXT_PUBLIC_SANITY_API_VERSION||'2025-02-19',token:process.env.SANITY_API_WRITE_TOKEN,useCdn:false,perspective:'raw'})}
-export async function logRun(sourceId:string,status:string,count:number,message:string){await writeClient().create({_type:'ingestionLog',sourceId,status,count,timestamp:new Date().toISOString(),message:message.slice(0,1000)})}
