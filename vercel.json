@@ -1,1 +1,6 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","framework":"nextjs"}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "echo 'static site - no build step'",
+  "outputDirectory": "."
+}
