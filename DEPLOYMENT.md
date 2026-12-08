@@ -104,3 +104,7 @@ After promotion, the script fetches all four forest images from `https://beyond-
 You can run only the public-file check with `npm run verify:deployment`. Source/version/deployment protection and domain assignment still need the actual provider account if verification fails. This command does not claim that an exact reference clone was made, and it does not replace the unresolved browser-comparison requirement in FOREST_ASSETS.md.
 
 Official references checked 2026-12-08: https://vercel.com/docs/cli/link , https://vercel.com/docs/cli/project , https://vercel.com/docs/cli/deploy , https://vercel.com/docs/cli/promote . The deployment helper itself was exercised with mocked network/project responses and an inaccessible-project guard; no authenticated cloud deployment is claimed from those tests.
+
+### Sign-in reports `fetch failed`
+
+If this happens immediately after the device URL, authentication has not completed and the helper has not uploaded or promoted code. The message alone does not identify whether the cause is DNS, TLS, a proxy, or the remote service. Run `npx --yes vercel@68.6.0 login`, open the newly printed device URL in your browser, approve sign-in, and leave the terminal open until it confirms success. Then rerun `npm run deploy`. Do not reuse an expired device URL. If the request fails again, try another network such as a phone hotspot to check whether the failure depends on the network. Do not disable TLS certificate verification. Official login flow: https://vercel.com/docs/cli/login .

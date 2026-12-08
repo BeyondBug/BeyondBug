@@ -54,6 +54,28 @@ test('publishing stops before linking or deployment if the existing project is i
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
 
+test('failed sign-in gives recovery instructions and never links or uploads code', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'beyondbug-login-test-'));
+  try {
+    const log = join(directory, 'commands');
+    const fake = join(directory, 'npx');
+    await writeFile(fake, '#!/usr/bin/env bash\nprintf "%s\\n" "$*" >> "$BEYONDBUG_TEST_LOG"\ncase "$3" in\n--version) exit 0;;\nwhoami) exit 1;;\nlogin) printf "Error: fetch failed\\n" >&2; exit 1;;\n*) exit 99;;\nesac\n');
+    await chmod(fake, 0o755);
+    const result = spawnSync('bash', ['scripts/deploy-vercel.sh'], {
+      cwd: root,
+      env: { ...process.env, VERCEL_ORG_ID: '', VERCEL_PROJECT_ID: '', PATH: `${directory}${delimiter}${process.env.PATH}`, BEYONDBUG_TEST_LOG: log },
+      encoding: 'utf8',
+    });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /No code was uploaded or promoted/);
+    assert.match(result.stderr, /NEW device URL/);
+    assert.match(result.stderr, /phone hotspot/);
+    const commands = await readFile(log, 'utf8');
+    assert.match(commands, / login/);
+    assert.doesNotMatch(commands, / project | link | deploy | promote /);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
 test('the verification CLI executes when invoked by a relative script path', context => {
   const environment = { ...process.env };
   delete environment.NODE_TEST_CONTEXT;

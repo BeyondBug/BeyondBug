@@ -27,7 +27,14 @@ done
 printf 'Publishing the current code to the existing %s/%s project.\n' "$beyondbug_scope" "$beyondbug_project"
 if ! "${beyondbug_cli[@]}" whoami >/dev/null 2>&1; then
   printf 'Sign in to Vercel in the browser when the official CLI asks.\n'
-  "${beyondbug_cli[@]}" login
+  if ! "${beyondbug_cli[@]}" login; then
+    printf '\nVercel sign-in did not complete. No code was uploaded or promoted.\n' >&2
+    printf 'Run: npx --yes vercel@68.6.0 login\n' >&2
+    printf 'Open the NEW device URL it prints, approve sign-in in your browser, and keep the terminal open until login succeeds.\n' >&2
+    printf 'If it reports fetch failed again, retry on another network (for example, a phone hotspot).\n' >&2
+    printf 'After successful login, run npm run deploy again.\n' >&2
+    exit 1
+  fi
 fi
 
 # Inspect first: stop if the named project is absent or inaccessible.
