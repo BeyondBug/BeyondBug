@@ -35,7 +35,7 @@ npm run start
 
 ## What's implemented
 
-- Original layered forest artwork shared across public pages, GSAP/ScrollTrigger depth, cursor movement, restrained title distortion, fog and fireflies. See FOREST_ASSETS.md for image-generation prompts and saved assets.
+- The user-supplied Fairy Forest reference layers, fonts, gold lights, scroll ratios and ground/cave transition, adapted to React/GSAP. See FOREST_ASSETS.md for active asset paths and ASSET_LICENSES.md for provenance and unresolved licensing. Earlier generated scenery is no longer active.
 - Canvas inhabitants with segmented anatomy, articulated legs, antennae, resting, boundary/cursor behavior, controls, reduced motion and lifecycle cleanup.
 - Homepage chapters; collective, four founder profiles, projects and details, achievement archive, events and details, Field Notes and article routes, ecosystem, privacy and Studio.
 - Sanity schemas, authenticated embedded Studio, Markdown import/export, rich text, multiple authors, evidence and participant references, candidate approval action and private draft previews.

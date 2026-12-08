@@ -31,7 +31,7 @@ Discovery creates deterministic candidate IDs scoped to source/release ID. Sanit
 
 ## Graphic layers
 
-The hero uses a sky/lighting layer, mountain silhouette, distant recursive forest, middle trees, fog, foreground trees, foreground ferns, fireflies, Canvas insects and foreground HTML. Original SVGs are independently translated; scroll offsets increase with depth using ScrollTrigger scrub without pinning or scroll hijacking. Cursor depth uses CSS variables. Article pages omit forest/insect layers.
+The homepage uses the user-supplied reference base/middle/front PNGs, unmodified. The HTML heading sits between the base and middle layers. GSAP/ScrollTrigger maps vertical scroll pixels to the source divisors (1.6, 2.5, 5.7, heading 2), with the source’s .75-second transform easing, native scrolling and reduced-motion cleanup. The source ground image overlaps the cave continuation. Secondary public routes use the same source forest as a static backdrop; articles omit crawling insects. No generated foliage, extra fog/rays, or additional glitter layer is active.
 
 Canvas anatomy is procedural: six species families, body ellipses/segments, knee/foot articulation, antennas, gait phases, wandering, speed variation, resting, cursor attraction/avoidance, boundaries and simple rectangular content obstacles. It is a stylized ecosystem, not a scientific biomechanics model. DPR is capped at 1.5; mobile counts are lower. IntersectionObserver and page visibility stop rendering; reduced-motion draws a static field. Resize observers and RAF loops are cleaned up.
 
@@ -46,12 +46,12 @@ Canvas anatomy is procedural: six species families, body ellipses/segments, knee
 
 ## Operational limitations
 
-Dependencies are not yet resolved or compiled in this restricted environment. Full CMS, mail, revalidation, browser and accessibility verification are launch gates. The local source branch is prepared for review; provider configuration and final integration tests remain external setup. See TEST_REPORT.md and DEPLOYMENT.md.
+Dependencies are installed and prior complete builds have passed; see TEST_REPORT.md for the current revision’s checks. Full CMS, mail, revalidation, browser and accessibility verification are launch gates. The local source branch is prepared for review; provider configuration and final integration tests remain external setup. See TEST_REPORT.md and DEPLOYMENT.md.
 
 
 ## Forest and content update
 
-The shared root layout now mounts ForestBackdrop on public routes. Generated woodland and transparent foreground assets replace the hero-only branch silhouettes; independent layers retain GSAP depth and cursor response. Article pages retain the scene in a quieter static treatment. An ambient Canvas ecosystem spans normal public routes, while /ecosystem has its own larger field and article/administrative routes omit crawling inhabitants.
+ForestBackdrop mounts the source forest on secondary public routes and the source cave continuation beneath the homepage. The homepage owns its own layered hero. Ambient Canvas insects stay on the scene’s floor behind foreground art; controls are portalled outside decorative aria-hidden elements. /ecosystem has its own larger specimen field; articles and administrative routes omit crawling inhabitants.
 
 Legs now have persistent world-space planted feet, swing phases and two-bone inverse-kinematic knees. Body appearance differs by species: beetle shell grooves, ant waist/mandibles, ladybug markings, spider leg hairs, firefly light and centipede segmentation. Text/control bounds are avoided and occlude decorative bugs. Existing reduced-motion, pause/disable, frame cleanup, visibility and adaptive-density controls remain.
 

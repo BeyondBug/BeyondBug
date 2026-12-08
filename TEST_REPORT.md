@@ -125,3 +125,17 @@ The user’s staged Vercel production deployment reached the build and exited wi
 `npm run lint` exited 0. The complete `npm run build` exited 0: compilation, TypeScript, all 19 static pages, optimization and build traces passed. The actual output confirms one worker for page-data collection and static generation. Bash reported 11m6.925s elapsed on this local run; this is not a Vercel timing measurement. `git diff --check` passed. No aggregate peak-memory measurement or successful cloud retry is claimed. The available `/usr/bin/time` measurement attempt failed because that executable is absent; the successful build used Bash’s timing builtin instead.
 
 No application behavior or dependency version changed in this configuration fix. Browser tests were not rerun for this build-configuration-only change. The Vercel cloud fix remains unverified until the user retries the staged deployment from the updated checkout.
+
+
+## Supplied reference forest integration — 2026-12-08
+
+Imported the user-supplied source’s three forest layers, ground transition, dungeon background and two Raleway fonts unchanged. All seven copies were compared byte-for-byte to the actual local originals; the provenance manifest records the source commit, original paths, sizes and SHA-256 values. The active hero no longer uses generated scenery or synthetic light/fog overlays. Scroll offsets and transition coefficients were read from the actual supplied CSS/JS and adapted to the existing GSAP package; old bundled plugin scripts are not imported.
+
+`npm run test:deployment`: 5 passed, 1 sandbox-related child-Node skip. It now verifies the five source images and two font files, their content types and byte hashes. `npm run test:core`: 10 passed. `npm test`: 13 passed across two test files. Shell/verification-script syntax and `git diff --check` passed.
+
+A direct Playwright attempt to open and screenshot the original local index.html failed at browser launch: the installed Playwright Chromium executable is absent. No screenshot or live-browser equivalence is claimed. Browser journeys were updated for three source layers, source background URLs, floor containment and source scroll-divisor behavior, but are not reported as passing. The Playwright build/start allowance was raised to 20 minutes because verified local builds exceed its old four-minute timeout.
+
+The supplied checkout has no license/permission file; this unresolved provenance issue is documented in ASSET_LICENSES.md. Raw image bytes are intentionally preserved at about 5.6 MiB; no performance score or Web Vitals measurement is claimed.
+
+
+Final reference-integration verification: `npm run lint` exited 0 and the complete `npm run build` exited 0. Webpack compilation, strict production TypeScript validation, all 19 static pages, final optimization and build traces passed. The generated homepage HTML was parsed: it contains exactly three reference layers, the accessible BeyondBug heading and divisors 1.6/2/2.5/2.5/5.7, with no generated-forest component. Compiled CSS includes all seven reference image/font URLs and the final cave-continuation rules. Every copied binary’s SHA-256 matches the committed source provenance manifest. These checks establish source/output integrity, not live-browser equivalence or a successful Vercel release.

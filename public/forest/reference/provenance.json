@@ -1,0 +1,44 @@
+{
+  "sourceRepository": "https://github.com/dangerb3/forest-parallax",
+  "sourceCommit": "0e715724247cce4eebc71bb3a0c13ef0e2881658",
+  "imported": "2026-12-08",
+  "suppliedBy": "User-provided local reference checkout",
+  "license": "No license file included in supplied checkout; original rights not asserted or relicensed.",
+  "files": {
+    "public/forest/reference/layer-base.png": {
+      "source": "img/layer-base.png",
+      "sha256": "00b18cb007aef1b55035101a46b78145772e13b3de88d57faba16fc8a9a39de1",
+      "bytes": 2906691
+    },
+    "public/forest/reference/layer-middle.png": {
+      "source": "img/layer-middle.png",
+      "sha256": "489e9a20619d66b6c66f2003cec5dde4d58893fa5280959511b78a474110ec5a",
+      "bytes": 878290
+    },
+    "public/forest/reference/layer-front.png": {
+      "source": "img/layer-front.png",
+      "sha256": "2cea939eeefad20b197923741a3283525f2c90f5f810ff1e06119901f9be56ed",
+      "bytes": 1136211
+    },
+    "public/forest/reference/ground.png": {
+      "source": "img/ground.png",
+      "sha256": "f9945299823a6baab282c510c509a1f6e927f1af7b843cc08d1c582b70677ef4",
+      "bytes": 530356
+    },
+    "public/forest/reference/dungeon.jpg": {
+      "source": "img/dungeon.jpg",
+      "sha256": "2a6f81869d4143d7f440fc345ce0055fbfe80b2d5f6c0efca1750dbccf104262",
+      "bytes": 365807
+    },
+    "public/fonts/reference/raleway-regular.woff2": {
+      "source": "fonts/raleway-regular.woff2",
+      "sha256": "c304b2aa685e3ce9385bb6eb0f2aecdedf911d2801f415ab6f57f7f28ad65952",
+      "bytes": 29640
+    },
+    "public/fonts/reference/raleway-black.woff2": {
+      "source": "fonts/raleway-black.woff2",
+      "sha256": "83143dd0efba8e8094062bb99635bdad172e87c5f1ad08a1150ad9f4a6f591b6",
+      "bytes": 28748
+    }
+  }
+}

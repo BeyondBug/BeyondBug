@@ -1,3 +1,19 @@
+# Current forest — supplied reference integration
+
+As of 2026-12-08 the active site uses the actual assets supplied by the user in `../reference-forest/forest-parallax`, from https://github.com/dangerb3/forest-parallax at commit `0e715724247cce4eebc71bb3a0c13ef0e2881658`. The earlier generated assets described below are retained as unused historical files, not the current visual source.
+
+Five image files and two Raleway font files were copied unchanged into `public/forest/reference` and `public/fonts/reference`. Every copied file was compared byte-for-byte against the local source. `public/forest/reference/provenance.json` records each original path, byte count and SHA-256. No tint, saturation, brightness filter, extra fog/ray layer, added tree silhouette or invented glitter layer is applied to the active hero scenery. Golden lights are already present in the actual artwork.
+
+The React/GSAP adaptation preserves the source’s scroll divisors: base 1.6, middle 2.5, front 5.7, heading 2. Its transform transition remains .75 seconds with cubic-bezier(.075,.5,0,1). The title sits between the base and middle layers. The source ground edge overlaps the following content, and the source dungeon image provides the continuation. Inner public routes reuse the source forest layers statically, with quiet article rendering. Ambient procedural insects remain on the forest floor behind foreground art; controls are outside the decorative layer.
+
+The supplied legacy GSAP/ScrollSmoother binaries were not imported. The application uses its existing GSAP/ScrollTrigger package with native page scrolling, cleanup and reduced-motion support. BeyondBug headings and content replace the sample’s demonstration text. The source’s invalid `calc(1vw+1vh)` spacing is normalized in the adaptation. Exact live-browser equivalence is not claimed without screenshots; source bytes and animation ratios are verifiable independently.
+
+The supplied repository contains no LICENSE/OFL/permission file. Asset provenance is recorded without asserting ownership, a new license, or third-party redistribution clearance. These user-supplied files are not described as original BeyondBug artwork. No protected source or proprietary plugin binary was fetched from a restricted site.
+
+The raw supplied images total about 5.6 MiB, intentionally preserving source bytes under the user’s exact-artwork request. No Lighthouse score or Web Vitals measurement is claimed for this version. Later optimization should preserve composition/color and be visually compared before substituting smaller derivatives.
+
+## Historical implementation notes
+
 # Shared forest artwork — version 2
 
 Created for BeyondBug on 2026-12-07 using the built-in image-generation tool. These are original generated assets, not downloads from either reference website. Original PNG outputs are retained in the generator's Library/default output location. Project delivery files are optimized WebP images; conversion preserves alpha.

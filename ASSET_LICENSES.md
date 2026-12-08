@@ -12,13 +12,13 @@
 | Canvas insect anatomy and gait logic | Original code, six stylized families | Inspired by the general concept of articulated creatures; no reference source copied |
 | Project visual diagrams and OG layout | Original CSS/code illustrations | Created for BeyondBug |
 
-No AWS logo is used. No forest stock photograph, insect GIF, reference-site artwork, LinkedIn portrait or GitHub avatar was downloaded or republished. The reference URLs are documented in RESEARCH.md for inspiration and verification status.
+No AWS logo, insect GIF, LinkedIn portrait or GitHub avatar is republished. The active reference forest images and fonts were supplied locally by the user and imported as documented below. Earlier original forest assets remain historical files.
 
 Member images, certificates, article images and event galleries added later require permission/licensing recorded in the relevant Sanity image fields. Public availability is not blanket reuse permission. Do not upload private credential identifiers, participant contact details or copyrighted evidence without authorization.
 
 ## Fonts
 
-Self-hosted through @fontsource packages: Space Grotesk, Inter and JetBrains Mono. Their upstream font licenses are SIL Open Font License 1.1. Preserve the packages' license/notice files with distributed assets. Font binaries could not be downloaded in this sandbox; they are dependencies to be resolved, not committed unlicensed downloads.
+Self-hosted through @fontsource packages: Space Grotesk, Inter and JetBrains Mono. Their upstream font licenses are SIL Open Font License 1.1. Preserve the packages' license/notice files with distributed assets. These package-managed fonts are installed dependencies. The later user-supplied reference Raleway files are recorded separately below.
 
 ## Software
 
@@ -35,6 +35,15 @@ Service pricing/usage eligibility is separate from a code license. See DEPLOYMEN
 
 ## Version 2 forest
 
-Four original generated WebP assets now provide the shared forest and transparent near canopy. They were created through the built-in image-generation tool, then optimized with Sharp. The foreground retains a true alpha channel. See [FOREST_ASSETS.md](FOREST_ASSETS.md) for saved paths, final prompts and reference inspection limits. No third-party source, forest asset, insect rendering code or protected LinkedIn material was cloned.
+Four original generated WebP assets now provide the shared forest and transparent near canopy. They were created through the built-in image-generation tool, then optimized with Sharp. The foreground retains a true alpha channel. See [FOREST_ASSETS.md](FOREST_ASSETS.md) for saved paths, final prompts and reference inspection limits. This describes the earlier version-2 artwork; the current user-supplied reference asset integration is recorded below. No reference insect rendering code or protected LinkedIn material was copied.
 
 - `public/forest/trunks-far.svg` and `trunks-near.svg`: original code-drawn silhouettes created for BeyondBug on 2026-12-08; no third-party reference code or artwork used. Georgia/Times New Roman are system font references, not redistributed font files.
+
+
+## User-supplied reference forest — current active scenery
+
+Source: https://github.com/dangerb3/forest-parallax , commit `0e715724247cce4eebc71bb3a0c13ef0e2881658`; supplied in the shared workspace by the user on 2026-12-08. The five files under `public/forest/reference` (`layer-base.png`, `layer-middle.png`, `layer-front.png`, `ground.png`, `dungeon.jpg`) and two files under `public/fonts/reference` (`raleway-regular.woff2`, `raleway-black.woff2`) are byte-identical copies of the supplied files. Individual SHA-256 values and original paths are in `public/forest/reference/provenance.json`.
+
+The supplied checkout has no LICENSE, COPYING, OFL or other permission statement. Copyright ownership and permission for third-party redistribution remain undocumented; no license has been invented or assigned to these assets. Raleway is identified by the supplied source CSS; no upstream license document was included with those particular font files. Preserve provenance and record any permission/license documentation when obtained. The reference art and fonts must not be described as generated or owned by BeyondBug.
+
+Animation behavior was adapted to React using the existing GSAP/ScrollTrigger dependency. The supplied repository’s bundled legacy GSAP, ScrollTrigger and ScrollSmoother files were not copied into the application. The existing dependency’s notices and terms continue to apply. No code from the procedural-bug reference is imported.

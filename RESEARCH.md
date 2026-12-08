@@ -96,3 +96,10 @@ New reviewed source records:
 Public-source snapshots display without CMS configuration. When Sanity is configured, only its published approved records are queried; the seed script adds the researched records as editable drafts, preserving editorial publication control. `reported` is separate from `verified` and always labelled on the public timeline. Pending/rejected candidates never enter that timeline.
 
 The two visual references were rechecked. The forest reference still could not be reached; actual headless Firefox navigation crashed (exit 139). Its linked repository was found at https://github.com/dangerb3/forest-parallax but a reuse license was not established. New background/transparent-foreground artwork was generated independently; prompts and delivery paths are in FOREST_ASSETS.md. The public https://www.emergentmind.com/bugs description was reviewed; no proprietary code was copied. Browser-level visual matching remains unverified.
+
+
+## Reference source supplied locally — 2026-12-08
+
+The user downloaded https://github.com/dangerb3/forest-parallax into `reference-forest/forest-parallax`. Inspected its actual index.html, CSS, JavaScript, five image layers/continuation files, and two font files. Git reports commit `0e715724247cce4eebc71bb3a0c13ef0e2881658`. Viewed the actual base and middle images: dark teal woodland, warm gold light points, transparent nearer-tree cutout. Scroll ratios are base/1.6, middle/2.5, front/5.7, heading/2 with a .75-second transform transition. The active implementation now adapts those source details, replacing the prior generated scene.
+
+This supersedes earlier statements that local reference source was unavailable. A working browser visit/recording is still unverified. No license/permission file was found in the supplied checkout; provenance is recorded without an ownership or redistribution-license claim. The original legacy plugin binaries are not reused.

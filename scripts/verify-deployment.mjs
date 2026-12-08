@@ -4,13 +4,15 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 
 export const forestAssets = [
-  'forest/canopy-v2.webp',
-  'forest/canopy-v2-mobile.webp',
-  'forest/foreground-v2.webp',
-  'forest/foreground-v2-mobile.webp',
-  'forest/trunks-far.svg',
-  'forest/trunks-near.svg',
+  'forest/reference/layer-base.png',
+  'forest/reference/layer-middle.png',
+  'forest/reference/layer-front.png',
+  'forest/reference/ground.png',
+  'forest/reference/dungeon.jpg',
+  'fonts/reference/raleway-regular.woff2',
+  'fonts/reference/raleway-black.woff2',
 ];
+export const assetMimeType = asset => asset.endsWith('.woff2') ? 'font/woff2' : asset.endsWith('.jpg') ? 'image/jpeg' : 'image/png';
 const publicDirectory = new URL('../public/', import.meta.url);
 
 export function vercelOrigin(input) {
@@ -34,9 +36,9 @@ export async function verifyForestAssets(base, fetcher = fetch) {
       cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(20000),
     });
     if (!response.ok) throw new Error(`${asset} returned HTTP ${response.status} at ${origin}. The new forest is not confirmed on this domain.`);
-    const mime = asset.endsWith('.svg') ? 'image/svg+xml' : 'image/webp';
+    const mime = assetMimeType(asset);
     if (!response.headers.get('content-type')?.startsWith(mime)) {
-      throw new Error(`${asset} returned a page instead of the expected image. Check the deployment's domain assignment.`);
+      throw new Error(`${asset} returned a page instead of the expected asset. Check the deployment's domain assignment.`);
     }
     const actual = createHash('sha256').update(new Uint8Array(await response.arrayBuffer())).digest('hex');
     if (actual !== expected) throw new Error(`${asset} is different from the local artwork. This domain is serving another version.`);

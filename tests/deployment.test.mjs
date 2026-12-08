@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, delimiter } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { forestAssets, vercelOrigin, verifyForestAssets } from '../scripts/verify-deployment.mjs';
+import { forestAssets, assetMimeType, vercelOrigin, verifyForestAssets } from '../scripts/verify-deployment.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
@@ -23,7 +23,7 @@ test('verification confirms all forest asset hashes without making real network 
     const path = new URL(url).pathname;
     requested.push(path);
     const bytes = await readFile(new URL(`../public${path}`, import.meta.url));
-    return new Response(bytes, { headers: { 'content-type': path.endsWith('.svg') ? 'image/svg+xml' : 'image/webp' } });
+    return new Response(bytes, { headers: { 'content-type': assetMimeType(path) } });
   });
   assert.deepEqual(matches, forestAssets);
   assert.equal(requested.length, forestAssets.length);
@@ -32,7 +32,7 @@ test('verification confirms all forest asset hashes without making real network 
 test('404, HTML fallback and wrong image versions never report deployment success', async () => {
   await assert.rejects(verifyForestAssets('https://beyond-bug.vercel.app', async () => new Response('Not found', { status: 404 })), /HTTP 404/);
   await assert.rejects(verifyForestAssets('https://beyond-bug.vercel.app', async () => new Response('<html>Return to ecosystem</html>', { headers: { 'content-type': 'text/html' } })), /page instead/);
-  await assert.rejects(verifyForestAssets('https://beyond-bug.vercel.app', async () => new Response('old image', { headers: { 'content-type': 'image/webp' } })), /another version/);
+  await assert.rejects(verifyForestAssets('https://beyond-bug.vercel.app', async () => new Response('old image', { headers: { 'content-type': 'image/png' } })), /another version/);
 });
 
 test('publishing stops before linking or deployment if the existing project is inaccessible', async () => {
