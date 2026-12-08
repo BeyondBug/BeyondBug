@@ -28,7 +28,7 @@
     "react-dom": "^19.2.3",
     "next-sanity": "^13.5.1",
     "sanity": "^5.29.0",
-    "@portabletext/react": "^7.0.1",
+    "@portabletext/react": "^8.0.2",
     "gsap": "^3.14.2",
     "zod": "^4.1.13",
     "resend": "^6.5.2",
