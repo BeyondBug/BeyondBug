@@ -36,7 +36,7 @@ window.BeyondBugShowcase = {
   },
   achievements: [
     {
-      id: 'lun4r-qualifiers-2026', category: 'ctf', title: 'A place in the finals',
+      id: 'lun4r-qualifiers-2026', category: 'ctf', resultStatus: 'qualified', resultVerified: true, points: 2799, totalTeams: 325, title: 'A place in the finals',
       eventName: 'LUN4R CTF 2026 · Qualifiers', organizer: 'ROOT RIET',
       date: '', location: '', description: 'BeyondBug earned 2,799 points and qualified among the top 30 teams. The public team announcement names all four founders.',
       ranking: '26th', prize: null, recognition: 'Qualified for the finals',
@@ -47,7 +47,7 @@ window.BeyondBugShowcase = {
       sources: [{label: 'CTFtime scoreboard', url: 'https://ctftime.org/event/3435'}, {label: 'Team announcement on Harish’s public profile', url: 'https://in.linkedin.com/in/harish-kumar-vs'}]
     },
     {
-      id: 'lun4r-finals-2026', category: 'ctf', title: 'LUN4R · the final round',
+      id: 'lun4r-finals-2026', category: 'ctf', resultStatus: 'finalist', resultVerified: true, points: 1150, totalTeams: 14, mode: 'On-site', competitionUrl: 'https://ctf.rootriet.in/', title: 'LUN4R · the final round',
       eventName: 'LUN4R CTF Final', organizer: 'ROOT RIET', date: '3–4 October 2026',
       location: 'On-site · Thiruvananthapuram, India',
       description: 'BeyondBug finished the final round with 1,150 points. The CTFtime event record lists 14 teams in the final scoreboard.',
@@ -56,7 +56,7 @@ window.BeyondBugShowcase = {
       verification: 'Scoreboard verified', sources: [{label: 'CTFtime event and scoreboard', url: 'https://ctftime.org/event/3465'}]
     },
     {
-      id: 'secleaf-q4-2026', category: 'ctf', title: 'SecLeaf · a team-reported win',
+      id: 'secleaf-q4-2026', category: 'ctf', resultStatus: 'reported', resultVerified: false, points: 7507, title: 'SecLeaf · a team-reported win',
       eventName: 'SecLeaf Q4 CTF', organizer: 'SecLeaf', date: '', location: '',
       description: 'BeyondBug’s public announcement reports first place with 7,507 points and names the four founders. An independent result board has not been verified.',
       ranking: '1st · team-reported', prize: null, recognition: 'Team-reported first place',

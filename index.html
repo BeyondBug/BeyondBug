@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BeyondBug — Beyond the Bugs. Beyond the Limits.</title>
+<title>GoBeyondBug</title>
+<meta property="og:title" content="GoBeyondBug">
+<meta name="twitter:title" content="GoBeyondBug">
 <link href="fonts/fonts.css" rel="stylesheet">
 <link href="bb/team.css" rel="stylesheet">
 <link href="bb/phase2.css" rel="stylesheet">
+<link href="bb/phase3.css" rel="stylesheet">
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
    BEYONDBUG — the descent. BeyondBug's first page, then a three-layer descent
@@ -256,6 +259,7 @@ img{ position:absolute; pointer-events:none; }
 <body>
 
 <!-- ═══════════ THE FIRST PAGE — BEYONDBUG ═══════════ -->
+<div class="hero-journey">
 <div class="hero">
   <div class="hero-forest forest-base" aria-hidden="true"><div class="hero-bg l-base"></div></div>
   <div class="hero-forest forest-mid" aria-hidden="true"><div class="hero-bg l-mid"></div></div>
@@ -293,8 +297,10 @@ img{ position:absolute; pointer-events:none; }
   <div class="hero-cue">take a walk with us &darr;</div>
 </div>
 
+</div>
+
 <!-- ═══════════ LAYER ONE — THE SWARM ═══════════ -->
-<div id="swarm" class="stage canopy" data-windows="[[0.40,0.56],[0.50,0.66],[0.60,0.76],[0.70,0.86]]">
+<div id="swarm" class="stage canopy" data-windows="[[0.40,0.56],[0.40,0.56],[0.40,0.56],[0.40,0.56]]">
   <div class="stagestick">
     <div class="band">
       <div class="plane p-far" data-depth="-60" data-scale="1.18">
@@ -345,10 +351,11 @@ img{ position:absolute; pointer-events:none; }
     <div class="dintro"><p>meet the four</p></div>
     <div class="spread">
       <div class="dhead">Four tabs open. One team.</div>
+      <div class="team-layout"><div class="team-grid">
       <div class="tab team-card" data-tab="harish">
         <div class="member-flip">
           <div class="member-front">
-            <div class="portrait"><img src="bb/jumping-spider-portrait.webp" alt="Jumping spider illustration" style="object-position:50% 42%; filter:brightness(1.4) contrast(1.05) saturate(1.06)"></div><div class="body"><div class="t">Harish Kumar VS</div><div class="lat">Cybersecurity &middot; networking &middot; CTFs</div><div class="d">A curious builder exploring security, networking and hands-on CTF challenges.</div></div><div class="num">01</div>
+            <div class="portrait"><img src="bb/members/harish-kumar.webp" alt="Harish Kumar VS" width="448" height="448" loading="lazy" decoding="async"></div><div class="body"><div class="t">Harish Kumar VS</div><div class="lat">Cybersecurity &middot; networking &middot; CTFs</div><p class="member-aws"><span>AWS Student Builder Group</span><strong>Core Team Member</strong></p><div class="d">A curious builder exploring security, networking and hands-on CTF challenges.</div></div><div class="num">01</div>
             <button class="member-open" type="button" aria-expanded="false" aria-controls="connect-harish" aria-label="Connect with Harish Kumar VS" hidden></button>
           </div>
           <div class="member-back" id="connect-harish" aria-hidden="true" inert>
@@ -361,7 +368,7 @@ img{ position:absolute; pointer-events:none; }
       <div class="tab team-card" data-tab="jashwanth">
         <div class="member-flip">
           <div class="member-front">
-            <div class="portrait"><img src="Canopy/scene/macaw-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.18) contrast(1.05) saturate(1.05)"></div><div class="body"><div class="t">Jashwanth Mahalingam</div><div class="lat">Cloud security &middot; DevSecOps &middot; ML</div><div class="d">Works the seam of cloud security, DevSecOps and machine learning. Builds TerraSecure and CRISPR.</div></div><div class="num">02</div>
+            <div class="portrait"><img src="bb/members/jashwanth-mahalingam.webp" alt="Jashwanth Mahalingam" width="448" height="448" loading="lazy" decoding="async"></div><div class="body"><div class="t">Jashwanth Mahalingam</div><div class="lat">Cloud security &middot; DevSecOps &middot; ML</div><p class="member-aws"><span>AWS Student Builder Group</span><strong>Group Leader</strong></p><div class="d">Works the seam of cloud security, DevSecOps and machine learning. Builds TerraSecure and CRISPR.</div></div><div class="num">02</div>
             <button class="member-open" type="button" aria-expanded="false" aria-controls="connect-jashwanth" aria-label="Connect with Jashwanth Mahalingam" hidden></button>
           </div>
           <div class="member-back" id="connect-jashwanth" aria-hidden="true" inert>
@@ -374,7 +381,7 @@ img{ position:absolute; pointer-events:none; }
       <div class="tab team-card" data-tab="karan">
         <div class="member-flip">
           <div class="member-front">
-            <div class="portrait"><img src="Canopy/door/HarpyEagle.webp" alt="" style="object-position:50% 22%; filter:brightness(1.3) contrast(1.05) saturate(1.05)"></div><div class="body"><div class="t">Karan RJ</div><div class="lat">Security &middot; CTFs &middot; development</div><div class="d">Explores systems by building and breaking them &mdash; security through code, CTFs and practical experimentation.</div></div><div class="num">03</div>
+            <div class="portrait"><img src="bb/members/karan-rj.webp" alt="Karan RJ" width="448" height="448" loading="lazy" decoding="async"></div><div class="body"><div class="t">Karan RJ</div><div class="lat">Security &middot; CTFs &middot; development</div><p class="member-aws"><span>AWS Student Builder Group</span><strong>Core Team Member</strong></p><div class="d">Explores systems by building and breaking them &mdash; security through code, CTFs and practical experimentation.</div></div><div class="num">03</div>
             <button class="member-open" type="button" aria-expanded="false" aria-controls="connect-karan" aria-label="Connect with Karan RJ" hidden></button>
           </div>
           <div class="member-back" id="connect-karan" aria-hidden="true" inert>
@@ -387,7 +394,7 @@ img{ position:absolute; pointer-events:none; }
       <div class="tab team-card" data-tab="kadhir">
         <div class="member-flip">
           <div class="member-front">
-            <div class="portrait"><img src="bb/stag-beetle-portrait.webp" alt="Stag beetle illustration" style="object-position:50% 42%; filter:brightness(1.34) contrast(1.06) saturate(1.05)"></div><div class="body"><div class="t">Kadhiravan E G</div><div class="lat">Linux &middot; container security &middot; cloud</div><div class="d">Learning in public through Linux, container security and open-source projects.</div></div><div class="num">04</div>
+            <div class="portrait"><img src="bb/members/kadhiravan.webp" alt="Kadhiravan E G" width="448" height="448" loading="lazy" decoding="async"></div><div class="body"><div class="t">Kadhiravan E G</div><div class="lat">Linux &middot; container security &middot; cloud</div><p class="member-aws"><span>AWS Student Builder Group</span><strong>Core Team Member</strong></p><div class="d">Learning in public through Linux, container security and open-source projects.</div></div><div class="num">04</div>
             <button class="member-open" type="button" aria-expanded="false" aria-controls="connect-kadhir" aria-label="Connect with Kadhiravan E G" hidden></button>
           </div>
           <div class="member-back" id="connect-kadhir" aria-hidden="true" inert>
@@ -397,6 +404,7 @@ img{ position:absolute; pointer-events:none; }
           </div>
         </div>
       </div>
+      </div><p class="team-swipe-hint">Swipe to meet the four &rarr; &middot; tap a profile to connect</p></div>
     </div>
     <img class="brush brush-l" src="Canopy/door/69.webp" alt="">
     <img class="brush brush-r" src="Canopy/door/72.webp" alt="">
@@ -523,7 +531,31 @@ img{ position:absolute; pointer-events:none; }
     </div>
   </div>
 </div>
-<div class="outro">[ <a href="mailto:gobeyondbug@gmail.com">gobeyondbug@gmail.com</a> &middot; <a href="https://github.com/BeyondBug">github.com/BeyondBug</a> ]</div>
+<footer id="forest-contact" aria-labelledby="contact-heading">
+  <div class="contact-intro">
+    <div class="contact-story">
+      <p class="contact-kicker">The clearing &middot; BeyondBug</p>
+      <h2 id="contact-heading">Let&rsquo;s Build <em>Beyond.</em></h2>
+      <p>Four builders in Coimbatore, following a question until it turns into something worth sharing.</p>
+      <p>We build software and open-source tools, chase CTF flags and hackathon ideas, and bring people together through technical events and workshops.</p>
+      <p>Through the AWS Student Builder Group at Sri Shakthi Institute of Engineering and Technology, we share what we learn and create opportunities for fellow students.</p>
+      <p>Have a freelance project, a creative website, a security challenge or a student initiative in mind? We&rsquo;re open to building it with you.</p>
+      <a class="contact-email" href="mailto:gobeyondbug@gmail.com">gobeyondbug@gmail.com <span aria-hidden="true">&#8599;</span></a>
+    </div>
+    <div class="contact-communities">
+      <section aria-labelledby="contact-beyondbug"><h3 id="contact-beyondbug">BeyondBug</h3>
+        <a href="https://github.com/BeyondBug/" target="_blank" rel="noopener noreferrer" aria-label="BeyondBug — GitHub (opens in a new tab)"><img src="bb/platforms/github.svg" alt="" width="24" height="24">BeyondBug &mdash; GitHub<span aria-hidden="true">&#8599;</span></a>
+        <a href="https://www.linkedin.com/company/beyoundbug/" target="_blank" rel="noopener noreferrer" aria-label="BeyondBug — LinkedIn (opens in a new tab)"><img src="bb/platforms/linkedin.svg" alt="" width="24" height="24">BeyondBug &mdash; LinkedIn<span aria-hidden="true">&#8599;</span></a>
+      </section>
+      <section aria-labelledby="contact-sbg"><h3 id="contact-sbg">AWS Student Builder Group</h3>
+        <a href="https://www.meetup.com/aws-sbg-at-sri-shakthi-inst-of-engineering-and-technology" target="_blank" rel="noopener noreferrer" aria-label="AWS SBG — Meetup (opens in a new tab)"><img src="bb/platforms/meetup.svg" alt="" width="24" height="24">AWS SBG &mdash; Meetup<span aria-hidden="true">&#8599;</span></a>
+        <a href="https://www.linkedin.com/company/awsatsiet/" target="_blank" rel="noopener noreferrer" aria-label="AWS SBG — LinkedIn (opens in a new tab)"><img src="bb/platforms/linkedin.svg" alt="" width="24" height="24">AWS SBG &mdash; LinkedIn<span aria-hidden="true">&#8599;</span></a>
+      </section>
+    </div>
+  </div>
+  <div class="snake-runway" aria-hidden="true"><div class="footer-snake"><img src="bb/forest-snake.svg" alt="" width="220" height="96"></div><span class="forest-trail"></span></div>
+  <div class="contact-colophon"><span>Four minds. Still exploring.</span><span>Designed, developed and debugged by BeyondBug.</span></div>
+</footer>
 
 <script>
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), seg=(p,a,b)=>clamp((p-a)/(b-a),0,1), ease=t=>t*t*(3-2*t);
@@ -557,13 +589,20 @@ function initLayer(stage){
 const ticks=[...document.querySelectorAll('.stage')].map(initLayer);
 /* multi-layer forest parallax: each hero layer drifts at its own scroll ratio (base slowest-leaving, foreground fastest), matching the reference forest-parallax */
 const lBase=document.querySelector('.l-base'), lMid=document.querySelector('.l-mid'), lFront=document.querySelector('.l-front');
-const heroElement=document.querySelector('.hero'), arrival=document.querySelector('#swarm');
-let lastArrival='', lastHeroHeight=0;
-function heroPar(){ const height=heroElement.offsetHeight, y=clamp(scrollY,0,height);
+const heroElement=document.querySelector('.hero'), heroJourney=document.querySelector('.hero-journey'), arrival=document.querySelector('#swarm');
+const swarmIntro=arrival.querySelector('.band > .title');
+let lastArrival='', lastHeroHeight=0, lastIntro='';
+function heroPar(){ const height=heroElement.offsetHeight;
+  const start=heroJourney.offsetTop, journeyHeight=heroJourney.offsetHeight;
+  const end=start+journeyHeight, hold=Math.max(0,journeyHeight-height);
+  const y=clamp(scrollY-start,0,height), heroTop=start-scrollY+clamp(scrollY-start,0,hold);
+  const seamStart=arrival.offsetTop;
+  const intro=ease(seg(scrollY,end-height*.08,end+height*.28)).toFixed(3);
+  if(intro!==lastIntro){ arrival.style.setProperty('--swarm-intro',intro); swarmIntro.inert=Number(intro)<.98; swarmIntro.setAttribute('aria-hidden',String(Number(intro)<.01)); lastIntro=intro; }
   if(height!==lastHeroHeight){ arrival.style.setProperty('--arrival-scene-height',(height*1.3)+'px'); arrival.style.setProperty('--arrival-scene-top',(-height*.16)+'px'); lastHeroHeight=height; }
-  const blend=(1-ease(seg(scrollY,height-innerHeight*.32,height+innerHeight*.48))).toFixed(3);
+  const blend=(1-ease(seg(scrollY,seamStart,end+height*.48))).toFixed(3);
   if(blend!==lastArrival){ arrival.style.setProperty('--forest-arrival',blend); lastArrival=blend; }
-  if(Number(blend)>0) arrival.style.setProperty('--arrival-shift',(y/1.6-Math.max(scrollY,height-innerHeight*.32))+'px');
+  if(Number(blend)>0) arrival.style.setProperty('--arrival-shift',(heroTop+y/1.6-Math.max(0,seamStart-scrollY))+'px');
   if(lBase) lBase.style.transform='translateY('+(y/1.6)+'px)';
   if(lMid) lMid.style.transform='translateY('+(y/2.5)+'px)';
   if(lFront) lFront.style.transform='translateY('+(y/5.7)+'px)'; }
@@ -574,4 +613,5 @@ addEventListener('scroll',()=>{ if(!forestFrame){ forestFrame=true; requestAnima
 <script src="bb/showcase-data.js"></script>
 <script src="bb/showcase.js"></script>
 <script src="bb/team.js"></script>
+<script src="bb/footer.js"></script>
 </body></html>
