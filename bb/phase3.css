@@ -59,17 +59,97 @@
 #forest-contact .contact-communities a > span{color:var(--gold);transition:transform 180ms ease;}
 #forest-contact .contact-communities a:hover > span{transform:translate(2px,-2px);}
 #forest-contact a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2px;}
-#forest-contact .snake-runway{position:relative;max-width:1200px;height:130px;margin:34px auto 4px;pointer-events:none;}
-#forest-contact .footer-snake{position:absolute;right:3%;bottom:8px;width:clamp(140px,20vw,220px);}
-#forest-contact .footer-snake img{position:static;display:block;width:100%;height:auto;}
-#forest-contact .forest-trail{position:absolute;bottom:25px;left:0;right:0;border-bottom:1px solid rgba(188,208,191,.14);z-index:-1;}
 #forest-contact .contact-colophon{display:flex;justify-content:space-between;gap:16px;max-width:1200px;margin:auto;font-family:'JetBrains Mono',monospace;font-size:.58rem;line-height:1.7;color:#91a399;}
 @media (max-width:740px){
   #forest-contact .contact-intro{grid-template-columns:minmax(0,1fr);gap:30px;}
   #forest-contact .contact-communities{gap:28px;}
   #forest-contact .contact-colophon{flex-direction:column;gap:8px;}
-  #forest-contact .snake-runway{height:100px;}
 }
 @media (prefers-reduced-motion:reduce){
   #foundations .ctf-arrow svg,#forest-contact .contact-communities a > span{transition:none;}
 }
+
+/* December content update: the same type, palette, card borders and spacing. */
+.hero .hero-context{position:absolute;bottom:12%;left:6vw;right:6vw;z-index:6;text-align:center;}
+.hero .hero-context .k{font-size:.6rem;letter-spacing:.12em;line-height:1.6;}
+.hero .hero-context-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin-top:10px;}
+.hero .hero-context-links a{font-family:'Outfit',sans-serif;font-size:.9rem;color:var(--gold);padding:6px 0;text-underline-offset:4px;}
+.hero .hero-context-links a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+.contribution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;grid-auto-rows:1fr;}
+#swarm .contribution-grid .tab{width:100%;min-width:0;height:100%;padding:18px 8px;gap:14px;opacity:1;transform:none;border-bottom:1px solid rgba(242,209,117,.14);}
+#swarm .collective-additions{width:100%;max-width:1320px;flex-shrink:0;}
+#swarm .contribution-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+#swarm .contribution-grid .d{font-size:1.04rem;}
+#swarm .work-cycle{font-family:'JetBrains Mono',monospace;font-size:.65rem;line-height:1.8;color:#bcd0bf;margin:18px 0;text-align:center;}
+#swarm .team-grid{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:minmax(0,1fr);overflow:visible;scroll-snap-type:none;}
+#swarm .member-back{overflow-y:auto;}
+#swarm .member-highlights{width:100%;text-align:left;}
+#swarm .member-highlights .t{font-size:.66rem;min-block-size:0;padding:0;}
+#swarm .member-highlights ul{padding-left:18px;margin-top:8px;font-family:'Outfit',sans-serif;font-size:.82rem;line-height:1.6;color:#bcd0bf;}
+#swarm .member-highlights a{display:inline-block;min-height:44px;padding:10px 0;color:var(--gold);text-underline-offset:3px;}
+#swarm .member-highlights a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+@container swarm-members (min-width:520px){#swarm .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@container swarm-members (min-width:1008px){#swarm .team-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+#foundations .foundations-content{width:100%;max-width:1320px;flex-shrink:0;}
+#foundations .events-section,#foundations .team-timeline{margin-bottom:38px;}
+#foundations .section-heading{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(1.5rem,3.4vw,2.5rem);color:var(--gold);margin:0 0 18px;text-wrap:balance;}
+#foundations .event-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;}
+#foundations .event-card{width:100%;min-width:0;padding:18px 8px;opacity:1;transform:none;border-bottom:1px solid rgba(242,209,117,.14);}
+#foundations .event-card > .body{width:100%;min-width:0;}
+#foundations .event-card[data-featured] .t{font-size:1.04rem;letter-spacing:.12em;}
+#foundations .event-status,#foundations .event-countdown{font-family:'JetBrains Mono',monospace;font-size:.7rem;line-height:1.8;margin-top:10px;color:#bcd0bf;}
+#foundations .event-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;padding-left:18px;margin-top:14px;font-family:'Outfit',sans-serif;font-size:.92rem;line-height:1.6;}
+#foundations .event-perks{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--gold);margin-top:18px;}
+#foundations .event-card .detail-facts{margin-top:18px;}
+#foundations .event-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;}
+#foundations .event-actions:empty{display:none;}
+#foundations .event-recap[hidden],#foundations .event-countdown[hidden]{display:none;}
+#foundations .event-recap{margin-top:18px;}
+#foundations .event-card .detail-gallery{max-width:700px;}
+#foundations .achievement-exhibit{position:relative;width:100%;margin:38px 0;}
+#foundations .achievement-exhibit .dhead{margin-inline:auto;}
+#foundations .team-timeline ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;padding:0;}
+#foundations .team-timeline li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;height:100%;min-width:0;opacity:1;transform:none;padding:18px 8px;border-bottom:1px solid rgba(242,209,117,.14);}
+#foundations .team-timeline a{display:inline-block;min-height:44px;padding:10px 0;font-family:'Outfit',sans-serif;font-size:.9rem;color:var(--gold);}
+#foundations .team-timeline a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+#events:focus-visible,#achievements:focus-visible{outline:2px solid var(--gold);outline-offset:4px;}
+@media (max-width:1199px){
+  #foundations .achievement-exhibit .achievement-detail{position:relative;top:auto;bottom:auto;left:auto;right:auto;translate:none;width:100%;max-height:75svh;margin-top:18px;}
+}
+@media (max-width:860px){
+  .header .nav{display:flex;position:absolute;top:82px;left:6vw;right:6vw;justify-content:space-between;gap:8px;}
+  .header .nav a{font-size:.72rem;padding:8px 0;}
+  .hero .hero-coord{top:130px;}
+  #swarm .contribution-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:540px){
+  #swarm .contribution-grid,#foundations .team-timeline ol,#foundations .event-topics{grid-template-columns:minmax(0,1fr);}
+  .header .nav a{font-size:.65rem;}
+  .header .join{padding:10px;font-size:.76rem;}
+  .header .brand{gap:8px;}
+  .header .bname{font-size:.9rem;}
+  .hero .hero-context-links{gap:4px 14px;}
+}
+
+/* Keep additions behind the same forest reveal as the existing cards. */
+:is(#swarm,#foundations) [data-chapter-content][aria-hidden="true"]{visibility:hidden;}
+#swarm .swarm-story .copy{overflow-wrap:break-word;}
+@media (max-height:600px){#swarm .band > .title{top:46%;}#swarm .band > .title .sub{font-size:1.1rem;}#swarm .swarm-story .copy{font-size:.86rem;line-height:1.35;}}
+@media (min-width:861px) and (max-width:1199px){.header .nav{gap:14px;}}
+
+/* Events are ordinary document flow after the final forest introduction.
+   A viewport-sized inner scroller used to reveal its bottom rows before Events. */
+#foundations{height:auto;background:#06100b;}
+#foundations .foundation-journey{position:relative;height:220vh;height:220svh;}
+#foundations .foundation-journey > .stagestick{height:100vh;height:100svh;}
+#foundations .foundation-records{position:relative;isolation:isolate;margin-inline:auto;padding:48px 6vw;}
+#foundations .foundation-records::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#06100b,rgba(6,16,11,.82) 20%,rgba(6,16,11,.94)),url('../Floor/floor-foliage.webp') center top/100% auto repeat-y;}
+#foundations .foundation-records .section-heading{font-family:'Libre Caslon Display',serif;font-style:italic;color:var(--gold);font-size:clamp(2rem,5vw,4rem);line-height:1.1;}
+#foundations .foundation-records .dhead{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.5rem,3.4vw,2.5rem);color:var(--gold);text-align:center;margin:0 auto 3vh;max-width:700px;}
+#swarm .member-results{margin-top:16px;border-top:1px solid rgba(188,208,191,.22);padding-top:12px;}
+#swarm .member-results ul{list-style:none;display:grid;gap:12px;}
+#swarm .member-results li{display:grid;gap:4px;}
+#swarm .result-label{font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);}
+#swarm .result-title{font-family:'Outfit',sans-serif;font-size:.83rem;line-height:1.5;color:var(--cream);}
+#swarm .result-note{display:block;font-family:'Outfit',sans-serif;font-size:.7rem;line-height:1.5;color:#bcd0bf;}
+#forest-contact .contact-colophon{margin-top:40px;}

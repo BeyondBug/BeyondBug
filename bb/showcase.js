@@ -5,10 +5,11 @@
   const create = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
-    if (text) node.textContent = text;
+    if (text && (typeof text !== 'string' || data.isFilled(text))) node.textContent = text;
     return node;
   };
   const safeUrl = value => {
+    if (!data.isFilled(value)) return '';
     try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password ? url.href : ''; }
     catch { return ''; }
   };
@@ -20,6 +21,168 @@
     a.setAttribute('aria-label', label + ' (opens in a new tab)');
     return a;
   };
+  const filled = data.isFilled;
+  const portrait = source => {
+    const frame = create('div', 'portrait');
+    if (filled(source) && /^(Canopy|Understory|Floor|bb)\/[a-zA-Z0-9_./-]+\.(webp|png|avif)$/.test(source) && !source.includes('..')) {
+      const image = create('img'); image.src = source; image.alt = ''; image.width = 122; image.height = 122;
+      image.setAttribute('loading', 'lazy'); image.setAttribute('decoding', 'async'); frame.append(image);
+    }
+    return frame;
+  };
+  const projectGrid = document.querySelector('[data-projects]');
+  Object.entries(data.projects).filter(([, project]) => [project.name, project.problem, project.summary].every(filled)).forEach(([id, project], index) => {
+    const card = create('div', 'tab project-card'); card.dataset.tab = id;
+    const flip = create('div', 'member-flip'), front = create('div', 'member-front'), back = create('div', 'member-back project-back');
+    back.id = 'project-' + id; back.inert = true; back.setAttribute('aria-hidden', 'true');
+    const body = create('div', 'body'); body.append(create('div', 't', project.name));
+    const tags = (project.technologies || []).filter(filled); if (tags.length) body.append(create('div', 'lat', tags.join(' · ')));
+    body.append(create('div', 'd', project.problem), create('div', 'd', project.summary));
+    const open = create('button', 'member-open'); open.type = 'button'; open.hidden = true;
+    open.setAttribute('aria-controls', back.id); open.setAttribute('aria-expanded', 'false'); open.setAttribute('aria-label', 'Explore ' + project.name);
+    front.append(portrait(project.image), body, create('div', 'num', String(index + 1).padStart(2, '0')), open);
+    flip.append(front, back); card.append(flip); projectGrid?.append(card);
+  });
+
+  const contributions = document.querySelector('[data-contributions]');
+  (data.contributions || []).filter(item => filled(item.title) && filled(item.description)).forEach(item => {
+    const card = create('div', 'tab'); const body = create('div', 'body');
+    body.append(create('h3', 't', item.title), create('p', 'd', item.description)); card.append(body); contributions?.append(card);
+  });
+  Object.entries(data.members || {}).forEach(([id, member]) => {
+    const back = document.querySelector(`#swarm [data-tab="${id}"] .member-back`); if (!back) return;
+    const results = (member.achievements || []).map(id => data.memberResults?.[id]).filter(item => item && filled(item.title) && safeUrl(item.proofUrl)).slice(0, 3);
+    const frontBody = document.querySelector(`#swarm [data-tab="${id}"] .member-front .body`);
+    if (results.length && frontBody) {
+      const section=create('section','member-results');section.setAttribute('aria-label','Selected achievements');
+      const list=create('ul');results.forEach(item=>{const li=create('li');li.append(create('span','result-label',item.label),create('span','result-title',item.title));if(item.verification==='team-reported')li.append(create('span','result-note','Team-reported'));list.append(li);});section.append(list);frontBody.append(section);
+    }
+    const highlights = results.length ? [] : (member.highlights || []).filter(item => filled(item.label)).slice(0, 3);
+    if (highlights.length) {
+      const section = create('section', 'member-highlights'); section.append(create('h3', 't', 'Highlights'));
+      const list = create('ul'); highlights.forEach(item => {const li = create('li'); const link = item.url && external(item.label, item.url); li.append(link || document.createTextNode(item.label)); list.append(li);});
+      section.append(list); back.append(section);
+    }
+    if (results.length) {
+      const section=create('section','member-highlights');section.append(create('h3','t','Selected achievements'));
+      const list=create('ul');results.forEach(item=>{const li=create('li');li.append(external(item.title,item.proofUrl),create('span','result-note',`${item.label} · ${item.date} · ${item.verification==='team-reported'?'Public LinkedIn report':'Scoreboard and named team report'}`));list.append(li);});section.append(list);back.append(section);
+    }
+  });
+
+  const eventCards = [];
+  const galleryFor = images => {
+    const gallery = create('div', 'detail-gallery');
+    (images || []).filter(image => image.authorized && filled(image.alt) && /^bb\/photos\/[\w-]+\.(webp|avif|png|jpe?g)$/.test(image.src) && Number.isFinite(image.width) && Number.isFinite(image.height) && image.width > 0 && image.height > 0).forEach(image => {
+      const figure = create('figure'); const img = create('img'); img.src = image.src; img.alt = image.alt; img.width = image.width; img.height = image.height;
+      img.setAttribute('loading', 'lazy'); img.setAttribute('decoding', 'async'); figure.append(img);
+      if (filled(image.caption)) figure.append(create('figcaption', '', image.caption)); gallery.append(figure);
+    });
+    return gallery;
+  };
+  const eventGrid = document.querySelector('[data-events]');
+  (data.events || []).filter(event => filled(event.id) && filled(event.title) && filled(event.dateLabel)).forEach(event => {
+    const card = create('article', 'tab event-card'); card.id = 'event-' + event.id;
+    const body = create('div', 'body'); body.append(create('h3', 't', event.title), create('p', 'lat', event.dateLabel));
+    const status = create('p', 'event-status'); status.setAttribute('aria-live', 'polite');
+    const countdown = create('p', 'event-countdown'); countdown.hidden = true; countdown.setAttribute('aria-live', 'off');
+    body.append(status, countdown);
+    if (filled(event.tagline || event.summary)) body.append(create('p', 'd', event.tagline || event.summary));
+    if (event.id === 'swarm-2027') {
+      body.append(create('p', 'd', `${event.mode} · ${event.venue}`), create('p', 'd', `Hosted by ${event.host}, in association with the ${event.association}.`));
+      body.append(create('p', 'd', `${event.teamSize} · ${event.eligibility}`));
+      const domains = create('ul', 'event-topics'); (event.domains || []).filter(filled).forEach(topic => domains.append(create('li', '', topic))); body.append(domains);
+      if (filled(event.perks)) body.append(create('p', 'event-perks', event.perks));
+      const partners = create('dl', 'detail-facts');
+      for (const [label, value] of [['Sponsors',event.sponsors?.filter(filled).join(' · ')],['Technical partners',event.technicalPartners?.filter(filled).join(' · ')],['T-shirt partner',event.tshirtPartner]]) {
+        if (filled(value)) partners.append(create('dt', '', label),create('dd', '', value));
+      }
+      body.append(partners); if (filled(event.portalSummary)) body.append(create('p', 'd', event.portalSummary));
+    } else {
+      if (filled(event.organizer)) body.append(create('p', 'd', 'By ' + event.organizer + '.'));
+      const topics = create('ul', 'event-topics'); (event.topics || []).filter(filled).forEach(topic => topics.append(create('li', '', topic))); body.append(topics);
+      if (Number.isInteger(event.participantCount) && event.participantCount >= 0) body.append(create('p', 'd', `${event.participantCount} participants`));
+    }
+    const photos = galleryFor(event.images); if (photos.children.length) body.append(photos);
+    const actions = create('div', 'event-actions'); body.append(actions);
+    const recap = create('div', 'event-recap'); recap.hidden = true; body.append(recap);
+    card.append(body); if(event.id==='swarm-2027'){card.dataset.featured='true';eventGrid?.prepend(card);}else eventGrid?.append(card);
+    eventCards.push({event,status,countdown,actions,recap});
+  });
+  const timeline = document.querySelector('[data-timeline]');
+  const renderTimeline = now => {
+    if (!timeline) return; timeline.replaceChildren();
+    (data.timeline || []).filter(item => filled(item.title) && filled(item.date) && filled(item.description) && safeUrl(item.proofUrl)).forEach(item => {
+      const event = data.events.find(event => event.id === item.eventId);
+      const label = event && data.eventState(event,now).key !== 'conducted' ? 'Organising' : item.label;
+      if (!['Won','Finalist','Organised','Built','Participated','Organising'].includes(label)) return;
+      const li = create('li','tab');li.append(create('span','lat',`${item.dateLabel || item.date} · ${label}`),create('h3','t',item.title),create('p','d',item.description));
+      li.append(external('View proof ↗', item.proofUrl)); timeline.append(li);
+    });
+  };
+  let clockTimer;
+  let lastTimelineStates = '';
+  const refreshClock = () => {
+    clearTimeout(clockTimer);
+    const now = Date.now(); let next = Infinity;
+    const stateKeys = [];
+    eventCards.forEach(({event,status,countdown,actions,recap}) => {
+      const state = data.eventState(event,now);stateKeys.push(state.key);
+      if (status.textContent !== state.label) status.textContent = state.label;
+      countdown.hidden = !state.countdown;
+      if (state.countdown) {
+        const minutes = Math.max(0, Math.ceil(state.remaining/60000));
+        countdown.textContent = `Closes in ${Math.floor(minutes/1440)}d ${Math.floor(minutes%1440/60)}h ${minutes%60}m · India time`;
+      } else countdown.textContent = '';
+      if (actions.dataset.state !== state.key) {
+        actions.replaceChildren(); actions.dataset.state = state.key;
+        if (state.register && safeUrl(event.registrationUrl)) {const link = external('Register for SWARM ↗',event.registrationUrl);link.className = 'join';actions.append(link);}
+        if (filled(event.proofUrl) && event.id !== 'swarm-2027') {const link=external('Event announcement ↗',event.proofUrl);if(link)actions.append(link);}
+        recap.replaceChildren();recap.hidden = true;
+        if (state.key === 'conducted' && event.recap?.verified === true && safeUrl(event.recap.proofUrl)) {
+          recap.hidden = false;
+          for (const [field,label] of [['teams','teams'],['participants','participants']]) if (Number.isInteger(event.recap[field]) && event.recap[field]>=0) recap.append(create('p','d',`${event.recap[field]} ${label}`));
+          if (filled(event.recap.summary)) recap.append(create('p','d',event.recap.summary));
+          const photos=galleryFor(event.recap.images);if(photos.children.length)recap.append(photos);recap.append(external('Read the event recap ↗',event.recap.proofUrl));
+        }
+      }
+      for (const boundary of [event.registrationClosesAt,event.startsAt,event.endsAt]) {const date=Date.parse(boundary);if(date>now)next=Math.min(next,date-now+5);}
+    });
+    const key=stateKeys.join('|');if(key!==lastTimelineStates){renderTimeline(now);lastTimelineStates=key;}
+    if (!document.hidden && Number.isFinite(next)) clockTimer=setTimeout(refreshClock,Math.max(25,Math.min(60000,next)));
+  };
+  document.addEventListener('visibilitychange',refreshClock);addEventListener('pageshow',refreshClock);addEventListener('pagehide',()=>clearTimeout(clockTimer));
+  refreshClock();
+
+  // Hash navigation accounts for the already-pinned forest chapters. No wheel interception.
+  const navigateTo = (hash, remember) => {
+    let id;try{id=decodeURIComponent(hash.slice(1));}catch{return;}
+    const target=document.getElementById(id);if(!target)return false;
+    const chapter=target.closest('.stage');
+    let top=target.getBoundingClientRect().top+scrollY;
+    const records=target.closest('.foundation-records');
+    if(chapter && !records){const journey=chapter.querySelector('.foundation-journey') || chapter;const progress=id==='swarm'?.15:chapter.id==='foundations'?0:.97;top=journey.getBoundingClientRect().top+scrollY+(journey.offsetHeight-innerHeight)*progress;}
+    window.scrollTo({top,behavior:'instant'});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(chapter){const spread=target.closest('.spread');if(spread)spread.scrollTop+=target.getBoundingClientRect().top-spread.getBoundingClientRect().top-16;}
+      if(!target.hasAttribute('tabindex'))target.tabIndex=-1;target.focus({preventScroll:true});
+    }));
+    if(remember)history.pushState(null,'',hash);return true;
+  };
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a[href^="#"]');if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    if(navigateTo(link.getAttribute('href'),true))event.preventDefault();
+  });
+  addEventListener('popstate',()=>{if(location.hash)navigateTo(location.hash,false);});
+  addEventListener('load',()=>{if(location.hash)navigateTo(location.hash,false);});
+  const additions=[...document.querySelectorAll('[data-chapter-content]')];
+  window.BeyondBugContentVisibility=()=>additions.forEach(node=>{
+    const chapter=node.closest('.stage');if(!chapter)return;
+    const box=chapter.getBoundingClientRect(),range=Math.max(1,chapter.offsetHeight-innerHeight);
+    const progress=-box.top/range,ready=progress>=(chapter.id==='swarm'?.78:.94)&&box.bottom>0;
+    node.inert=!ready;node.setAttribute('aria-hidden',String(!ready));
+  });
+  window.BeyondBugContentVisibility();
+
   const githubIcon = document.querySelector('#swarm .member-socials a[href^="https://github.com/"] svg');
   document.querySelectorAll('#arsenal .project-card').forEach(card => {
     const project = data.projects[card.dataset.tab];
@@ -31,14 +194,15 @@
       stack.append(create('span', '', 'Tech stack · '), document.createTextNode(project.technologies.join(' · ')));
       back.append(stack);
     }
-    if (project.attribution) back.append(create('p', 'project-attribution', project.attribution));
+    if (filled(project.attribution)) back.append(create('p', 'project-attribution', project.attribution));
     const links = create('div', 'member-socials project-links');
     const repository = external('GitHub repository', project.repository);
     if (repository) {
       if (githubIcon) repository.prepend(githubIcon.cloneNode(true));
       links.append(repository);
     }
-    if (project.demo) { const demo = external('Live demo', project.demo); if (demo) links.append(demo); }
+    if (project.website) {const website=external('Project website',project.website);if(website)links.append(website);}
+    if (project.demoVerified === true && project.demo) { const demo = external('Live demo', project.demo); if (demo) links.append(demo); }
     const close = create('button', 'member-close', '↩'); close.type = 'button';
     close.setAttribute('aria-label', 'Return to ' + project.name);
     back.append(links, close);
@@ -46,7 +210,7 @@
   });
 
   const stage = document.querySelector('#foundations');
-  const spread = stage?.querySelector('.spread');
+  const spread = stage?.querySelector('.foundation-records') || stage?.querySelector('.spread');
   const selectors = stage?.querySelector('.foundation-selectors');
   const panel = document.querySelector('#achievement-detail');
   if (!stage || !spread || !selectors || !panel) return;
