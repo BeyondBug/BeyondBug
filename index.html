@@ -1,9 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GoBeyondBug</title>
-<meta property="og:title" content="GoBeyondBug">
-<meta name="twitter:title" content="GoBeyondBug">
+<title>BeyondBug · AWS Student Builder Group, SIET · SWARM 2027</title>
+<meta name="description" content="Four builders from Coimbatore helping run AWS Student Builder Group at SIET. AWS Zero To Hero, SWARM Hackathon 2027, and security, cloud and open-source projects.">
+<meta property="og:title" content="BeyondBug · AWS Student Builder Group, SIET · SWARM 2027">
+<meta property="og:description" content="Meet the four builders behind AWS Zero To Hero, SWARM Hackathon 2027, and open-source security and cloud projects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://beyondbug.xyz/">
+<meta property="og:image" content="https://beyondbug.xyz/bb/hero.png">
+<meta property="og:image:alt" content="The forest setting of BeyondBug’s AWS Student Builder Group and SWARM 2027 portfolio.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BeyondBug · AWS Student Builder Group, SIET · SWARM 2027">
+<meta name="twitter:description" content="AWS Zero To Hero, SWARM Hackathon 2027, and real security, cloud and open-source projects from four SIET builders.">
+<meta name="twitter:image" content="https://beyondbug.xyz/bb/hero.png">
+<link rel="canonical" href="https://beyondbug.xyz/">
 <link href="fonts/fonts.css" rel="stylesheet">
 <link href="bb/team.css" rel="stylesheet">
 <link href="bb/phase2.css" rel="stylesheet">
@@ -259,7 +269,7 @@ img{ position:absolute; pointer-events:none; }
 <body>
 
 <!-- ═══════════ THE FIRST PAGE — BEYONDBUG ═══════════ -->
-<div class="hero-journey">
+<div class="hero-journey" id="top">
 <div class="hero">
   <div class="hero-forest forest-base" aria-hidden="true"><div class="hero-bg l-base"></div></div>
   <div class="hero-forest forest-mid" aria-hidden="true"><div class="hero-bg l-mid"></div></div>
@@ -269,8 +279,9 @@ img{ position:absolute; pointer-events:none; }
     <nav class="nav">
       <a href="#swarm">Collective</a>
       <a href="#arsenal">Projects</a>
-      <a href="#foundations">Achievements</a>
-      <a href="#foundations">Field Notes</a>
+      <a href="#events">Events</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#forest-contact">Contact</a>
     </nav>
     <a class="join" href="mailto:gobeyondbug@gmail.com">Join the swarm <span aria-hidden="true">&#8599;</span></a>
   </header>
@@ -293,6 +304,10 @@ img{ position:absolute; pointer-events:none; }
     <div class="wordmark-space" aria-hidden="true"></div>
     <p class="tagline">Beyond the Bugs. <em>Beyond the Limits.</em></p>
     <p class="hero-desc">Four friends from Coimbatore. We play CTFs, build open-source tools, and share what we learn when things break.</p>
+  </div>
+  <div class="hero-context">
+    <p class="k">AWS Student Builder Group &middot; SIET, Coimbatore</p>
+    <div class="hero-context-links"><a href="#events">SWARM Hackathon &middot; 7&ndash;8 Jan 2027</a><a href="#arsenal">See what we&rsquo;ve built &rarr;</a></div>
   </div>
   <div class="hero-cue">take a walk with us &darr;</div>
 </div>
@@ -335,12 +350,9 @@ img{ position:absolute; pointer-events:none; }
       <div class="title">
         <div class="eyebrow">Layer One &middot; The Collective</div>
         <h1>The <em>Swarm</em></h1>
-        <div class="sub">four minds, one swarm</div>
+        <div class="sub">We build. We break. We learn. Then we bring others with us.</div>
         <div class="swarm-story">
-          <p class="copy"><span class="drop">B</span>eyondBug is four curious minds from Coimbatore &mdash; Harish, Jashwanth, Karan and Kadhiravan. We want to know how things work, and what happens when they don&rsquo;t.</p>
-          <p class="copy">We chase flags in CTFs, explore ethical hacking in controlled labs, build open-source tools and take ideas to hackathons and technical competitions. Someone asks &ldquo;what if?&rdquo; We try it, break it, and figure it out together.</p>
-          <p class="copy">Through the AWS Student Builder Group, we share what we learn and make room for the next curious mind.</p>
-          <p class="copy swarm-signoff">We build. We break. We learn. We go beyond.</p>
+          <p class="copy"><span class="drop">B</span>eyondBug is Harish, Jashwanth, Karan and Kadhiravan, four curious builders from Coimbatore. We play CTFs, explore security in controlled labs, build open-source tools and take ideas to hackathons. Through the AWS Student Builder Group at SIET, we turn what we learn into sessions, events and opportunities for other students.</p>
         </div>
       </div>
       <div class="cue">keep scrolling &darr;</div>
@@ -351,6 +363,7 @@ img{ position:absolute; pointer-events:none; }
     <div class="dintro"><p>meet the four</p></div>
     <div class="spread">
       <div class="dhead">Four tabs open. One team.</div>
+      <div class="collective-additions" data-chapter-content><div class="contribution-grid" data-contributions></div><p class="work-cycle">Ask &ldquo;what if?&rdquo; &rarr; Build it &rarr; Break it &rarr; Understand why &rarr; Share it.</p></div>
       <div class="team-layout"><div class="team-grid">
       <div class="tab team-card" data-tab="harish">
         <div class="member-flip">
@@ -404,7 +417,7 @@ img{ position:absolute; pointer-events:none; }
           </div>
         </div>
       </div>
-      </div><p class="team-swipe-hint">Swipe to meet the four &rarr; &middot; tap a profile to connect</p></div>
+      </div></div>
     </div>
     <img class="brush brush-l" src="Canopy/door/69.webp" alt="">
     <img class="brush brush-r" src="Canopy/door/72.webp" alt="">
@@ -453,15 +466,8 @@ img{ position:absolute; pointer-events:none; }
     <div class="dintro"><p>what we build in the dark</p></div>
     <div class="spread">
       <div class="dhead">Less talk. More commits.</div>
-      <div class="tab project-card" data-tab="concord">
-        <div class="member-flip"><div class="member-front"><div class="portrait"><img src="Understory/jaguar.webp" alt="" style="object-position:28% 42%; filter:brightness(1.36) contrast(1.06) saturate(1.06)"></div><div class="body"><div class="t">Concord</div><div class="lat">AI-native DevSecOps</div><div class="d">Connects DevSecOps tools through MCP agents for incident investigation and remediation workflows.</div></div><div class="num">01</div><button class="member-open" type="button" aria-expanded="false" aria-controls="project-concord" aria-label="Explore concord" hidden></button></div><div class="member-back project-back" id="project-concord" aria-hidden="true" inert></div></div>
-      </div>
-      <div class="tab project-card" data-tab="vigilentops">
-        <div class="member-flip"><div class="member-front"><div class="portrait"><img src="Understory/big-boa.webp" alt="" style="object-position:62% 42%; filter:brightness(1.7) contrast(1.14) saturate(1.12)"></div><div class="body"><div class="t">VigilentOps</div><div class="lat">Self-hosted security lab</div><div class="d">Vulnerability findings, CVE enrichment and human-reviewed remediation proposals, all in one scanning lab.</div></div><div class="num">02</div><button class="member-open" type="button" aria-expanded="false" aria-controls="project-vigilentops" aria-label="Explore vigilentops" hidden></button></div><div class="member-back project-back" id="project-vigilentops" aria-hidden="true" inert></div></div>
-      </div>
-      <div class="tab project-card" data-tab="terrasecure">
-        <div class="member-flip"><div class="member-front"><div class="portrait"><img src="Understory/tree-frog.webp" alt="" style="object-position:50% 40%; filter:brightness(1.06) contrast(1.03)"></div><div class="body"><div class="t">TerraSecure</div><div class="lat">IaC + machine learning</div><div class="d">Infrastructure-as-code scanning with ML to catch cloud misconfigurations during development.</div></div><div class="num">03</div><button class="member-open" type="button" aria-expanded="false" aria-controls="project-terrasecure" aria-label="Explore terrasecure" hidden></button></div><div class="member-back project-back" id="project-terrasecure" aria-hidden="true" inert></div></div>
-      </div>
+      <div class="project-grid" data-projects></div>
+      <noscript><p>Explore <a href="https://github.com/BeyondBug/Concord">Concord</a>, <a href="https://github.com/BeyondBug/TerraSecure">TerraSecure</a> and <a href="https://github.com/BeyondBug/VigilentOps">VigilentOps</a> on GitHub.</p></noscript>
     </div>
     <img class="brush brush-l" src="Understory/brush-edge-l.webp" alt="">
     <img class="brush brush-r" src="Understory/brush-edge-r.webp" alt="">
@@ -473,7 +479,7 @@ img{ position:absolute; pointer-events:none; }
 
 <!-- ═══════════ LAYER THREE — THE FOUNDATIONS ═══════════ -->
 <div id="foundations" class="stage floor" data-windows="[[0.42,0.60],[0.56,0.74],[0.70,0.88]]">
-  <div class="stagestick">
+  <div class="foundation-journey"><div class="stagestick">
     <div class="band">
       <div class="plane p-far" data-depth="-60" data-scale="1.18">
         <img class="f-canopy" src="Floor/floor-foliage.webp" alt=""><img class="f-wideback" src="Floor/floor-foliage.webp" alt="">
@@ -505,9 +511,9 @@ img{ position:absolute; pointer-events:none; }
       <div class="scrim"></div><div class="text-shade"></div><div class="corner-shade"></div>
       <div class="title">
         <div class="eyebrow">Layer Three &middot; The Foundations</div>
-        <h1>The <em>Foundations</em></h1>
-        <div class="sub">build, break, repeat</div>
-        <p class="copy"><span class="drop">A</span>ll the way down is where it starts: flags chased at 3am, tools shared the moment they work, and a student community we help grow back home in Coimbatore. Down here, nothing is wasted.</p>
+        <h1><em>Events</em></h1>
+        <div class="sub">We build. Then we bring others with us.</div>
+        <p class="copy"><span class="drop">F</span>rom AWS Zero To Hero to SWARM Hackathon, we turn what we learn into sessions, events and opportunities for other students.</p>
       </div>
       <div class="cue">keep scrolling &darr;</div>
     </div>
@@ -515,15 +521,6 @@ img{ position:absolute; pointer-events:none; }
     <img class="dfill2" src="Floor/floor-foliage.webp" alt="">
     <img class="dfill" src="Floor/floor-bottom.webp" alt="">
     <div class="dintro"><p>what holds it up</p></div>
-    <div class="spread">
-      <div class="dhead">Build. Break. Research. Go beyond.</div>
-      <div class="foundation-selectors">
-      <div class="tab achievement-selector" data-tab="ctf"><div class="portrait"><img src="Floor/beetle-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.5) contrast(1.08) saturate(1.06)"></div><div class="body"><div class="t">CTF Competitions</div><div class="lat">especially the hard-to-find ones</div><div class="d">We chase flags together. Some nights it&rsquo;s a single bug; some nights it&rsquo;s the whole scoreboard.</div></div><div class="num">01</div><button class="achievement-open" type="button" aria-expanded="false" aria-controls="achievement-detail" aria-label="Explore ctf achievements" hidden></button></div>
-      <div class="tab achievement-selector" data-tab="oss"><div class="portrait"><img src="Floor/mushrooms-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.2) contrast(1.05) saturate(1.05)"></div><div class="body"><div class="t">Open Source</div><div class="lat">Concord &middot; DogFood &middot; CRISPR &middot; FORT-SIM</div><div class="d">We ship, then we share. Most of what we build lands on github.com/BeyondBug.</div></div><div class="num">02</div><button class="achievement-open" type="button" aria-expanded="false" aria-controls="achievement-detail" aria-label="Explore oss achievements" hidden></button></div>
-      <div class="tab achievement-selector" data-tab="sbg"><div class="portrait"><img src="Floor/agouti-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.34) contrast(1.06) saturate(1.05)"></div><div class="body"><div class="t">AWS Student Builders</div><div class="lat">SIET, Coimbatore</div><div class="d">The four of us help run the AWS Student Builder Group &mdash; cloud, AI and hands-on experimentation with the next crowd.</div></div><div class="num">03</div><button class="achievement-open" type="button" aria-expanded="false" aria-controls="achievement-detail" aria-label="Explore sbg achievements" hidden></button></div>
-      </div>
-      <aside class="achievement-detail" id="achievement-detail" aria-labelledby="achievement-heading" hidden inert></aside>
-    </div>
     <img class="brush brush-l" src="Floor/brush-l.webp" alt="">
     <img class="brush brush-r" src="Floor/brush-r.webp" alt="">
     <img class="door door-l" src="Floor/door-l.webp" alt="">
@@ -531,15 +528,26 @@ img{ position:absolute; pointer-events:none; }
     </div>
   </div>
 </div>
+    <div class="foundations-content foundation-records">
+        <section id="events" class="events-section" tabindex="-1" aria-labelledby="events-heading"><h2 class="section-heading" id="events-heading">Events</h2><div class="event-grid" data-events></div></section>
+        <section id="achievements" class="achievement-exhibit" tabindex="-1" aria-label="Team achievements">
+      <div class="dhead">Build. Break. Research. Go beyond.</div>
+      <div class="foundation-selectors">
+      <div class="tab achievement-selector" data-tab="ctf"><div class="portrait"><img src="Floor/beetle-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.5) contrast(1.08) saturate(1.06)"></div><div class="body"><div class="t">CTF Competitions</div><div class="lat">especially the hard-to-find ones</div><div class="d">We chase flags together. Some nights it&rsquo;s a single bug; some nights it&rsquo;s the whole scoreboard.</div></div><div class="num">01</div><button class="achievement-open" type="button" aria-expanded="false" aria-controls="achievement-detail" aria-label="Explore ctf achievements" hidden></button></div>
+      <div class="tab achievement-selector" data-tab="oss"><div class="portrait"><img src="Floor/mushrooms-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.2) contrast(1.05) saturate(1.05)"></div><div class="body"><div class="t">Open Source</div><div class="lat">Concord &middot; DogFood &middot; CRISPR &middot; FORT-SIM</div><div class="d">We ship, then we share. Most of what we build lands on github.com/BeyondBug.</div></div><div class="num">02</div><button class="achievement-open" type="button" aria-expanded="false" aria-controls="achievement-detail" aria-label="Explore oss achievements" hidden></button></div>
+      <div class="tab achievement-selector" data-tab="sbg"><div class="portrait"><img src="Floor/agouti-portrait.webp" alt="" style="object-position:50% 42%; filter:brightness(1.34) contrast(1.06) saturate(1.05)"></div><div class="body"><div class="t">AWS Student Builders</div><div class="lat">SIET, Coimbatore</div><div class="d">The four of us help run the AWS Student Builder Group &mdash; cloud, AI and hands-on experimentation with the next crowd.</div></div><div class="num">03</div><button class="achievement-open" type="button" aria-expanded="false" aria-controls="achievement-detail" aria-label="Explore sbg achievements" hidden></button></div>
+      </div>
+      <aside class="achievement-detail" id="achievement-detail" aria-labelledby="achievement-heading" hidden inert></aside>
+        </section>
+        <section class="team-timeline" aria-labelledby="timeline-heading"><h2 class="section-heading" id="timeline-heading">Team achievements &amp; milestones</h2><ol data-timeline></ol></section>
+      </div>
+</div>
 <footer id="forest-contact" aria-labelledby="contact-heading">
   <div class="contact-intro">
     <div class="contact-story">
       <p class="contact-kicker">The clearing &middot; BeyondBug</p>
       <h2 id="contact-heading">Let&rsquo;s Build <em>Beyond.</em></h2>
-      <p>Four builders in Coimbatore, following a question until it turns into something worth sharing.</p>
-      <p>We build software and open-source tools, chase CTF flags and hackathon ideas, and bring people together through technical events and workshops.</p>
-      <p>Through the AWS Student Builder Group at Sri Shakthi Institute of Engineering and Technology, we share what we learn and create opportunities for fellow students.</p>
-      <p>Have a freelance project, a creative website, a security challenge or a student initiative in mind? We&rsquo;re open to building it with you.</p>
+      <p>Have a hackathon to run, a security challenge to solve, a website to build or a student community to grow? Let&rsquo;s talk.</p>
       <a class="contact-email" href="mailto:gobeyondbug@gmail.com">gobeyondbug@gmail.com <span aria-hidden="true">&#8599;</span></a>
     </div>
     <div class="contact-communities">
@@ -553,10 +561,11 @@ img{ position:absolute; pointer-events:none; }
       </section>
     </div>
   </div>
-  <div class="snake-runway" aria-hidden="true"><div class="footer-snake"><img src="bb/forest-snake.svg" alt="" width="220" height="96"></div><span class="forest-trail"></span></div>
   <div class="contact-colophon"><span>Four minds. Still exploring.</span><span>Designed, developed and debugged by BeyondBug.</span></div>
 </footer>
 
+<script src="bb/showcase-data.js"></script>
+<script src="bb/showcase.js"></script>
 <script>
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), seg=(p,a,b)=>clamp((p-a)/(b-a),0,1), ease=t=>t*t*(3-2*t);
 
@@ -566,10 +575,11 @@ function initLayer(stage){
   const band=stage.querySelector('.band');
   const bL=stage.querySelector('.brush-l'), bR=stage.querySelector('.brush-r');
   const dL=stage.querySelector('.door-l'), dR=stage.querySelector('.door-r');
-  const dhead=stage.querySelector('.dhead'), tabs=[...stage.querySelectorAll('.tab')], dintro=stage.querySelector('.dintro');
+  const dhead=stage.querySelector('.dhead'), tabs=[...stage.querySelectorAll('.tab[data-tab]')], dintro=stage.querySelector('.dintro');
   const windows=JSON.parse(stage.dataset.windows);
   return function tick(){
-    const r=stage.getBoundingClientRect(); const p=clamp((-r.top)/(stage.offsetHeight-innerHeight),0,1);
+    const journey=stage.querySelector('.foundation-journey') || stage;
+    const r=journey.getBoundingClientRect(); const p=clamp((-r.top)/Math.max(1,journey.offsetHeight-innerHeight),0,1);
     const pp=clamp(p/0.34,0,1);
     planes.forEach(pl=>pl.style.transform='scale('+pl.dataset.scale+') translateY('+(pp*parseFloat(pl.dataset.depth))+'px)');
     band.style.transform='translateY('+(-seg(p,0.34,0.56)*112)+'vh)';
@@ -582,7 +592,7 @@ function initLayer(stage){
     bL.style.transform='translateX('+(-k*42)+'%) rotate('+(-k*13)+'deg)';
     bR.style.transform='translateX('+( k*42)+'%) rotate('+( k*13)+'deg)';
     const h=ease(seg(dp,0.36,0.52)); dhead.style.opacity=h; dhead.style.transform='translateY('+((1-h)*16)+'px)';
-    tabs.forEach((t,i)=>{ const [a,b]=windows[i]; const kk=ease(seg(dp,a,b));
+    tabs.forEach((t,i)=>{ const [a,b]=windows[i] || windows[windows.length-1]; const kk=ease(seg(dp,a,b));
       t.style.opacity=kk; t.style.transform='translateY('+((1-kk)*34)+'px) rotateX('+(-(1-kk)*80)+'deg) scale('+(0.95+0.05*kk)+')'; });
   };
 }
@@ -597,7 +607,8 @@ function heroPar(){ const height=heroElement.offsetHeight;
   const end=start+journeyHeight, hold=Math.max(0,journeyHeight-height);
   const y=clamp(scrollY-start,0,height), heroTop=start-scrollY+clamp(scrollY-start,0,hold);
   const seamStart=arrival.offsetTop;
-  const intro=ease(seg(scrollY,end-height*.08,end+height*.28)).toFixed(3);
+  const contentEnd=end;
+  const intro=ease(seg(scrollY,contentEnd-height*.08,contentEnd+height*.28)).toFixed(3);
   if(intro!==lastIntro){ arrival.style.setProperty('--swarm-intro',intro); swarmIntro.inert=Number(intro)<.98; swarmIntro.setAttribute('aria-hidden',String(Number(intro)<.01)); lastIntro=intro; }
   if(height!==lastHeroHeight){ arrival.style.setProperty('--arrival-scene-height',(height*1.3)+'px'); arrival.style.setProperty('--arrival-scene-top',(-height*.16)+'px'); lastHeroHeight=height; }
   const blend=(1-ease(seg(scrollY,seamStart,end+height*.48))).toFixed(3);
@@ -606,12 +617,10 @@ function heroPar(){ const height=heroElement.offsetHeight;
   if(lBase) lBase.style.transform='translateY('+(y/1.6)+'px)';
   if(lMid) lMid.style.transform='translateY('+(y/2.5)+'px)';
   if(lFront) lFront.style.transform='translateY('+(y/5.7)+'px)'; }
-const run=()=>{ ticks.forEach(t=>t()); heroPar(); };
+const run=()=>{ ticks.forEach(t=>t()); heroPar(); window.BeyondBugContentVisibility?.(); };
 let forestFrame=false;
 addEventListener('scroll',()=>{ if(!forestFrame){ forestFrame=true; requestAnimationFrame(()=>{forestFrame=false;run();}); } },{passive:true}); addEventListener('resize',run); addEventListener('load',run); run();
 </script>
-<script src="bb/showcase-data.js"></script>
-<script src="bb/showcase.js"></script>
 <script src="bb/team.js"></script>
 <script src="bb/footer.js"></script>
 </body></html>
